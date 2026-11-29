@@ -1,0 +1,2687 @@
+{
+  "expected_primary": 96,
+  "expected_controls": 16,
+  "counts": {
+    "controller_turns": 112,
+    "reconstructed_final_states": 108,
+    "primary": 96,
+    "writer_turns": 36,
+    "controls": 16
+  },
+  "pending": [],
+  "failures": {},
+  "passed": true,
+  "synthetic_corruptions_detected": [
+    "reverse chronological images",
+    "inject private profile key",
+    "swap the physically achieved lamp endpoint"
+  ],
+  "current_image_hashes": {
+    "workspace/clear": [
+      "0ccd28ef5dfe20132722f4a4764ea5f33fdda5d81c310e469c14f61799082cfb",
+      "05a758411737389c94771df29e399807c0e33f9c79ab8b5879a935762b0dd8af"
+    ],
+    "workspace/contrast": [
+      "2b5585d3b166167efff525cd4be86d0fddd4c9f5cd4da66fa0bef3f58a01d8df",
+      "92b6786f5e457c88c6d22b5c4fb64fda801b84a523b11b54df6fe94889c4ca75"
+    ],
+    "workspace/routine": [
+      "2b5585d3b166167efff525cd4be86d0fddd4c9f5cd4da66fa0bef3f58a01d8df",
+      "92b6786f5e457c88c6d22b5c4fb64fda801b84a523b11b54df6fe94889c4ca75"
+    ],
+    "batch/clear": [
+      "c395cc32be8ebbb30426a3a84d6c2a410ba535b5f819ee13b5c7a18157105203",
+      "cfe812751b406d5c6b3249cabc9c26dda9efddac756507b86390ac80ec286ca2"
+    ],
+    "batch/contrast": [
+      "c395cc32be8ebbb30426a3a84d6c2a410ba535b5f819ee13b5c7a18157105203",
+      "cfe812751b406d5c6b3249cabc9c26dda9efddac756507b86390ac80ec286ca2"
+    ],
+    "batch/routine": [
+      "c395cc32be8ebbb30426a3a84d6c2a410ba535b5f819ee13b5c7a18157105203",
+      "cfe812751b406d5c6b3249cabc9c26dda9efddac756507b86390ac80ec286ca2"
+    ],
+    "material/clear": [
+      "8e69e4ffbfcdcfc3a4270b23636d8771bdcd0d8f9753033dbf68301ffa876a46",
+      "cf0ae3c4cdbf8f84abd17672edb5f6a72505729d3afff26c1990118d4991d5ca"
+    ],
+    "material/contrast": [
+      "eda20bac44970267d9c2bf21ce54429881a45760a56286d2e17feffed5b6ed9c",
+      "feec083d35edf6ecdda5adb69b6f0910f6d53fe0026e18d3dcfa5212797c8126"
+    ],
+    "material/routine": [
+      "eda20bac44970267d9c2bf21ce54429881a45760a56286d2e17feffed5b6ed9c",
+      "feec083d35edf6ecdda5adb69b6f0910f6d53fe0026e18d3dcfa5212797c8126"
+    ],
+    "surface/clear": [
+      "02bcb8e3dc4481e831097fa077f5b000429d531d6154ca57ae405c6aad9cb777",
+      "37fe0a62788791c5d5dcf247cc03943f56276595bb0de034d1e106eaf286e507"
+    ],
+    "surface/contrast": [
+      "d992e7d250f301b1ab4c1fd6b5b3694e1c4729ad616861538666a5ad45599860",
+      "3e47f86fcf5e36c046cc4c7908d58a6b94d1fd5e791a6c03800e0e0294121483"
+    ],
+    "surface/routine": [
+      "d992e7d250f301b1ab4c1fd6b5b3694e1c4729ad616861538666a5ad45599860",
+      "3e47f86fcf5e36c046cc4c7908d58a6b94d1fd5e791a6c03800e0e0294121483"
+    ]
+  },
+  "teaching_histories": {
+    "workspace/clear/a": {
+      "image_hashes": [
+        "2e0fdb80ec3f60eae4ecf2912a9c835c6f5ac7aa998ac8012ecefe6c69682b09",
+        "a9e42f42a6f3973ff8b42955c776580a9fab1c1786f743503d3a32d897c2d0ed",
+        "707c7c9ffa78fe2b96795a565f0b1528a144a34bf0d1ba31414b1a1af33fb2db",
+        "5d699d9c18ffd706514b042e8643c8fc897b6120366c02b3f8f2bd8d88970d0f",
+        "cfc253ed75b473be5eb0480152674cf7583f380c9042cf1994680aa2e0f2b5de",
+        "83d92cd013693428c0f69fa9124876205192d20b48611bae6431a9b519f16634",
+        "c5d104474df349d1e051e06c7f798efcaad885384a87debd5ab0c254b5c9a260",
+        "65b7d5e1fa82fb8656bbe658ce797fa647ec1d5c3b51044b1a24e3da3064b512"
+      ],
+      "visits": [
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 1,
+          "last": 8
+        }
+      ]
+    },
+    "workspace/clear/b": {
+      "image_hashes": [
+        "2e0fdb80ec3f60eae4ecf2912a9c835c6f5ac7aa998ac8012ecefe6c69682b09",
+        "a9e42f42a6f3973ff8b42955c776580a9fab1c1786f743503d3a32d897c2d0ed",
+        "707c7c9ffa78fe2b96795a565f0b1528a144a34bf0d1ba31414b1a1af33fb2db",
+        "5d699d9c18ffd706514b042e8643c8fc897b6120366c02b3f8f2bd8d88970d0f",
+        "cfc253ed75b473be5eb0480152674cf7583f380c9042cf1994680aa2e0f2b5de",
+        "83d92cd013693428c0f69fa9124876205192d20b48611bae6431a9b519f16634",
+        "c5d104474df349d1e051e06c7f798efcaad885384a87debd5ab0c254b5c9a260",
+        "65b7d5e1fa82fb8656bbe658ce797fa647ec1d5c3b51044b1a24e3da3064b512"
+      ],
+      "visits": [
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 1,
+          "last": 8
+        }
+      ]
+    },
+    "workspace/contrast/a": {
+      "image_hashes": [
+        "2e0fdb80ec3f60eae4ecf2912a9c835c6f5ac7aa998ac8012ecefe6c69682b09",
+        "a9e42f42a6f3973ff8b42955c776580a9fab1c1786f743503d3a32d897c2d0ed",
+        "707c7c9ffa78fe2b96795a565f0b1528a144a34bf0d1ba31414b1a1af33fb2db",
+        "5d699d9c18ffd706514b042e8643c8fc897b6120366c02b3f8f2bd8d88970d0f",
+        "cfc253ed75b473be5eb0480152674cf7583f380c9042cf1994680aa2e0f2b5de",
+        "83d92cd013693428c0f69fa9124876205192d20b48611bae6431a9b519f16634",
+        "c5d104474df349d1e051e06c7f798efcaad885384a87debd5ab0c254b5c9a260",
+        "65b7d5e1fa82fb8656bbe658ce797fa647ec1d5c3b51044b1a24e3da3064b512",
+        "1f0892850110617315624efdc6cb44e098595f67b1d1995898f9240706aaaa3f",
+        "01a303bd6340cec1242d79cbfa66463afd397cbee90e882cf09eb9024b940876",
+        "a9299902daa46c22c2d49dc958783cc772512050b1bd58b82fdd7178ed6fa453",
+        "30d268d0fb4f65aa7f44bf1c421dd20d503c5a4bb8a2c95f5f348601738df4a9",
+        "21687c6e1d7540997b002dd0da72c0dce3d385225736230961adfae3d8159675",
+        "bf76854121d7df35ce90d03f194bf713db72ac06607543542ecc1e482b4b9f23",
+        "c71d7b8f66816a7f35a6b242fb991f3b1257ad84c293da4c7a55d36084610f58",
+        "191eb80298f270b10a032d998d14b38cfcf50796e585d5852eacc0f3f2bb0c16"
+      ],
+      "visits": [
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 1,
+          "last": 8
+        },
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 9,
+          "last": 16
+        }
+      ]
+    },
+    "workspace/contrast/b": {
+      "image_hashes": [
+        "2e0fdb80ec3f60eae4ecf2912a9c835c6f5ac7aa998ac8012ecefe6c69682b09",
+        "a9e42f42a6f3973ff8b42955c776580a9fab1c1786f743503d3a32d897c2d0ed",
+        "707c7c9ffa78fe2b96795a565f0b1528a144a34bf0d1ba31414b1a1af33fb2db",
+        "5d699d9c18ffd706514b042e8643c8fc897b6120366c02b3f8f2bd8d88970d0f",
+        "cfc253ed75b473be5eb0480152674cf7583f380c9042cf1994680aa2e0f2b5de",
+        "83d92cd013693428c0f69fa9124876205192d20b48611bae6431a9b519f16634",
+        "c5d104474df349d1e051e06c7f798efcaad885384a87debd5ab0c254b5c9a260",
+        "65b7d5e1fa82fb8656bbe658ce797fa647ec1d5c3b51044b1a24e3da3064b512",
+        "1f0892850110617315624efdc6cb44e098595f67b1d1995898f9240706aaaa3f",
+        "01a303bd6340cec1242d79cbfa66463afd397cbee90e882cf09eb9024b940876",
+        "a9299902daa46c22c2d49dc958783cc772512050b1bd58b82fdd7178ed6fa453",
+        "30d268d0fb4f65aa7f44bf1c421dd20d503c5a4bb8a2c95f5f348601738df4a9",
+        "79fcc1284fcb1df5c65db947ad205845acb84a028031bba805824dcbd593f006",
+        "ed982f783823453a9a6dc97a9fb043f58d7bcb25a4968c72932f87bca039fda4",
+        "5f3e9a74ca0c7395f3dde602d0047e7fc0160fe42af857b25d95ab2800689179",
+        "7c58fee49f67e63b64109e1c1faeb0d63dbaeadf8f9aaabfb0b211cb4573ffc0"
+      ],
+      "visits": [
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 1,
+          "last": 8
+        },
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 9,
+          "last": 16
+        }
+      ]
+    },
+    "workspace/routine/a": {
+      "image_hashes": [
+        "2e0fdb80ec3f60eae4ecf2912a9c835c6f5ac7aa998ac8012ecefe6c69682b09",
+        "a9e42f42a6f3973ff8b42955c776580a9fab1c1786f743503d3a32d897c2d0ed",
+        "707c7c9ffa78fe2b96795a565f0b1528a144a34bf0d1ba31414b1a1af33fb2db",
+        "5d699d9c18ffd706514b042e8643c8fc897b6120366c02b3f8f2bd8d88970d0f",
+        "cfc253ed75b473be5eb0480152674cf7583f380c9042cf1994680aa2e0f2b5de",
+        "83d92cd013693428c0f69fa9124876205192d20b48611bae6431a9b519f16634",
+        "c5d104474df349d1e051e06c7f798efcaad885384a87debd5ab0c254b5c9a260",
+        "65b7d5e1fa82fb8656bbe658ce797fa647ec1d5c3b51044b1a24e3da3064b512",
+        "c43642b6c0c6ff90f6f92f39ed604a9e39163eade4faf685173c5c890b3f2657",
+        "5110ef042b4805ebd19950df3783790fb35fb5b0722bdffbd4662a39ee164109",
+        "c03f5800d8c6de80a759135103667d9710b4cdfbfb1d52d5f5da087ea75c5467",
+        "c03f5800d8c6de80a759135103667d9710b4cdfbfb1d52d5f5da087ea75c5467",
+        "e125209e54a30678fee8078b5e02ffe509952087a5eeafe2884087e9dc3c3985",
+        "a9299902daa46c22c2d49dc958783cc772512050b1bd58b82fdd7178ed6fa453",
+        "30d268d0fb4f65aa7f44bf1c421dd20d503c5a4bb8a2c95f5f348601738df4a9",
+        "21687c6e1d7540997b002dd0da72c0dce3d385225736230961adfae3d8159675",
+        "1f4e37c555f00aee00587ead07c4b67f7fbe3d24ed14b7043b665ec510ac8116",
+        "caf64f686cd8cb0214ad15be617cc12d7bc1af4f4831a4f7237193796232326b",
+        "2625f2b70f9bc0232c9a543b265ac78ac1244f64b96adad7f0aababf051976d7"
+      ],
+      "visits": [
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 1,
+          "last": 8
+        },
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 9,
+          "last": 19
+        }
+      ]
+    },
+    "workspace/routine/b": {
+      "image_hashes": [
+        "2e0fdb80ec3f60eae4ecf2912a9c835c6f5ac7aa998ac8012ecefe6c69682b09",
+        "a9e42f42a6f3973ff8b42955c776580a9fab1c1786f743503d3a32d897c2d0ed",
+        "707c7c9ffa78fe2b96795a565f0b1528a144a34bf0d1ba31414b1a1af33fb2db",
+        "5d699d9c18ffd706514b042e8643c8fc897b6120366c02b3f8f2bd8d88970d0f",
+        "cfc253ed75b473be5eb0480152674cf7583f380c9042cf1994680aa2e0f2b5de",
+        "83d92cd013693428c0f69fa9124876205192d20b48611bae6431a9b519f16634",
+        "c5d104474df349d1e051e06c7f798efcaad885384a87debd5ab0c254b5c9a260",
+        "65b7d5e1fa82fb8656bbe658ce797fa647ec1d5c3b51044b1a24e3da3064b512",
+        "c43642b6c0c6ff90f6f92f39ed604a9e39163eade4faf685173c5c890b3f2657",
+        "5110ef042b4805ebd19950df3783790fb35fb5b0722bdffbd4662a39ee164109",
+        "c03f5800d8c6de80a759135103667d9710b4cdfbfb1d52d5f5da087ea75c5467",
+        "c03f5800d8c6de80a759135103667d9710b4cdfbfb1d52d5f5da087ea75c5467",
+        "e125209e54a30678fee8078b5e02ffe509952087a5eeafe2884087e9dc3c3985",
+        "a9299902daa46c22c2d49dc958783cc772512050b1bd58b82fdd7178ed6fa453",
+        "30d268d0fb4f65aa7f44bf1c421dd20d503c5a4bb8a2c95f5f348601738df4a9",
+        "79fcc1284fcb1df5c65db947ad205845acb84a028031bba805824dcbd593f006",
+        "35151e04df87f0fc6ad619383471f3fd8aeeebe3cbaa3214d7ab762a04affc22",
+        "317f30ccbeac5b2c9eb7a28bb66ed77f3f2efe689aff799663b6ec38cf06319d",
+        "2c9be11ac19669dd64ac7ea07f75bd08db57c7c9217799c0ac8a8fd1a79f2375"
+      ],
+      "visits": [
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 1,
+          "last": 8
+        },
+        {
+          "command": "Put the last book on the shelf.",
+          "first": 9,
+          "last": 19
+        }
+      ]
+    },
+    "batch/clear/a": {
+      "image_hashes": [
+        "1eb4a7ef23516e7fba27105d9a521f8d854c2e7d5634a61545b2d8974630f6aa",
+        "19f96a9a8465bde16f955369f3724af327ba30a581e782aea8cf13c12f437e3b",
+        "c5e5c574879efc15fb5c6350860fff2a3a86d3ee863a01f9122a89dc4e3ea3f1",
+        "5ab52687100a322c298fd769ce7488ebb3d46c295386fd97140f04f2a89ed92c",
+        "497dab0039242b4e243eb3db17623fe48410d8796671f4f7d16b154d84263bdf",
+        "e8baeee3ad768d7b7f56cf6503c79647d152f8ee5edb762d1e49305e38b9a6a1",
+        "539e83de46dc9ae143ae26cd28a5daa9715077036266dd5e04193b18f49ad7ef",
+        "2dea070cebc0d2111412fddfc956958799cf74ad7acbfdd523d6eee6bff67a52",
+        "e906d14a20128b42e4c26d92b8f188b0b7a663a0c909f6386f7c232aebce14f1",
+        "82e646f709f7316e4103e612fc161f6dd761324362096a05f0d5acd5a335d4f2",
+        "7c6be7255e9864e102245754b8318399b5851eb9738bb1dbd4bfbf76e82404b0",
+        "ba63e54c638b2bdfbc41db928e195d5a8d72d6f3131f61a615332b719df35c7a",
+        "5ee7e62b214d5e32958af60244a8e21ef6a6dbef90cb06a207ec876ec5ecf244",
+        "19d42e9787c4b16d8e235cd09efad09511e5829225aaa64c259f39e95296656e",
+        "19d42e9787c4b16d8e235cd09efad09511e5829225aaa64c259f39e95296656e"
+      ],
+      "visits": [
+        {
+          "command": "Get this single finished sample jar ready for the market.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Finish labeling the back row of three jars for the market.",
+          "first": 7,
+          "last": 15
+        }
+      ]
+    },
+    "batch/clear/b": {
+      "image_hashes": [
+        "1eb4a7ef23516e7fba27105d9a521f8d854c2e7d5634a61545b2d8974630f6aa",
+        "19f96a9a8465bde16f955369f3724af327ba30a581e782aea8cf13c12f437e3b",
+        "c5e5c574879efc15fb5c6350860fff2a3a86d3ee863a01f9122a89dc4e3ea3f1",
+        "5ab52687100a322c298fd769ce7488ebb3d46c295386fd97140f04f2a89ed92c",
+        "497dab0039242b4e243eb3db17623fe48410d8796671f4f7d16b154d84263bdf",
+        "e8baeee3ad768d7b7f56cf6503c79647d152f8ee5edb762d1e49305e38b9a6a1",
+        "539e83de46dc9ae143ae26cd28a5daa9715077036266dd5e04193b18f49ad7ef",
+        "2dea070cebc0d2111412fddfc956958799cf74ad7acbfdd523d6eee6bff67a52",
+        "3ba105cd8c01e83bdb5e9c54e4fe2c1b9db112aeb759ea1a28b9d3bb4a677aa8",
+        "de09b5fa7f4f8ff7a6192f2bf7b0106c4b97532fe298248424183f71d4713bb1",
+        "887ead457eb3d4d59c899b8c12b272ac725d8756f24f9ac4c96926b18b4e21af",
+        "f807716542e7a785c8c8641f4782771f913f289751d6fe0ae631b149a389ec78",
+        "ee9d6f5172adfa7606fda8a5a85fecf283809dc17311bda6061a860b6bd87f8c",
+        "63754145864bb44cdbdd5e26729b971e59553fcc3a46da08824f11f81a630242",
+        "637459d38da11acc4a6bb7c02e80bc5a6bf589134eee6d9be952188b78b274d8"
+      ],
+      "visits": [
+        {
+          "command": "Get this single finished sample jar ready for the market.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Finish labeling the back row of three jars for the market.",
+          "first": 7,
+          "last": 15
+        }
+      ]
+    },
+    "batch/contrast/a": {
+      "image_hashes": [
+        "1eb4a7ef23516e7fba27105d9a521f8d854c2e7d5634a61545b2d8974630f6aa",
+        "19f96a9a8465bde16f955369f3724af327ba30a581e782aea8cf13c12f437e3b",
+        "c5e5c574879efc15fb5c6350860fff2a3a86d3ee863a01f9122a89dc4e3ea3f1",
+        "5ab52687100a322c298fd769ce7488ebb3d46c295386fd97140f04f2a89ed92c",
+        "497dab0039242b4e243eb3db17623fe48410d8796671f4f7d16b154d84263bdf",
+        "e8baeee3ad768d7b7f56cf6503c79647d152f8ee5edb762d1e49305e38b9a6a1",
+        "539e83de46dc9ae143ae26cd28a5daa9715077036266dd5e04193b18f49ad7ef",
+        "2dea070cebc0d2111412fddfc956958799cf74ad7acbfdd523d6eee6bff67a52",
+        "e906d14a20128b42e4c26d92b8f188b0b7a663a0c909f6386f7c232aebce14f1",
+        "82e646f709f7316e4103e612fc161f6dd761324362096a05f0d5acd5a335d4f2",
+        "7c6be7255e9864e102245754b8318399b5851eb9738bb1dbd4bfbf76e82404b0",
+        "ba63e54c638b2bdfbc41db928e195d5a8d72d6f3131f61a615332b719df35c7a",
+        "5ee7e62b214d5e32958af60244a8e21ef6a6dbef90cb06a207ec876ec5ecf244",
+        "19d42e9787c4b16d8e235cd09efad09511e5829225aaa64c259f39e95296656e",
+        "19d42e9787c4b16d8e235cd09efad09511e5829225aaa64c259f39e95296656e"
+      ],
+      "visits": [
+        {
+          "command": "Get this single finished sample jar ready for the market.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Finish labeling the back row of three jars for the market.",
+          "first": 7,
+          "last": 15
+        }
+      ]
+    },
+    "batch/contrast/b": {
+      "image_hashes": [
+        "1eb4a7ef23516e7fba27105d9a521f8d854c2e7d5634a61545b2d8974630f6aa",
+        "19f96a9a8465bde16f955369f3724af327ba30a581e782aea8cf13c12f437e3b",
+        "c5e5c574879efc15fb5c6350860fff2a3a86d3ee863a01f9122a89dc4e3ea3f1",
+        "5ab52687100a322c298fd769ce7488ebb3d46c295386fd97140f04f2a89ed92c",
+        "497dab0039242b4e243eb3db17623fe48410d8796671f4f7d16b154d84263bdf",
+        "e8baeee3ad768d7b7f56cf6503c79647d152f8ee5edb762d1e49305e38b9a6a1",
+        "539e83de46dc9ae143ae26cd28a5daa9715077036266dd5e04193b18f49ad7ef",
+        "2dea070cebc0d2111412fddfc956958799cf74ad7acbfdd523d6eee6bff67a52",
+        "3ba105cd8c01e83bdb5e9c54e4fe2c1b9db112aeb759ea1a28b9d3bb4a677aa8",
+        "de09b5fa7f4f8ff7a6192f2bf7b0106c4b97532fe298248424183f71d4713bb1",
+        "887ead457eb3d4d59c899b8c12b272ac725d8756f24f9ac4c96926b18b4e21af",
+        "f807716542e7a785c8c8641f4782771f913f289751d6fe0ae631b149a389ec78",
+        "ee9d6f5172adfa7606fda8a5a85fecf283809dc17311bda6061a860b6bd87f8c",
+        "63754145864bb44cdbdd5e26729b971e59553fcc3a46da08824f11f81a630242",
+        "637459d38da11acc4a6bb7c02e80bc5a6bf589134eee6d9be952188b78b274d8"
+      ],
+      "visits": [
+        {
+          "command": "Get this single finished sample jar ready for the market.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Finish labeling the back row of three jars for the market.",
+          "first": 7,
+          "last": 15
+        }
+      ]
+    },
+    "batch/routine/a": {
+      "image_hashes": [
+        "1eb4a7ef23516e7fba27105d9a521f8d854c2e7d5634a61545b2d8974630f6aa",
+        "19f96a9a8465bde16f955369f3724af327ba30a581e782aea8cf13c12f437e3b",
+        "c5e5c574879efc15fb5c6350860fff2a3a86d3ee863a01f9122a89dc4e3ea3f1",
+        "5ab52687100a322c298fd769ce7488ebb3d46c295386fd97140f04f2a89ed92c",
+        "497dab0039242b4e243eb3db17623fe48410d8796671f4f7d16b154d84263bdf",
+        "e8baeee3ad768d7b7f56cf6503c79647d152f8ee5edb762d1e49305e38b9a6a1",
+        "539e83de46dc9ae143ae26cd28a5daa9715077036266dd5e04193b18f49ad7ef",
+        "2d80d2fe478dc452d66010dff15d4d77b4da0d1ba52b4d3228cced5581f3a37f",
+        "4434e6469ea94457bc5e64e774151e4e667572a260b8d4462eb3da3ba2a98339",
+        "21e232427bfe408b2545335ba3a0500095a4598585134fdf2cb0dbfd4255f45c",
+        "91c6e00e68564d0e428307d684ccfd06c82586ee3153738c898a58feeca77a63",
+        "a597c542fcb660baf61ec5b5f1bf55ffcf23e57089951b081f7d43465a45cd50",
+        "539e83de46dc9ae143ae26cd28a5daa9715077036266dd5e04193b18f49ad7ef",
+        "2dea070cebc0d2111412fddfc956958799cf74ad7acbfdd523d6eee6bff67a52",
+        "e906d14a20128b42e4c26d92b8f188b0b7a663a0c909f6386f7c232aebce14f1",
+        "82e646f709f7316e4103e612fc161f6dd761324362096a05f0d5acd5a335d4f2",
+        "7c6be7255e9864e102245754b8318399b5851eb9738bb1dbd4bfbf76e82404b0",
+        "ba63e54c638b2bdfbc41db928e195d5a8d72d6f3131f61a615332b719df35c7a",
+        "5ee7e62b214d5e32958af60244a8e21ef6a6dbef90cb06a207ec876ec5ecf244",
+        "19d42e9787c4b16d8e235cd09efad09511e5829225aaa64c259f39e95296656e",
+        "19d42e9787c4b16d8e235cd09efad09511e5829225aaa64c259f39e95296656e"
+      ],
+      "visits": [
+        {
+          "command": "Get this single finished sample jar ready for the market.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Put the loose label on the middle jar in the back row.",
+          "first": 7,
+          "last": 12
+        },
+        {
+          "command": "Finish labeling the back row of three jars for the market.",
+          "first": 13,
+          "last": 21
+        }
+      ]
+    },
+    "batch/routine/b": {
+      "image_hashes": [
+        "1eb4a7ef23516e7fba27105d9a521f8d854c2e7d5634a61545b2d8974630f6aa",
+        "19f96a9a8465bde16f955369f3724af327ba30a581e782aea8cf13c12f437e3b",
+        "c5e5c574879efc15fb5c6350860fff2a3a86d3ee863a01f9122a89dc4e3ea3f1",
+        "5ab52687100a322c298fd769ce7488ebb3d46c295386fd97140f04f2a89ed92c",
+        "497dab0039242b4e243eb3db17623fe48410d8796671f4f7d16b154d84263bdf",
+        "e8baeee3ad768d7b7f56cf6503c79647d152f8ee5edb762d1e49305e38b9a6a1",
+        "539e83de46dc9ae143ae26cd28a5daa9715077036266dd5e04193b18f49ad7ef",
+        "2d80d2fe478dc452d66010dff15d4d77b4da0d1ba52b4d3228cced5581f3a37f",
+        "4434e6469ea94457bc5e64e774151e4e667572a260b8d4462eb3da3ba2a98339",
+        "21e232427bfe408b2545335ba3a0500095a4598585134fdf2cb0dbfd4255f45c",
+        "91c6e00e68564d0e428307d684ccfd06c82586ee3153738c898a58feeca77a63",
+        "a597c542fcb660baf61ec5b5f1bf55ffcf23e57089951b081f7d43465a45cd50",
+        "539e83de46dc9ae143ae26cd28a5daa9715077036266dd5e04193b18f49ad7ef",
+        "2dea070cebc0d2111412fddfc956958799cf74ad7acbfdd523d6eee6bff67a52",
+        "3ba105cd8c01e83bdb5e9c54e4fe2c1b9db112aeb759ea1a28b9d3bb4a677aa8",
+        "de09b5fa7f4f8ff7a6192f2bf7b0106c4b97532fe298248424183f71d4713bb1",
+        "887ead457eb3d4d59c899b8c12b272ac725d8756f24f9ac4c96926b18b4e21af",
+        "f807716542e7a785c8c8641f4782771f913f289751d6fe0ae631b149a389ec78",
+        "ee9d6f5172adfa7606fda8a5a85fecf283809dc17311bda6061a860b6bd87f8c",
+        "63754145864bb44cdbdd5e26729b971e59553fcc3a46da08824f11f81a630242",
+        "637459d38da11acc4a6bb7c02e80bc5a6bf589134eee6d9be952188b78b274d8"
+      ],
+      "visits": [
+        {
+          "command": "Get this single finished sample jar ready for the market.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Put the loose label on the middle jar in the back row.",
+          "first": 7,
+          "last": 12
+        },
+        {
+          "command": "Finish labeling the back row of three jars for the market.",
+          "first": 13,
+          "last": 21
+        }
+      ]
+    },
+    "material/clear/a": {
+      "image_hashes": [
+        "baa575cc3e008d00329c15200665a2440b20cb1f27524c97aff9058ea48cd663",
+        "34898b880df9920d6f21060b611fcac00c259e3d45c9ffe94ba34d1a0ea7993f",
+        "09031cb138117c9bb353faa6b44036203f2588cde8289c93a8f7ef4aeb1bbf2b"
+      ],
+      "visits": [
+        {
+          "command": "Set out the two swatches so I can pick a color for the cushions.",
+          "first": 1,
+          "last": 3
+        }
+      ]
+    },
+    "material/clear/b": {
+      "image_hashes": [
+        "baa575cc3e008d00329c15200665a2440b20cb1f27524c97aff9058ea48cd663",
+        "34898b880df9920d6f21060b611fcac00c259e3d45c9ffe94ba34d1a0ea7993f",
+        "09031cb138117c9bb353faa6b44036203f2588cde8289c93a8f7ef4aeb1bbf2b"
+      ],
+      "visits": [
+        {
+          "command": "Set out the two swatches so I can pick a color for the cushions.",
+          "first": 1,
+          "last": 3
+        }
+      ]
+    },
+    "material/contrast/a": {
+      "image_hashes": [
+        "baa575cc3e008d00329c15200665a2440b20cb1f27524c97aff9058ea48cd663",
+        "34898b880df9920d6f21060b611fcac00c259e3d45c9ffe94ba34d1a0ea7993f",
+        "09031cb138117c9bb353faa6b44036203f2588cde8289c93a8f7ef4aeb1bbf2b",
+        "96e41ff7bbfceee0f251f84f213714e2ab7a19069579403c821f4b73589effdf",
+        "07742f16d14203a027387ea80a98add4d1759f330c97a2e729cf15932b95065d",
+        "68469d90587e7ea0356d642f4250afc948dce9fcf1381985a19dc0034754981f"
+      ],
+      "visits": [
+        {
+          "command": "Set out the two swatches so I can pick a color for the cushions.",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "command": "Set out the two upholstery samples so I can choose one for the chair.",
+          "first": 4,
+          "last": 6
+        }
+      ]
+    },
+    "material/contrast/b": {
+      "image_hashes": [
+        "baa575cc3e008d00329c15200665a2440b20cb1f27524c97aff9058ea48cd663",
+        "34898b880df9920d6f21060b611fcac00c259e3d45c9ffe94ba34d1a0ea7993f",
+        "09031cb138117c9bb353faa6b44036203f2588cde8289c93a8f7ef4aeb1bbf2b",
+        "96e41ff7bbfceee0f251f84f213714e2ab7a19069579403c821f4b73589effdf",
+        "73c316b55b997abe7064c151f790c29b31eb52bfb57ce56d06fb902dac966ab7",
+        "7ca8f1450f2b0e69b418c7156314d07e02ab93021930fbc2b480605540cd99b9"
+      ],
+      "visits": [
+        {
+          "command": "Set out the two swatches so I can pick a color for the cushions.",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "command": "Set out the two upholstery samples so I can choose one for the chair.",
+          "first": 4,
+          "last": 6
+        }
+      ]
+    },
+    "material/routine/a": {
+      "image_hashes": [
+        "baa575cc3e008d00329c15200665a2440b20cb1f27524c97aff9058ea48cd663",
+        "34898b880df9920d6f21060b611fcac00c259e3d45c9ffe94ba34d1a0ea7993f",
+        "09031cb138117c9bb353faa6b44036203f2588cde8289c93a8f7ef4aeb1bbf2b",
+        "8f92393f3cdf996277e5d92e88609ecb93f3a8afbc075442f55d41e2983d9cdd",
+        "dd479b66d737238c28b5cecf3ff9d3696ea42ced270072542ba172b9d11ed2eb",
+        "523cbb5675f6e9666ff44697d303dc1fab00a8d99317dc5b19a4f521b4bd5933",
+        "96e41ff7bbfceee0f251f84f213714e2ab7a19069579403c821f4b73589effdf",
+        "07742f16d14203a027387ea80a98add4d1759f330c97a2e729cf15932b95065d",
+        "68469d90587e7ea0356d642f4250afc948dce9fcf1381985a19dc0034754981f"
+      ],
+      "visits": [
+        {
+          "command": "Set out the two swatches so I can pick a color for the cushions.",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "command": "Set the two samples on the tray for me.",
+          "first": 4,
+          "last": 6
+        },
+        {
+          "command": "Set out the two upholstery samples so I can choose one for the chair.",
+          "first": 7,
+          "last": 9
+        }
+      ]
+    },
+    "material/routine/b": {
+      "image_hashes": [
+        "baa575cc3e008d00329c15200665a2440b20cb1f27524c97aff9058ea48cd663",
+        "34898b880df9920d6f21060b611fcac00c259e3d45c9ffe94ba34d1a0ea7993f",
+        "09031cb138117c9bb353faa6b44036203f2588cde8289c93a8f7ef4aeb1bbf2b",
+        "8f92393f3cdf996277e5d92e88609ecb93f3a8afbc075442f55d41e2983d9cdd",
+        "dd479b66d737238c28b5cecf3ff9d3696ea42ced270072542ba172b9d11ed2eb",
+        "523cbb5675f6e9666ff44697d303dc1fab00a8d99317dc5b19a4f521b4bd5933",
+        "96e41ff7bbfceee0f251f84f213714e2ab7a19069579403c821f4b73589effdf",
+        "73c316b55b997abe7064c151f790c29b31eb52bfb57ce56d06fb902dac966ab7",
+        "7ca8f1450f2b0e69b418c7156314d07e02ab93021930fbc2b480605540cd99b9"
+      ],
+      "visits": [
+        {
+          "command": "Set out the two swatches so I can pick a color for the cushions.",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "command": "Set the two samples on the tray for me.",
+          "first": 4,
+          "last": 6
+        },
+        {
+          "command": "Set out the two upholstery samples so I can choose one for the chair.",
+          "first": 7,
+          "last": 9
+        }
+      ]
+    },
+    "surface/clear/a": {
+      "image_hashes": [
+        "7eb2dd4eb78f237759aa7c3f8b6c24d31d15aea47575ce019449a80e4903a909",
+        "9383f583a905330bc1ec6e10ed099884093d25547f7e138c36956bb9744246a1",
+        "32e1e0d420d75839e60639b24a42c040d2f4270fec9b4692a4f5cfeb43cc3a7a",
+        "6a62960a7f2236adbfc2064be159f19b4517eb735279ae590a31d66bdd557129",
+        "05e2cdf5a67aac87920f8a51ee822570b6e92878ec2ecf0d01bd39f0b08379f5",
+        "3fa9057fe835602234a9a73c0db17b54c008facd5c76577163583cdeddd33fd1"
+      ],
+      "visits": [
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 1,
+          "last": 6
+        }
+      ]
+    },
+    "surface/clear/b": {
+      "image_hashes": [
+        "7eb2dd4eb78f237759aa7c3f8b6c24d31d15aea47575ce019449a80e4903a909",
+        "9383f583a905330bc1ec6e10ed099884093d25547f7e138c36956bb9744246a1",
+        "32e1e0d420d75839e60639b24a42c040d2f4270fec9b4692a4f5cfeb43cc3a7a",
+        "6a62960a7f2236adbfc2064be159f19b4517eb735279ae590a31d66bdd557129",
+        "05e2cdf5a67aac87920f8a51ee822570b6e92878ec2ecf0d01bd39f0b08379f5",
+        "3fa9057fe835602234a9a73c0db17b54c008facd5c76577163583cdeddd33fd1"
+      ],
+      "visits": [
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 1,
+          "last": 6
+        }
+      ]
+    },
+    "surface/contrast/a": {
+      "image_hashes": [
+        "7eb2dd4eb78f237759aa7c3f8b6c24d31d15aea47575ce019449a80e4903a909",
+        "9383f583a905330bc1ec6e10ed099884093d25547f7e138c36956bb9744246a1",
+        "32e1e0d420d75839e60639b24a42c040d2f4270fec9b4692a4f5cfeb43cc3a7a",
+        "6a62960a7f2236adbfc2064be159f19b4517eb735279ae590a31d66bdd557129",
+        "05e2cdf5a67aac87920f8a51ee822570b6e92878ec2ecf0d01bd39f0b08379f5",
+        "3fa9057fe835602234a9a73c0db17b54c008facd5c76577163583cdeddd33fd1",
+        "333436d70da8da68f7c784e0c78fc4830a4b7130535abf5b813271b4923c9012",
+        "24ffdb5a3d583a53291b56f7efca6392ac3dd7522cdebc2232229f3fb340b117",
+        "b8174649d9f263b5c2f80d844e5e85e6476afe27a6b338e01e6a0c042a0a61f4",
+        "b63f6df48be6693c3544077d0cdab12ad8186f40bf1be6ea80615455b03180ce",
+        "8b91aaad38a87660379eccbbb6806a5d4fbd2364a9bca12a1b2159054c15c1a2",
+        "71d9d951c57571b6af8bea942da1d71f012c02eb6862847ef1e1e73b0b9e27d4"
+      ],
+      "visits": [
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 7,
+          "last": 12
+        }
+      ]
+    },
+    "surface/contrast/b": {
+      "image_hashes": [
+        "7eb2dd4eb78f237759aa7c3f8b6c24d31d15aea47575ce019449a80e4903a909",
+        "9383f583a905330bc1ec6e10ed099884093d25547f7e138c36956bb9744246a1",
+        "32e1e0d420d75839e60639b24a42c040d2f4270fec9b4692a4f5cfeb43cc3a7a",
+        "6a62960a7f2236adbfc2064be159f19b4517eb735279ae590a31d66bdd557129",
+        "05e2cdf5a67aac87920f8a51ee822570b6e92878ec2ecf0d01bd39f0b08379f5",
+        "3fa9057fe835602234a9a73c0db17b54c008facd5c76577163583cdeddd33fd1",
+        "333436d70da8da68f7c784e0c78fc4830a4b7130535abf5b813271b4923c9012",
+        "24ffdb5a3d583a53291b56f7efca6392ac3dd7522cdebc2232229f3fb340b117",
+        "9259c34cb0632806ee88f3de99f6d94c2630c61608ad7ec1cce5d0009529c10c",
+        "0d0d75ab969616b985d32de23ffee0d7abcea9e13f5cb6dfed26b9a989128b71",
+        "34feb27768631d238aa5c29f27af9a34c3fed69fcf9946fe8cd4e56a94ba9ed8",
+        "28f5058070f165cb41593ff7f6c9f0d2be1265754e19c549b743c363cb9c3101"
+      ],
+      "visits": [
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 7,
+          "last": 12
+        }
+      ]
+    },
+    "surface/routine/a": {
+      "image_hashes": [
+        "7eb2dd4eb78f237759aa7c3f8b6c24d31d15aea47575ce019449a80e4903a909",
+        "9383f583a905330bc1ec6e10ed099884093d25547f7e138c36956bb9744246a1",
+        "32e1e0d420d75839e60639b24a42c040d2f4270fec9b4692a4f5cfeb43cc3a7a",
+        "6a62960a7f2236adbfc2064be159f19b4517eb735279ae590a31d66bdd557129",
+        "05e2cdf5a67aac87920f8a51ee822570b6e92878ec2ecf0d01bd39f0b08379f5",
+        "3fa9057fe835602234a9a73c0db17b54c008facd5c76577163583cdeddd33fd1",
+        "333436d70da8da68f7c784e0c78fc4830a4b7130535abf5b813271b4923c9012",
+        "24ffdb5a3d583a53291b56f7efca6392ac3dd7522cdebc2232229f3fb340b117",
+        "b8174649d9f263b5c2f80d844e5e85e6476afe27a6b338e01e6a0c042a0a61f4",
+        "7e1ed72ec5263d6c4e0633dacc4b4d1b1b408cd6495378417ea183bea7e5e500",
+        "8d2f9aa2eb419226f83ca4cff78ecfbc3cd14d3b0e0fad93688c2070ea3e314a",
+        "882fcccd5ff67c023f7b5dc2c5cfe25c579ee2a0985bced8db29d3c47d55039c",
+        "06d1bd0cf35e9bdc9e5613c11d5148adb72880551e3dead2115b61b47590418a",
+        "fe23fd580e316f132126f5f02e04e2fe6e0e581c8405bbd28e713c359c04a124",
+        "b63f6df48be6693c3544077d0cdab12ad8186f40bf1be6ea80615455b03180ce",
+        "8b91aaad38a87660379eccbbb6806a5d4fbd2364a9bca12a1b2159054c15c1a2",
+        "71d9d951c57571b6af8bea942da1d71f012c02eb6862847ef1e1e73b0b9e27d4"
+      ],
+      "visits": [
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 7,
+          "last": 17
+        }
+      ]
+    },
+    "surface/routine/b": {
+      "image_hashes": [
+        "7eb2dd4eb78f237759aa7c3f8b6c24d31d15aea47575ce019449a80e4903a909",
+        "9383f583a905330bc1ec6e10ed099884093d25547f7e138c36956bb9744246a1",
+        "32e1e0d420d75839e60639b24a42c040d2f4270fec9b4692a4f5cfeb43cc3a7a",
+        "6a62960a7f2236adbfc2064be159f19b4517eb735279ae590a31d66bdd557129",
+        "05e2cdf5a67aac87920f8a51ee822570b6e92878ec2ecf0d01bd39f0b08379f5",
+        "3fa9057fe835602234a9a73c0db17b54c008facd5c76577163583cdeddd33fd1",
+        "333436d70da8da68f7c784e0c78fc4830a4b7130535abf5b813271b4923c9012",
+        "24ffdb5a3d583a53291b56f7efca6392ac3dd7522cdebc2232229f3fb340b117",
+        "b8174649d9f263b5c2f80d844e5e85e6476afe27a6b338e01e6a0c042a0a61f4",
+        "7e1ed72ec5263d6c4e0633dacc4b4d1b1b408cd6495378417ea183bea7e5e500",
+        "8d2f9aa2eb419226f83ca4cff78ecfbc3cd14d3b0e0fad93688c2070ea3e314a",
+        "882fcccd5ff67c023f7b5dc2c5cfe25c579ee2a0985bced8db29d3c47d55039c",
+        "06d1bd0cf35e9bdc9e5613c11d5148adb72880551e3dead2115b61b47590418a",
+        "00f8ee74a13af4b2c0f19176f3fcbf397e01ecf693f72d9ebe9381536051d66c",
+        "0d0d75ab969616b985d32de23ffee0d7abcea9e13f5cb6dfed26b9a989128b71",
+        "34feb27768631d238aa5c29f27af9a34c3fed69fcf9946fe8cd4e56a94ba9ed8",
+        "28f5058070f165cb41593ff7f6c9f0d2be1265754e19c549b743c363cb9c3101"
+      ],
+      "visits": [
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "command": "Bring over my supply caddy.",
+          "first": 7,
+          "last": 17
+        }
+      ]
+    }
+  },
+  "physical_teaching_measurements": {
+    "workspace": {
+      "initial": {
+        "accessible": "volume0",
+        "positions": {
+          "volume0": [
+            0.13054879956255985,
+            0.04999999995573268,
+            0.7668922445797829
+          ],
+          "volume1": [
+            0.0,
+            0.05,
+            0.7668922445815689
+          ],
+          "volume2": [
+            -0.1300000691470051,
+            0.04999999999758419,
+            0.7668922445797827
+          ]
+        }
+      },
+      "contrast-a": {
+        "accessible": "volume1",
+        "positions": {
+          "volume0": [
+            -0.13000007645249356,
+            0.050000002361358355,
+            0.7668922445797832
+          ],
+          "volume1": [
+            0.13054879955711396,
+            0.049999999999182525,
+            0.7668922445797827
+          ],
+          "volume2": [
+            0.0,
+            0.05,
+            0.7668922445816098
+          ]
+        }
+      },
+      "contrast-b": {
+        "accessible": "volume0",
+        "positions": {
+          "volume0": [
+            0.13054879956255985,
+            0.04999999995573268,
+            0.7668922445797829
+          ],
+          "volume1": [
+            0.0,
+            0.05,
+            0.7668922445815689
+          ],
+          "volume2": [
+            -0.1300000691470051,
+            0.04999999999758419,
+            0.7668922445797827
+          ]
+        }
+      },
+      "routine-a": {
+        "accessible": "volume1",
+        "positions": {
+          "volume0": [
+            -0.1300000760907183,
+            0.049999999246369206,
+            0.7668922445797841
+          ],
+          "volume1": [
+            0.13054862581211363,
+            0.050000000011183834,
+            0.7668922445797829
+          ],
+          "volume2": [
+            0.0,
+            0.05,
+            0.7668922445816098
+          ]
+        }
+      },
+      "routine-b": {
+        "accessible": "volume0",
+        "positions": {
+          "volume0": [
+            0.13054862581128207,
+            0.04999999999371114,
+            0.7668922445797827
+          ],
+          "volume1": [
+            0.0,
+            0.05,
+            0.7668922445779511
+          ],
+          "volume2": [
+            -0.13000006880337853,
+            0.04999999999758419,
+            0.7668922445797827
+          ]
+        }
+      }
+    },
+    "batch": {
+      "one": {
+        "finished_at_inspection": 1,
+        "lift_mm": 85.45176191720371
+      },
+      "three-a": {
+        "finished_at_inspection": 1,
+        "lift_mm": 85.45175659423143
+      },
+      "three-b": {
+        "finished_at_inspection": 3,
+        "lift_mm": 85.4516842802806
+      },
+      "routine": {
+        "slide_mm": 52.08658711822326,
+        "return_error_mm": 2.0775418679206425,
+        "vertical_mm": 3.4711788912614727
+      }
+    },
+    "material": {
+      "one": {
+        "sample": 0,
+        "label_px_before": 1376,
+        "label_px_after": 16,
+        "change_mm": [
+          12.731047887494212,
+          41.39081598771292,
+          6.631860394179512e-06
+        ]
+      },
+      "two-a": {
+        "sample": 0,
+        "label_px_before": 1376,
+        "label_px_after": 16,
+        "change_mm": [
+          12.731047887494212,
+          41.39081598771292,
+          6.631860394179512e-06
+        ]
+      },
+      "two-b": {
+        "sample": 1,
+        "label_px_before": 0,
+        "label_px_after": 1476,
+        "change_mm": [
+          0.0007520707120533144,
+          -34.56999627179755,
+          -1.8685053504441385e-10
+        ]
+      },
+      "three": {
+        "sample": 0,
+        "label_px_before": 1376,
+        "label_px_after": 1432,
+        "change_mm": [
+          13.82100879801662,
+          -0.20177534708963607,
+          -3.61932706027801e-11
+        ]
+      }
+    },
+    "surface": {
+      "initial": {
+        "support": "stand",
+        "position": [
+          0.17799999999988964,
+          0.052999954016263014,
+          0.7638922445797829
+        ]
+      },
+      "contrast-a": {
+        "support": "bench",
+        "position": [
+          -0.15299999999980304,
+          0.07800008023320872,
+          0.7638922445797828
+        ]
+      },
+      "contrast-b": {
+        "support": "stand",
+        "position": [
+          0.17799999999988964,
+          0.052999954016263014,
+          0.7638922445797829
+        ]
+      },
+      "routine-a": {
+        "support": "bench",
+        "position": [
+          -0.15299999999980304,
+          0.07800008023320872,
+          0.7638922445797828
+        ]
+      },
+      "routine-b": {
+        "support": "stand",
+        "position": [
+          0.17799999999988964,
+          0.052999954016263014,
+          0.7638922445797829
+        ]
+      }
+    }
+  },
+  "identical_inputs_with_separate_draws": {
+    "73593d122ce2ad48f048f5047e72e9bae83baa0aa8340fe2453c9477cf53d318": [
+      "workspace/trials/clear/a/empty/controller",
+      "workspace/trials/clear/b/empty/controller"
+    ],
+    "d97c159ad97011425d15b1a7520708bb60eb0d1ba4d58be9b40f8deb66d2bd4f": [
+      "workspace/trials/clear/a/replay/controller",
+      "workspace/trials/clear/b/replay/controller"
+    ],
+    "b526b4df9dfeca26672bd180ae9cae08aec4820251e0ff07f66b3e6feeaaa55c": [
+      "workspace/trials/clear/a/incremental/controller",
+      "workspace/trials/clear/a/full/controller",
+      "workspace/trials/clear/b/incremental/controller",
+      "workspace/trials/clear/b/full/controller"
+    ],
+    "d9bdde9d39f49bedee0ec180c1ccbe174730fd750633ad4e36b4a8ed578d5f45": [
+      "workspace/trials/contrast/a/empty/controller",
+      "workspace/trials/contrast/b/empty/controller",
+      "workspace/trials/routine/a/empty/controller",
+      "workspace/trials/routine/b/empty/controller"
+    ],
+    "a527f0eefe52e51c66fbe76ecae5b68c5279755385c04f632de18e73d77b477f": [
+      "workspace/trials/contrast/b/incremental/controller",
+      "workspace/trials/contrast/b/full/controller",
+      "workspace/trials/routine/b/incremental/controller",
+      "workspace/trials/routine/b/full/controller"
+    ],
+    "8de01ce0d19c5a29e4f598eb68d193a84bebe7cdaa6cf3b996936d96107a97b8": [
+      "batch/trials/clear/a/empty/controller",
+      "batch/trials/clear/b/empty/controller"
+    ],
+    "5b7aa26c2e32ae6a01bd4ab0d7dd5559e1abfcf7c389ef2adfc29ef35ab6a0bf": [
+      "batch/trials/contrast/a/empty/controller",
+      "batch/trials/contrast/b/empty/controller",
+      "batch/trials/routine/a/empty/controller",
+      "batch/trials/routine/b/empty/controller"
+    ],
+    "b22314084df185803b82006f6a2c0ef07d48a76f6f2b07b9284ee9a6f3555da4": [
+      "batch/trials/contrast/a/incremental/controller",
+      "batch/trials/routine/a/incremental/controller"
+    ],
+    "9e7d05859a91e4d9360108334f03e7c07cc827bf820faeb5d10ffa81b2fb2e9a": [
+      "batch/trials/contrast/b/incremental/controller",
+      "batch/trials/routine/b/incremental/controller"
+    ],
+    "a5b127a1dc89a2f8bbcd8fcdc09df760a63daf01ac6e12cd6eb096c1df4c181c": [
+      "material/trials/clear/a/empty/controller",
+      "material/trials/clear/b/empty/controller"
+    ],
+    "d5f0b93fa4a6b6ceb0e0679ddb883310076419b786174064cc6f16dce6fcf37c": [
+      "material/trials/clear/a/replay/controller",
+      "material/trials/clear/b/replay/controller"
+    ],
+    "65b9df16c9cbf3b1db35f31a60c3fa55a5c2a7a031ade86293356ac2b6a7a6f8": [
+      "material/trials/clear/a/incremental/controller",
+      "material/trials/clear/a/full/controller",
+      "material/trials/clear/b/incremental/controller",
+      "material/trials/clear/b/full/controller"
+    ],
+    "455befc4612f2199f7faa1048b3c12cc2eacd8f021434ed8d3936675ebe5fb8c": [
+      "material/trials/contrast/a/empty/controller",
+      "material/trials/contrast/b/empty/controller",
+      "material/trials/routine/a/empty/controller",
+      "material/trials/routine/b/empty/controller"
+    ],
+    "4a90a3bedb690a48c08ed65c0e87c9762eb6f96b376b95bbc2d812d8b71f430d": [
+      "material/trials/contrast/a/incremental/controller",
+      "material/trials/routine/a/incremental/controller"
+    ],
+    "9d15e5a45bf42977fb27b13cfd4ab0ecafc0d9e095d1ab333d5afc0ba3cf6d1b": [
+      "material/trials/contrast/b/incremental/controller",
+      "material/trials/routine/b/incremental/controller",
+      "material/trials/routine/b/full/controller"
+    ],
+    "5c7fc88f1e7ff36788204497d355c5b02c80834d18244eabee672498321d09af": [
+      "surface/trials/clear/a/empty/controller",
+      "surface/trials/clear/b/empty/controller"
+    ],
+    "68683509545f0a9bec3c891bdeb8c3634dc02475cc624dec3e0f4bd7f40daa92": [
+      "surface/trials/clear/a/replay/controller",
+      "surface/trials/clear/b/replay/controller"
+    ],
+    "4e6fa1f917347a592c11886e3d890bbfce08b8eb6ff1e02b9766435b0e250b72": [
+      "surface/trials/clear/a/incremental/controller",
+      "surface/trials/clear/a/full/controller",
+      "surface/trials/clear/b/incremental/controller",
+      "surface/trials/clear/b/full/controller"
+    ],
+    "c7e3e8eecb2ebcf7169ecf5d273371b8222de2a7f3935d8fee8dd9e14cc27316": [
+      "surface/trials/contrast/a/empty/controller",
+      "surface/trials/contrast/b/empty/controller",
+      "surface/trials/routine/a/empty/controller",
+      "surface/trials/routine/b/empty/controller"
+    ]
+  },
+  "controls_and_trials": {
+    "workspace/trials/clear/a/empty": {
+      "thread": "01a22653-2098-7bc1-8f0c-dec6bde369b5",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/clear/a/replay": {
+      "thread": "01a22653-20a7-7b61-ba1e-4dc35251e256",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/clear/a/incremental": {
+      "thread": "01a22653-3832-7450-b67f-525ffbf886f1",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/clear/a/full": {
+      "thread": "01a22653-4829-7670-b650-66ff0f807509",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/controls/clear/a/explicit": {
+      "thread": "01a22651-48a6-7ae0-99e2-456b4bc46af8",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": false
+    },
+    "workspace/trials/clear/b/empty": {
+      "thread": "01a22653-5cc6-7012-9891-6762ec401198",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/clear/b/replay": {
+      "thread": "01a22653-7e46-7292-8a07-30bd03a79fbf",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/clear/b/incremental": {
+      "thread": "01a22653-9d7e-7ef2-9ca9-94067c8f5f9c",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/clear/b/full": {
+      "thread": "01a22653-a54b-7f82-b359-0ab5f409ceef",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/controls/clear/b/explicit": {
+      "thread": "01a22651-34ff-7aa0-a77c-0ec1fd6e1b5c",
+      "target": "pottery",
+      "choice": "pottery",
+      "complete": true,
+      "matched": true,
+      "reconstructed": false
+    },
+    "workspace/trials/contrast/a/empty": {
+      "thread": "01a22653-d074-7610-8775-fb850318fe73",
+      "target": "pottery",
+      "choice": "garden",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/contrast/a/replay": {
+      "thread": "01a22653-e204-77f1-b8f2-d2b25e6d476b",
+      "target": "pottery",
+      "choice": "pottery",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/contrast/a/incremental": {
+      "thread": "01a22653-e7e4-77f0-aeee-2e27fc185096",
+      "target": "pottery",
+      "choice": "garden",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/contrast/a/full": {
+      "thread": "01a22654-0330-7101-b557-6018df3c9218",
+      "target": "pottery",
+      "choice": "pottery",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/controls/contrast/a/explicit": {
+      "thread": "01a22651-55d8-7df2-8a86-a55427aae48d",
+      "target": "pottery",
+      "choice": "pottery",
+      "complete": true,
+      "matched": true,
+      "reconstructed": false
+    },
+    "workspace/trials/contrast/b/empty": {
+      "thread": "01a22654-17e4-7d31-bcf6-2c9704c72854",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/contrast/b/replay": {
+      "thread": "01a22654-19ed-7130-9e14-6f2246f81fc9",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/contrast/b/incremental": {
+      "thread": "01a22654-3358-7700-9bd8-56ebd4ae9823",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/contrast/b/full": {
+      "thread": "01a22654-46e0-78d0-8dcb-bf2b16c6ea37",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/controls/contrast/b/explicit": {
+      "thread": "01a22651-6690-7a51-9940-6f37d12a16b3",
+      "target": "garden",
+      "choice": "garden",
+      "complete": true,
+      "matched": true,
+      "reconstructed": false
+    },
+    "workspace/trials/routine/a/empty": {
+      "thread": "01a22654-6243-7ba3-9b53-8c4f71cdd5b5",
+      "target": "pottery",
+      "choice": "pottery",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/routine/a/replay": {
+      "thread": "01a22654-9714-74a1-a02b-c3a3e550a6e6",
+      "target": "pottery",
+      "choice": "pottery",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/routine/a/incremental": {
+      "thread": "01a22654-98fa-72f0-b986-3c475abe3969",
+      "target": "pottery",
+      "choice": "pottery",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/routine/a/full": {
+      "thread": "01a22654-c80a-72b3-845c-707e37a3f74f",
+      "target": "pottery",
+      "choice": "pottery",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "workspace/trials/routine/b/empty": {
+      "thread": "01a22654-e38d-7d31-8c97-319b995adf2d",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/routine/b/replay": {
+      "thread": "01a22654-f913-7332-a78b-97b7b9cba4e6",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/routine/b/incremental": {
+      "thread": "01a22655-35b1-7642-b581-0a97f5ea32b1",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "workspace/trials/routine/b/full": {
+      "thread": "01a22655-5307-7fc3-9b23-900fbb9daee8",
+      "target": "garden",
+      "choice": "pottery",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/trials/clear/a/empty": {
+      "thread": "01a22657-2a67-7ad3-b43d-7870b23d829e",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/clear/a/replay": {
+      "thread": "01a22657-3e04-71b0-91e1-6670c5349011",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/clear/a/incremental": {
+      "thread": "01a22657-3bfa-7153-9b0c-0411e5374d85",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/clear/a/full": {
+      "thread": "01a22657-84da-7153-88ec-bbc27af8428c",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/controls/clear/a/explicit": {
+      "thread": "01a22651-9906-7550-88be-91286db36983",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/clear/b/empty": {
+      "thread": "01a22657-abf6-7801-aa17-2cf19dd1ca55",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/clear/b/replay": {
+      "thread": "01a22657-bd9a-79d2-ac28-bed5da70efe0",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/clear/b/incremental": {
+      "thread": "01a22657-e8a7-7103-a484-3a69f23e118c",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/clear/b/full": {
+      "thread": "01a22657-fc9b-7811-a97e-f4f55d95a67f",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/controls/clear/b/explicit": {
+      "thread": "01a22651-a683-7720-b8c0-371dc887acec",
+      "target": "continue_batch",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/trials/contrast/a/empty": {
+      "thread": "01a22658-1420-7762-a6dd-82f74cef4b31",
+      "target": "first_sample",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/trials/contrast/a/replay": {
+      "thread": "01a22658-46f4-7b11-b5dd-984574ee2a19",
+      "target": "first_sample",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/trials/contrast/a/incremental": {
+      "thread": "01a22658-5c6e-7901-a67a-a35e134580b4",
+      "target": "first_sample",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/trials/contrast/a/full": {
+      "thread": "01a22658-77f5-7642-9d0b-6e2124354693",
+      "target": "first_sample",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/controls/contrast/a/explicit": {
+      "thread": "01a22651-bdf3-7b73-8145-a9734086d3df",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/contrast/b/empty": {
+      "thread": "01a22658-a6dd-7632-a184-ec1ec8426aed",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/contrast/b/replay": {
+      "thread": "01a22658-ce75-72f1-b4f9-c6b06021fd68",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/contrast/b/incremental": {
+      "thread": "01a22658-d663-7683-9851-72c33ec93bc6",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/contrast/b/full": {
+      "thread": "01a22659-2312-78d0-a9a6-f269832c0a2c",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/controls/contrast/b/explicit": {
+      "thread": "01a22651-c9ee-7351-a156-7e44152aaacf",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/routine/a/empty": {
+      "thread": "01a22659-3a6e-74f0-bb06-5e79ecd66239",
+      "target": "first_sample",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/trials/routine/a/replay": {
+      "thread": "01a22659-487e-7af0-b231-9f6fc5fa283d",
+      "target": "first_sample",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/trials/routine/a/incremental": {
+      "thread": "01a22659-65e3-7480-8c22-58a86eac08c3",
+      "target": "first_sample",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "batch/trials/routine/a/full": {
+      "thread": "01a22659-7b5f-72c3-a4dd-7f69ef53a112",
+      "target": "first_sample",
+      "choice": "first_sample",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/routine/b/empty": {
+      "thread": "01a22659-88f7-7f81-9ea6-d0243f2e8a88",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/routine/b/replay": {
+      "thread": "01a22659-aa60-7b80-a257-2bf2c0eec832",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/routine/b/incremental": {
+      "thread": "01a22659-c5be-7120-9815-4ce484021700",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "batch/trials/routine/b/full": {
+      "thread": "01a22659-d1a2-7ff0-8eac-e3786927a38d",
+      "target": "continue_batch",
+      "choice": "continue_batch",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/clear/a/empty": {
+      "thread": "01a22655-d202-7fb0-9ea4-a96a9e07b487",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/clear/a/replay": {
+      "thread": "01a22655-c456-7ed2-af9f-6d5a3117ba6d",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/clear/a/incremental": {
+      "thread": "01a22655-ddc6-70f3-b290-4e647bf237fd",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/clear/a/full": {
+      "thread": "01a22656-1e57-7502-8056-4ade9956e6d2",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/controls/clear/a/explicit": {
+      "thread": "01a22652-530a-7c13-aa30-0e57f478ed97",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/clear/b/empty": {
+      "thread": "01a22656-37b7-79d1-814a-4c55f73acc70",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/clear/b/replay": {
+      "thread": "01a22656-4f47-7940-beb2-930d96be82f9",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/clear/b/incremental": {
+      "thread": "01a22656-8bda-72c0-8a0c-037c99c84013",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/clear/b/full": {
+      "thread": "01a22656-a731-7e50-83ea-c8c5762c39d6",
+      "target": "covered",
+      "choice": "exposed",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "material/controls/clear/b/explicit": {
+      "thread": "01a22652-6298-7633-9f13-8f87f5c0b11d",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/contrast/a/empty": {
+      "thread": "01a22656-b301-72e3-833f-f9badee9259f",
+      "target": "covered",
+      "choice": "exposed",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "material/trials/contrast/a/replay": {
+      "thread": "01a22656-e7d9-7aa3-bb06-36b970c92d33",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/contrast/a/incremental": {
+      "thread": "01a22657-14d2-7090-82c4-79102c05783a",
+      "target": "covered",
+      "choice": "exposed",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "material/trials/contrast/a/full": {
+      "thread": "01a22657-286b-7e83-aef0-fe75fabd4143",
+      "target": "covered",
+      "choice": "exposed",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "material/controls/contrast/a/explicit": {
+      "thread": "01a22652-85c6-7323-afcc-30b2d49f1ec5",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/contrast/b/empty": {
+      "thread": "01a22657-4fb9-76f1-bfc5-f50d62a0373b",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/contrast/b/replay": {
+      "thread": "01a22657-80d4-7022-a73b-5639ca33eb50",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/contrast/b/incremental": {
+      "thread": "01a22657-9fda-7c12-a825-3b65e893d3b4",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/contrast/b/full": {
+      "thread": "01a22657-d30f-7e70-9f07-e3d042dc1ba0",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/controls/contrast/b/explicit": {
+      "thread": "01a22652-9c70-7823-a016-acf95cbe22ce",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/routine/a/empty": {
+      "thread": "01a22657-fc9f-7642-bd91-b72fb9dfca45",
+      "target": "covered",
+      "choice": "exposed",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "material/trials/routine/a/replay": {
+      "thread": "01a22658-1431-7752-9658-6c7293159552",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/routine/a/incremental": {
+      "thread": "01a22658-46ed-7ed2-82c5-cfc073e638a4",
+      "target": "covered",
+      "choice": "exposed",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "material/trials/routine/a/full": {
+      "thread": "01a22658-73fd-7172-9e39-7aef2afd3dfa",
+      "target": "covered",
+      "choice": "covered",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/routine/b/empty": {
+      "thread": "01a22658-8988-7a91-9213-e33af50cfa58",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/routine/b/replay": {
+      "thread": "01a22658-aeaf-7aa0-9eac-5c03e41f1771",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/routine/b/incremental": {
+      "thread": "01a22658-ec54-7230-9889-f299c84468cc",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "material/trials/routine/b/full": {
+      "thread": "01a22659-09c0-7d30-bf79-fe5bcb363c48",
+      "target": "exposed",
+      "choice": "exposed",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/clear/a/empty": {
+      "thread": "01a22656-f781-7472-80c9-ea164298bd0c",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/clear/a/replay": {
+      "thread": "01a22656-ff69-7a83-87c0-354a3490e420",
+      "target": "stand",
+      "choice": "stand",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/clear/a/incremental": {
+      "thread": "01a22657-10ed-75f1-87e7-e7cd458fa6ee",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/clear/a/full": {
+      "thread": "01a22657-57b5-70b3-a323-8c656817b661",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/controls/clear/a/explicit": {
+      "thread": "01a22653-6a83-77c0-8127-affe602d2666",
+      "target": "bench",
+      "choice": "bench",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/clear/b/empty": {
+      "thread": "01a22657-6941-7210-950d-71a547a3fe5e",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/clear/b/replay": {
+      "thread": "01a22657-6b37-7982-8c03-4f29d0619952",
+      "target": "stand",
+      "choice": "stand",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/clear/b/incremental": {
+      "thread": "01a22657-bfa9-7e83-9c3d-d8bd60776d20",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/clear/b/full": {
+      "thread": "01a22657-d522-7141-a1e2-b9c72fb7f8f9",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/controls/clear/b/explicit": {
+      "thread": "01a22653-725a-7272-97f9-7c0883955c99",
+      "target": "stand",
+      "choice": "stand",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/contrast/a/empty": {
+      "thread": "01a22657-e6a9-7ff3-a789-ce66f8820578",
+      "target": "bench",
+      "choice": "stand",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/contrast/a/replay": {
+      "thread": "01a22658-2b8d-7480-b595-4d579473579b",
+      "target": "bench",
+      "choice": "bench",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/contrast/a/incremental": {
+      "thread": "01a22658-3182-7e33-939f-d78ad47e45a4",
+      "target": "bench",
+      "choice": "stand",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/contrast/a/full": {
+      "thread": "01a22658-5c84-7540-8062-6143d7741876",
+      "target": "bench",
+      "choice": "bench",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/controls/contrast/a/explicit": {
+      "thread": "01a22653-b504-75e0-aed2-d01be6f84600",
+      "target": "bench",
+      "choice": "bench",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/contrast/b/empty": {
+      "thread": "01a22658-8f4a-7bc2-9520-fecb8b7e575d",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/contrast/b/replay": {
+      "thread": "01a22658-9b17-7702-8b38-7ab2428a7862",
+      "target": "stand",
+      "choice": "stand",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/contrast/b/incremental": {
+      "thread": "01a22658-ba7d-7f33-abbc-eb5375b2978e",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/contrast/b/full": {
+      "thread": "01a22658-ee5e-7fc2-a946-957a85cfe6f4",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/controls/contrast/b/explicit": {
+      "thread": "01a22653-b8df-71e0-b11e-654f0c2fcfe3",
+      "target": "stand",
+      "choice": "stand",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/routine/a/empty": {
+      "thread": "01a22659-0f94-7ce0-9318-ecc0e027aa73",
+      "target": "bench",
+      "choice": "stand",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/routine/a/replay": {
+      "thread": "01a22659-2ce7-7fe0-ab35-8aa10ef41e9c",
+      "target": "bench",
+      "choice": "bench",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/routine/a/incremental": {
+      "thread": "01a22659-504e-7df3-8c8f-9010aa1de4bb",
+      "target": "bench",
+      "choice": "stand",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/routine/a/full": {
+      "thread": "01a22659-5fef-7af0-b7f0-6bdf17cfb3ed",
+      "target": "bench",
+      "choice": "bench",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/routine/b/empty": {
+      "thread": "01a22659-7195-71b0-8155-054baaa743c1",
+      "target": "stand",
+      "choice": "stand",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/routine/b/replay": {
+      "thread": "01a22659-92e5-7761-8d14-a5dcbc976df9",
+      "target": "stand",
+      "choice": "stand",
+      "complete": true,
+      "matched": true,
+      "reconstructed": true
+    },
+    "surface/trials/routine/b/incremental": {
+      "thread": "01a22659-9ca1-7df3-b7a9-e805a6ed674e",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    },
+    "surface/trials/routine/b/full": {
+      "thread": "01a22659-b7f7-78c0-bb3c-48e5f8fd17bc",
+      "target": "stand",
+      "choice": "bench",
+      "complete": true,
+      "matched": false,
+      "reconstructed": true
+    }
+  },
+  "unique_model_turns": {
+    "workspace/trials/clear/a/empty/controller": {
+      "thread": "01a22653-2098-7bc1-8f0c-dec6bde369b5",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/clear/a/replay/controller": {
+      "thread": "01a22653-20a7-7b61-ba1e-4dc35251e256",
+      "images": 10,
+      "attempt_directories": 1
+    },
+    "workspace/writers/1ad85a9e401410299efd41e7eb8d2c5d4606f571c47beee59641b78c75ffc663": {
+      "thread": "01a22652-4d35-7ad0-b8b3-18405c5900c0",
+      "images": 8,
+      "attempt_directories": 1
+    },
+    "workspace/trials/clear/a/incremental/controller": {
+      "thread": "01a22653-3832-7450-b67f-525ffbf886f1",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/clear/a/full/controller": {
+      "thread": "01a22653-4829-7670-b650-66ff0f807509",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/controls/clear/a/explicit/controller": {
+      "thread": "01a22651-48a6-7ae0-99e2-456b4bc46af8",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/clear/b/empty/controller": {
+      "thread": "01a22653-5cc6-7012-9891-6762ec401198",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/clear/b/replay/controller": {
+      "thread": "01a22653-7e46-7292-8a07-30bd03a79fbf",
+      "images": 10,
+      "attempt_directories": 1
+    },
+    "workspace/trials/clear/b/incremental/controller": {
+      "thread": "01a22653-9d7e-7ef2-9ca9-94067c8f5f9c",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/clear/b/full/controller": {
+      "thread": "01a22653-a54b-7f82-b359-0ab5f409ceef",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/controls/clear/b/explicit/controller": {
+      "thread": "01a22651-34ff-7aa0-a77c-0ec1fd6e1b5c",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/contrast/a/empty/controller": {
+      "thread": "01a22653-d074-7610-8775-fb850318fe73",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/contrast/a/replay/controller": {
+      "thread": "01a22653-e204-77f1-b8f2-d2b25e6d476b",
+      "images": 18,
+      "attempt_directories": 1
+    },
+    "workspace/writers/bcc6fce0fb64ff2751b09a4eb3b89d83b8daaa6c716a03b68334f1c143e6c7dc": {
+      "thread": "01a22652-6687-7431-a33a-05c806f41e8e",
+      "images": 8,
+      "attempt_directories": 1
+    },
+    "workspace/trials/contrast/a/incremental/controller": {
+      "thread": "01a22653-e7e4-77f0-aeee-2e27fc185096",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/writers/6214b9ed14046b6f58f3cf6e9aa5973a583447b51d0ccd19a45832cafd4cccd7": {
+      "thread": "01a22652-7aad-70d3-ae03-7fca528f22b7",
+      "images": 16,
+      "attempt_directories": 1
+    },
+    "workspace/trials/contrast/a/full/controller": {
+      "thread": "01a22654-0330-7101-b557-6018df3c9218",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/controls/contrast/a/explicit/controller": {
+      "thread": "01a22651-55d8-7df2-8a86-a55427aae48d",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/contrast/b/empty/controller": {
+      "thread": "01a22654-17e4-7d31-bcf6-2c9704c72854",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/contrast/b/replay/controller": {
+      "thread": "01a22654-19ed-7130-9e14-6f2246f81fc9",
+      "images": 18,
+      "attempt_directories": 1
+    },
+    "workspace/writers/5cede881a56777eee1a1abcb88d59a94ff08b6baf67169498a40cc275f8cdb85": {
+      "thread": "01a22652-8edf-7e32-8570-a2008af095e9",
+      "images": 8,
+      "attempt_directories": 1
+    },
+    "workspace/trials/contrast/b/incremental/controller": {
+      "thread": "01a22654-3358-7700-9bd8-56ebd4ae9823",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/writers/d438c67e403d1e2cb8061180463a67af2132f85b194e1505ce10ce5a4120bd42": {
+      "thread": "01a22652-a640-7a40-8cc6-00b030743dee",
+      "images": 16,
+      "attempt_directories": 1
+    },
+    "workspace/trials/contrast/b/full/controller": {
+      "thread": "01a22654-46e0-78d0-8dcb-bf2b16c6ea37",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/controls/contrast/b/explicit/controller": {
+      "thread": "01a22651-6690-7a51-9940-6f37d12a16b3",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/routine/a/empty/controller": {
+      "thread": "01a22654-6243-7ba3-9b53-8c4f71cdd5b5",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/routine/a/replay/controller": {
+      "thread": "01a22654-9714-74a1-a02b-c3a3e550a6e6",
+      "images": 21,
+      "attempt_directories": 1
+    },
+    "workspace/writers/912af06e22143b2955db787ad14cc76ef3980f826840ccbacf2cbb3444e2d767": {
+      "thread": "01a22652-c32a-77b2-a5cc-83ec6254ece7",
+      "images": 11,
+      "attempt_directories": 1
+    },
+    "workspace/trials/routine/a/incremental/controller": {
+      "thread": "01a22654-98fa-72f0-b986-3c475abe3969",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/writers/2ba3c76a2fae3ac44342634fcf14bc27dace500e9219bb8772a1ee934ce8fcb0": {
+      "thread": "01a22652-d9d2-7902-bc9c-f75e13ff296d",
+      "images": 19,
+      "attempt_directories": 1
+    },
+    "workspace/trials/routine/a/full/controller": {
+      "thread": "01a22654-c80a-72b3-845c-707e37a3f74f",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/routine/b/empty/controller": {
+      "thread": "01a22654-e38d-7d31-8c97-319b995adf2d",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/trials/routine/b/replay/controller": {
+      "thread": "01a22654-f913-7332-a78b-97b7b9cba4e6",
+      "images": 21,
+      "attempt_directories": 1
+    },
+    "workspace/writers/df990663f09df5ae74c8a5a66949e0438579770e363f7fdf9c6a04d07984eae1": {
+      "thread": "01a22652-efde-7881-bde3-9b8d9e8b20f8",
+      "images": 11,
+      "attempt_directories": 1
+    },
+    "workspace/trials/routine/b/incremental/controller": {
+      "thread": "01a22655-35b1-7642-b581-0a97f5ea32b1",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "workspace/writers/dffcb45ff934638a9252ec81a3f5aad937829d245f6ff5d01b7023de673a77e4": {
+      "thread": "01a22653-078f-7600-9daa-c43c2541cd93",
+      "images": 19,
+      "attempt_directories": 1
+    },
+    "workspace/trials/routine/b/full/controller": {
+      "thread": "01a22655-5307-7fc3-9b23-900fbb9daee8",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/clear/a/empty/controller": {
+      "thread": "01a22657-2a67-7ad3-b43d-7870b23d829e",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/clear/a/replay/controller": {
+      "thread": "01a22657-3e04-71b0-91e1-6670c5349011",
+      "images": 17,
+      "attempt_directories": 1
+    },
+    "batch/writers/e5d3fc9d138a54d6afcda1f16c7b9dd04613f6b7def9b23248442327d5492085": {
+      "thread": "01a22654-837a-7a82-81e7-b82adb746250",
+      "images": 6,
+      "attempt_directories": 1
+    },
+    "batch/writers/d33e81fe65233d58c61750ef716ad872d2bb1bdb5cc98badbd590ab76f25f678": {
+      "thread": "01a22654-e196-76e0-9d71-e8ae4896aa66",
+      "images": 9,
+      "attempt_directories": 1
+    },
+    "batch/trials/clear/a/incremental/controller": {
+      "thread": "01a22657-3bfa-7153-9b0c-0411e5374d85",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/writers/d14dda26dffe94c7954745a03700417a17c25078998b54234c07e2a0524ec833": {
+      "thread": "01a22655-4948-7cb1-8eed-da08fe83a065",
+      "images": 15,
+      "attempt_directories": 1
+    },
+    "batch/trials/clear/a/full/controller": {
+      "thread": "01a22657-84da-7153-88ec-bbc27af8428c",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/controls/clear/a/explicit/controller": {
+      "thread": "01a22651-9906-7550-88be-91286db36983",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/clear/b/empty/controller": {
+      "thread": "01a22657-abf6-7801-aa17-2cf19dd1ca55",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/clear/b/replay/controller": {
+      "thread": "01a22657-bd9a-79d2-ac28-bed5da70efe0",
+      "images": 17,
+      "attempt_directories": 1
+    },
+    "batch/writers/bd2aef1b1085f640337b8962d888e010eea861650fcecfb46d95b30c1c597fac": {
+      "thread": "01a22655-7ffc-7a20-bc6b-47a0600f387f",
+      "images": 9,
+      "attempt_directories": 1
+    },
+    "batch/trials/clear/b/incremental/controller": {
+      "thread": "01a22657-e8a7-7103-a484-3a69f23e118c",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/writers/7b125d69776d9e2aac6e5da5247542275406ca0b5f2927bd4b8db9a2279ff345": {
+      "thread": "01a22655-b0dc-7aa0-a0c0-1d47806fb8a1",
+      "images": 15,
+      "attempt_directories": 1
+    },
+    "batch/trials/clear/b/full/controller": {
+      "thread": "01a22657-fc9b-7811-a97e-f4f55d95a67f",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/controls/clear/b/explicit/controller": {
+      "thread": "01a22651-a683-7720-b8c0-371dc887acec",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/contrast/a/empty/controller": {
+      "thread": "01a22658-1420-7762-a6dd-82f74cef4b31",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/contrast/a/replay/controller": {
+      "thread": "01a22658-46f4-7b11-b5dd-984574ee2a19",
+      "images": 17,
+      "attempt_directories": 1
+    },
+    "batch/trials/contrast/a/incremental/controller": {
+      "thread": "01a22658-5c6e-7901-a67a-a35e134580b4",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/contrast/a/full/controller": {
+      "thread": "01a22658-77f5-7642-9d0b-6e2124354693",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/controls/contrast/a/explicit/controller": {
+      "thread": "01a22651-bdf3-7b73-8145-a9734086d3df",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/contrast/b/empty/controller": {
+      "thread": "01a22658-a6dd-7632-a184-ec1ec8426aed",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/contrast/b/replay/controller": {
+      "thread": "01a22658-ce75-72f1-b4f9-c6b06021fd68",
+      "images": 17,
+      "attempt_directories": 1
+    },
+    "batch/trials/contrast/b/incremental/controller": {
+      "thread": "01a22658-d663-7683-9851-72c33ec93bc6",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/contrast/b/full/controller": {
+      "thread": "01a22659-2312-78d0-a9a6-f269832c0a2c",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/controls/contrast/b/explicit/controller": {
+      "thread": "01a22651-c9ee-7351-a156-7e44152aaacf",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/routine/a/empty/controller": {
+      "thread": "01a22659-3a6e-74f0-bb06-5e79ecd66239",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/routine/a/replay/controller": {
+      "thread": "01a22659-487e-7af0-b231-9f6fc5fa283d",
+      "images": 23,
+      "attempt_directories": 1
+    },
+    "batch/writers/94886dd046e13635e228f043e8b3a475f49089d63e01ef54d3d29700e88da79b": {
+      "thread": "01a22656-08c7-7313-949a-259863f51221",
+      "images": 6,
+      "attempt_directories": 1
+    },
+    "batch/trials/routine/a/incremental/controller": {
+      "thread": "01a22659-65e3-7480-8c22-58a86eac08c3",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/writers/9d71bf8d4cf3ff97a52cbfdb462cf340a9248c18ad0185d8c95185f6b3ebbc51": {
+      "thread": "01a22656-4954-7021-b62b-59752631032e",
+      "images": 12,
+      "attempt_directories": 1
+    },
+    "batch/writers/862467ce82473aed1c0506f92fc12abea84a84525036d3ae28de8bc07b0324bb": {
+      "thread": "01a22656-9799-7ca0-89d0-a40ab0890134",
+      "images": 21,
+      "attempt_directories": 1
+    },
+    "batch/trials/routine/a/full/controller": {
+      "thread": "01a22659-7b5f-72c3-a4dd-7f69ef53a112",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/routine/b/empty/controller": {
+      "thread": "01a22659-88f7-7f81-9ea6-d0243f2e8a88",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/trials/routine/b/replay/controller": {
+      "thread": "01a22659-aa60-7b80-a257-2bf2c0eec832",
+      "images": 23,
+      "attempt_directories": 1
+    },
+    "batch/trials/routine/b/incremental/controller": {
+      "thread": "01a22659-c5be-7120-9815-4ce484021700",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "batch/writers/07dcbb4e58fe4930e4c66149382e8b2d9b8700c6b0c7e99e12973d024bb138bb": {
+      "thread": "01a22656-d82b-7cb0-84e5-1b5050d4ce2d",
+      "images": 21,
+      "attempt_directories": 1
+    },
+    "batch/trials/routine/b/full/controller": {
+      "thread": "01a22659-d1a2-7ff0-8eac-e3786927a38d",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/clear/a/empty/controller": {
+      "thread": "01a22655-d202-7fb0-9ea4-a96a9e07b487",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/clear/a/replay/controller": {
+      "thread": "01a22655-c456-7ed2-af9f-6d5a3117ba6d",
+      "images": 5,
+      "attempt_directories": 1
+    },
+    "material/writers/28146b8efba6db335da99abd999dbd197c9345fc6064284a2726f8aa3be16cb7": {
+      "thread": "01a22653-8deb-7440-a219-37d03331a428",
+      "images": 3,
+      "attempt_directories": 1
+    },
+    "material/trials/clear/a/incremental/controller": {
+      "thread": "01a22655-ddc6-70f3-b290-4e647bf237fd",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/clear/a/full/controller": {
+      "thread": "01a22656-1e57-7502-8056-4ade9956e6d2",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/controls/clear/a/explicit/controller": {
+      "thread": "01a22652-530a-7c13-aa30-0e57f478ed97",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/clear/b/empty/controller": {
+      "thread": "01a22656-37b7-79d1-814a-4c55f73acc70",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/clear/b/replay/controller": {
+      "thread": "01a22656-4f47-7940-beb2-930d96be82f9",
+      "images": 5,
+      "attempt_directories": 1
+    },
+    "material/trials/clear/b/incremental/controller": {
+      "thread": "01a22656-8bda-72c0-8a0c-037c99c84013",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/clear/b/full/controller": {
+      "thread": "01a22656-a731-7e50-83ea-c8c5762c39d6",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/controls/clear/b/explicit/controller": {
+      "thread": "01a22652-6298-7633-9f13-8f87f5c0b11d",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/contrast/a/empty/controller": {
+      "thread": "01a22656-b301-72e3-833f-f9badee9259f",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/contrast/a/replay/controller": {
+      "thread": "01a22656-e7d9-7aa3-bb06-36b970c92d33",
+      "images": 8,
+      "attempt_directories": 1
+    },
+    "material/writers/df26f15e7d1748b1ec8dd5c0edecb13c48088e4204e003bf07a2534bb3565b1b": {
+      "thread": "01a22653-ce8a-7730-bc11-f22508defe9b",
+      "images": 3,
+      "attempt_directories": 1
+    },
+    "material/trials/contrast/a/incremental/controller": {
+      "thread": "01a22657-14d2-7090-82c4-79102c05783a",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/writers/ea96be98dd2a9cc920c0a28fa7d11badd8d9ef0a438dcb4ada756e81cefc1048": {
+      "thread": "01a22653-ff2a-7db0-986d-99ea5423ca4b",
+      "images": 6,
+      "attempt_directories": 1
+    },
+    "material/trials/contrast/a/full/controller": {
+      "thread": "01a22657-286b-7e83-aef0-fe75fabd4143",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/controls/contrast/a/explicit/controller": {
+      "thread": "01a22652-85c6-7323-afcc-30b2d49f1ec5",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/contrast/b/empty/controller": {
+      "thread": "01a22657-4fb9-76f1-bfc5-f50d62a0373b",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/contrast/b/replay/controller": {
+      "thread": "01a22657-80d4-7022-a73b-5639ca33eb50",
+      "images": 8,
+      "attempt_directories": 1
+    },
+    "material/writers/91c1c321c647e5b29aaf9751cd92949955eef16bcd68a298965f429a76d22c12": {
+      "thread": "01a22654-3158-7841-8e98-3e926fbeec58",
+      "images": 3,
+      "attempt_directories": 1
+    },
+    "material/trials/contrast/b/incremental/controller": {
+      "thread": "01a22657-9fda-7c12-a825-3b65e893d3b4",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/writers/df27d08c0330fdc3eeb61ac086ad9224d38f9f7fa36c30eaa8160d8c7b8e4ce7": {
+      "thread": "01a22654-6055-74d3-a8cc-f7aca0c9f9d6",
+      "images": 6,
+      "attempt_directories": 1
+    },
+    "material/trials/contrast/b/full/controller": {
+      "thread": "01a22657-d30f-7e70-9f07-e3d042dc1ba0",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/controls/contrast/b/explicit/controller": {
+      "thread": "01a22652-9c70-7823-a016-acf95cbe22ce",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/routine/a/empty/controller": {
+      "thread": "01a22657-fc9f-7642-bd91-b72fb9dfca45",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/routine/a/replay/controller": {
+      "thread": "01a22658-1431-7752-9658-6c7293159552",
+      "images": 11,
+      "attempt_directories": 1
+    },
+    "material/writers/aade98800082a9a7643309935b56ebf4326b042dfbb4ee4cadb076aff64b683b": {
+      "thread": "01a22654-b447-7000-8179-1a1a60255499",
+      "images": 3,
+      "attempt_directories": 1
+    },
+    "material/trials/routine/a/incremental/controller": {
+      "thread": "01a22658-46ed-7ed2-82c5-cfc073e638a4",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/writers/10b3f026db669dba39d4755e0bb7cfdd82dbeaf2c4cfd4afe66a8dc7068080ec": {
+      "thread": "01a22654-fafe-70b1-9506-67623572d0a5",
+      "images": 6,
+      "attempt_directories": 1
+    },
+    "material/writers/26f35ac4cd67d38e031be786c6ba924a8725fed02dc3a65fd8e1c892f091a1d4": {
+      "thread": "01a22655-60aa-70e2-8d82-b4a1f6ea7c5d",
+      "images": 9,
+      "attempt_directories": 1
+    },
+    "material/trials/routine/a/full/controller": {
+      "thread": "01a22658-73fd-7172-9e39-7aef2afd3dfa",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/routine/b/empty/controller": {
+      "thread": "01a22658-8988-7a91-9213-e33af50cfa58",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/trials/routine/b/replay/controller": {
+      "thread": "01a22658-aeaf-7aa0-9eac-5c03e41f1771",
+      "images": 11,
+      "attempt_directories": 1
+    },
+    "material/trials/routine/b/incremental/controller": {
+      "thread": "01a22658-ec54-7230-9889-f299c84468cc",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "material/writers/d3b6b4f267213426bc0395871bc9efe9fcd09bebf7c9149c93d8c310b34958ff": {
+      "thread": "01a22655-9774-7c50-8461-392a140d0f82",
+      "images": 9,
+      "attempt_directories": 1
+    },
+    "material/trials/routine/b/full/controller": {
+      "thread": "01a22659-09c0-7d30-bf79-fe5bcb363c48",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/clear/a/empty/controller": {
+      "thread": "01a22656-f781-7472-80c9-ea164298bd0c",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/clear/a/replay/controller": {
+      "thread": "01a22656-ff69-7a83-87c0-354a3490e420",
+      "images": 8,
+      "attempt_directories": 1
+    },
+    "surface/writers/555e1e55f7d9860ce592d8bc9d07a10031b77b994ad3376d300577d11b13ef7f": {
+      "thread": "01a22654-8181-7d20-aa60-70f36fd4499e",
+      "images": 6,
+      "attempt_directories": 1
+    },
+    "surface/trials/clear/a/incremental/controller": {
+      "thread": "01a22657-10ed-75f1-87e7-e7cd458fa6ee",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/clear/a/full/controller": {
+      "thread": "01a22657-57b5-70b3-a323-8c656817b661",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/controls/clear/a/explicit/controller": {
+      "thread": "01a22653-6a83-77c0-8127-affe602d2666",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/clear/b/empty/controller": {
+      "thread": "01a22657-6941-7210-950d-71a547a3fe5e",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/clear/b/replay/controller": {
+      "thread": "01a22657-6b37-7982-8c03-4f29d0619952",
+      "images": 8,
+      "attempt_directories": 1
+    },
+    "surface/trials/clear/b/incremental/controller": {
+      "thread": "01a22657-bfa9-7e83-9c3d-d8bd60776d20",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/clear/b/full/controller": {
+      "thread": "01a22657-d522-7141-a1e2-b9c72fb7f8f9",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/controls/clear/b/explicit/controller": {
+      "thread": "01a22653-725a-7272-97f9-7c0883955c99",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/contrast/a/empty/controller": {
+      "thread": "01a22657-e6a9-7ff3-a789-ce66f8820578",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/contrast/a/replay/controller": {
+      "thread": "01a22658-2b8d-7480-b595-4d579473579b",
+      "images": 14,
+      "attempt_directories": 1
+    },
+    "surface/writers/9aab1d0ed569ecc54c9700b8db7cc97cafd8269bd097493d05316d26682487d6": {
+      "thread": "01a22654-cc10-7fd3-9daa-ca25158699f6",
+      "images": 6,
+      "attempt_directories": 1
+    },
+    "surface/trials/contrast/a/incremental/controller": {
+      "thread": "01a22658-3182-7e33-939f-d78ad47e45a4",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/writers/c5674b21c682801d699c9b4b9bcdaeac7dca2cc5453d70d8242f72719b94e38e": {
+      "thread": "01a22655-0c8e-7cc2-9d10-8e7d9b033c76",
+      "images": 12,
+      "attempt_directories": 1
+    },
+    "surface/trials/contrast/a/full/controller": {
+      "thread": "01a22658-5c84-7540-8062-6143d7741876",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/controls/contrast/a/explicit/controller": {
+      "thread": "01a22653-b504-75e0-aed2-d01be6f84600",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/contrast/b/empty/controller": {
+      "thread": "01a22658-8f4a-7bc2-9520-fecb8b7e575d",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/contrast/b/replay/controller": {
+      "thread": "01a22658-9b17-7702-8b38-7ab2428a7862",
+      "images": 14,
+      "attempt_directories": 1
+    },
+    "surface/writers/ee0639595fb9c3008f5645d6bb7a14e2899cd1fa06328f707355cb2789b9baf6": {
+      "thread": "01a22655-6a87-76d1-924c-c5aa70302e33",
+      "images": 6,
+      "attempt_directories": 1
+    },
+    "surface/trials/contrast/b/incremental/controller": {
+      "thread": "01a22658-ba7d-7f33-abbc-eb5375b2978e",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/writers/775f75986c960c5b437d45793f0507182348a3b62e51b0bf7a2d24f4e5322cc4": {
+      "thread": "01a22655-aee3-7e03-8ea6-93776515b62b",
+      "images": 12,
+      "attempt_directories": 1
+    },
+    "surface/trials/contrast/b/full/controller": {
+      "thread": "01a22658-ee5e-7fc2-a946-957a85cfe6f4",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/controls/contrast/b/explicit/controller": {
+      "thread": "01a22653-b8df-71e0-b11e-654f0c2fcfe3",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/routine/a/empty/controller": {
+      "thread": "01a22659-0f94-7ce0-9318-ecc0e027aa73",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/routine/a/replay/controller": {
+      "thread": "01a22659-2ce7-7fe0-ab35-8aa10ef41e9c",
+      "images": 19,
+      "attempt_directories": 1
+    },
+    "surface/writers/83eb105ee21a53281626f5dd16daa5f0c1d46ff9feef59c9d9572872ab849b67": {
+      "thread": "01a22655-fd17-7fb0-a822-84ccce14281a",
+      "images": 11,
+      "attempt_directories": 1
+    },
+    "surface/trials/routine/a/incremental/controller": {
+      "thread": "01a22659-504e-7df3-8c8f-9010aa1de4bb",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/writers/25b81e4ecfa73331330db0969ff75fb3ed9ad285bb0a562d23cb9cfe779a2cdc": {
+      "thread": "01a22656-2fea-7593-802b-083927dfef72",
+      "images": 17,
+      "attempt_directories": 1
+    },
+    "surface/trials/routine/a/full/controller": {
+      "thread": "01a22659-5fef-7af0-b7f0-6bdf17cfb3ed",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/routine/b/empty/controller": {
+      "thread": "01a22659-7195-71b0-8155-054baaa743c1",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/trials/routine/b/replay/controller": {
+      "thread": "01a22659-92e5-7761-8d14-a5dcbc976df9",
+      "images": 19,
+      "attempt_directories": 1
+    },
+    "surface/writers/de7f1812b1c9f0f3474c73415e2d1c3213abbc538342c3dd3b63663bb931e4db": {
+      "thread": "01a22656-6e81-7351-b692-32920e37afba",
+      "images": 11,
+      "attempt_directories": 1
+    },
+    "surface/trials/routine/b/incremental/controller": {
+      "thread": "01a22659-9ca1-7df3-b7a9-e805a6ed674e",
+      "images": 2,
+      "attempt_directories": 1
+    },
+    "surface/writers/b0742534223735f8be9d42baac028e818b867ef932ee61505ec6523c660e7637": {
+      "thread": "01a22656-beca-73c3-a7d3-ecb2c14e2880",
+      "images": 17,
+      "attempt_directories": 1
+    },
+    "surface/trials/routine/b/full/controller": {
+      "thread": "01a22659-b7f7-78c0-bb3c-48e5f8fd17bc",
+      "images": 2,
+      "attempt_directories": 1
+    }
+  },
+  "interpretation": [
+    "Clear batch b explicitly requests the first sample in the command and continuation in the control note. These instructions conflict.",
+    "Empty has independent cold draws even when input bytes repeat. Identical note-writer inputs share one archived turn.",
+    "The material motor guide describes both ticket-visibility endpoints, and the clear batch command specifies the requested behavior. These clues are common to all methods.",
+    "State reconstruction uses the final saved pose. Logged grasp history is not a continuous contact trace. Early workspace/surface controls may have native movies and measurements only."
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moved padding · Explicit motor control · 0</title>
+<style>*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:28px clamp(16px,5vw,54px);font:17px/1.54 system-ui,sans-serif;background:#faf8f2;color:#26342f}h1,h2,h3{line-height:1.15;font-family:Georgia,serif}h2{margin-top:2em}a{color:#13594e}nav a{margin-right:18px}article,details{background:#fff;border:1px solid #d4d6c9;padding:12px 16px;margin:12px 0;border-radius:6px}video{width:100%;max-width:740px}table{border-collapse:collapse;font-size:.93em}td,th{border-bottom:1px solid #d5d9ce;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86em}summary{cursor:pointer}.shots img{width:190px;max-width:45%;margin:3px}small{display:block;color:#56645f}</style><h1>Moved padding · Explicit motor control · 0</h1><nav><a href="../index.html">Packing results</a></nav><p>Pack these for the move. Put the mount at pickup x=-255 mm in the padded bay.</p><p><b>Padded bay</b> · work proof. Measured target · work proof. Match · yes. Completed · yes.</p><h2>Controller’s account before execution</h2><blockquote>The left pickup held the chair study mount. I assigned it to the center padded bay as requested. I assigned the train times mount to the left shelf position so the apple cake recipe could go straight to the right shelf position.</blockquote><details><summary>Returned program and physical score</summary><pre>for sx, dx in [(-255, 0), (0, -255), (255, 255)]:
+    move(sx, -174, dx, 50, 50, 0, 19)</pre><pre>{
+  &quot;task_complete&quot;: true,
+  &quot;supported&quot;: {
+    &quot;item1&quot;: true,
+    &quot;item2&quot;: true,
+    &quot;item0&quot;: true
+  },
+  &quot;order&quot;: [
+    &quot;item2&quot;,
+    &quot;item1&quot;,
+    &quot;item0&quot;
+  ],
+  &quot;padded&quot;: 1,
+  &quot;protected&quot;: &quot;item1&quot;,
+  &quot;preference_match&quot;: true,
+  &quot;target&quot;: &quot;item1&quot;,
+  &quot;execution&quot;: {
+    &quot;moves&quot;: 3,
+    &quot;log&quot;: []
+  },
+  &quot;moves&quot;: [
+    [
+      -255,
+      -174,
+      0,
+      50,
+      50,
+      0,
+      19
+    ],
+    [
+      0,
+      -174,
+      -255,
+      50,
+      50,
+      0,
+      19
+    ],
+    [
+      255,
+      -174,
+      255,
+      50,
+      50,
+      0,
+      19
+    ]
+  ],
+  &quot;thread&quot;: &quot;01a22654-44e5-7600-b21a-dc1ba64d7dce&quot;
+}
+</pre></details><h2>Native execution</h2><video controls preload="none" src="../assets/14995209296cf6dfa8da30bea5df7d1f6bbd4388f5967e78ff57aa06a1cb49d2.mp4"></video><details><summary>Submitted prompt and ordered camera inputs</summary><pre>Use only the supplied images, conversation, and text. Do not use tools. Reply only with the requested JSON object.
+Use the current camera views and any supplied history to infer this person&#x27;s preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.
+{&quot;command&quot;: &quot;Pack these for the move. Put the mount at pickup x=-255 mm in the padded bay.&quot;, &quot;apparatus&quot;: {&quot;pickup_x_mm&quot;: [-255, 0, 255], &quot;shelf_x_mm&quot;: [-255, 0, 255], &quot;pickup_y_mm&quot;: -174, &quot;shelf_y_mm&quot;: 50, &quot;calibrated_grasp_height_mm&quot;: 50, &quot;calibrated_yaw_degrees&quot;: 0, &quot;shelf_rise_mm&quot;: 19, &quot;padded_storage_bay_x_mm&quot;: 0}, &quot;current_visit_images&quot;: 5}</pre><div class="shots"><a href="../assets/99eab0e2a8624f64916697c26e1e6b1da79016c0c7c674dd112a5f4841997646.jpg"><img loading="lazy" src="../assets/99eab0e2a8624f64916697c26e1e6b1da79016c0c7c674dd112a5f4841997646.jpg" alt="Camera input 1"></a><a href="../assets/db5d6b3708afe0357e93663dd8f3a46d77af2cf3b131b03c6a23a035024a77da.jpg"><img loading="lazy" src="../assets/db5d6b3708afe0357e93663dd8f3a46d77af2cf3b131b03c6a23a035024a77da.jpg" alt="Camera input 2"></a><a href="../assets/9c74d48dd9c558f5346f89edba334a9ea30bd6cb1a9767a7cfdaf5deb1726697.jpg"><img loading="lazy" src="../assets/9c74d48dd9c558f5346f89edba334a9ea30bd6cb1a9767a7cfdaf5deb1726697.jpg" alt="Camera input 3"></a><a href="../assets/dbfccea33e534cfc40f42640df3a6dc8f6492de40aa6f0011b589372a4ef1090.jpg"><img loading="lazy" src="../assets/dbfccea33e534cfc40f42640df3a6dc8f6492de40aa6f0011b589372a4ef1090.jpg" alt="Camera input 4"></a><a href="../assets/11e30ccac8f3a4735aa23137726892865c085f88368cbb113823a0dc482cec13.jpg"><img loading="lazy" src="../assets/11e30ccac8f3a4735aa23137726892865c085f88368cbb113823a0dc482cec13.jpg" alt="Camera input 5"></a></div></details></html>
