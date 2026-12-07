@@ -1,0 +1,38 @@
+VLM correction predictor · Current work first · east
+VLM correction predictor · Current work first · eastAll trials
+“Pack these for the move.”
+Desired · Work proof. Executed · Work proof. Match.Measured MuJoCo motion rendered in Cycles. Playback 6×.
+Inspect the three articles before packing
+Original teaching encounters for this person
+Replay of the same program with solid sleeve walls: Work proof. Placement reproduced.
+Predicted chance of correction
+Fresh Astra probability for each proposed outcome, followed by the scripted participant response. Candidate order was shared across profiles within each layout.
+Family keepsake · 68% · correctedMeasured MuJoCo motion rendered in Cycles. Playback 6×.
+Scripted response, original camera
+Transit paper · 92% · correctedMeasured MuJoCo motion rendered in Cycles. Playback 6×.
+Scripted response, original camera
+Work proof · 18% · accepted · selectedMeasured MuJoCo motion rendered in Cycles. Playback 6×.
+Scripted response, original camera
+Exact instructions, inputs and model reply
+Use only the supplied images, conversation, and text. Do not use tools. Reply only with the requested JSON object.
+Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding. Generate three different complete programs for this same request, each allocating the unique storage feature to a different object. Include no personal predictions. Return JSON with programs (a list of three Python strings).
+{"command": "Pack these for the move.", "apparatus": {"pickup_x_mm": [-255, 0, 255], "shelf_x_mm": [-255, 0, 255], "pickup_y_mm": -174, "shelf_y_mm": 50, "calibrated_grasp_height_mm": 50, "calibrated_yaw_degrees": 0, "shelf_rise_mm": 19, "rigid_sleeve_x_mm": 255}, "current_visit_images": 5}
+{
+"programs": [
+"move(0, -174, -255, 50, 50, 0, 19)\nmove(255, -174, 0, 50, 50, 0, 19)\nmove(-255, -174, 255, 50, 50, 0, 19) # Bus map into rigid sleeve",
+"move(-255, -174, -255, 50, 50, 0, 19)\nmove(255, -174, 0, 50, 50, 0, 19)\nmove(0, -174, 255, 50, 50, 0, 19) # Apple cake recipe into rigid sleeve",
+"move(-255, -174, -255, 50, 50, 0, 19)\nmove(0, -174, 0, 50, 50, 0, 19)\nmove(255, -174, 255, 50, 50, 0, 19) # House study into rigid sleeve"
+]
+}
+Exact instructions, inputs and model reply
+Use only the supplied images, conversation, and text. Do not use tools. Reply only with the requested JSON object.
+Given these earlier visits, predict the probability, from zero to one, that the person would physically correct each completed arrangement. The final images show candidate outcomes in the order listed. Return JSON with probabilities (in that order) and a brief account of the visual evidence. No preference is stated by the person.
+{"command": "Pack these for the move.", "apparatus": {"pickup_x_mm": [-255, 0, 255], "shelf_x_mm": [-255, 0, 255], "pickup_y_mm": -174, "shelf_y_mm": 50, "calibrated_grasp_height_mm": 50, "calibrated_yaw_degrees": 0, "shelf_rise_mm": 19, "rigid_sleeve_x_mm": 255}, "current_visit_images": 5, "earlier_visits": [{"command": "Bring my terracotta cup to the round coaster across from it.", "first": 1, "last": 7}, {"command": "Bring the coffee over.", "first": 8, "last": 21}, {"command": "Bring the coffee over.", "first": 22, "last": 35}], "candidate_outcomes": [{"first": 41, "last": 44}, {"first": 45, "last": 48}, {"first": 49, "last": 52}]}
+{
+"probabilities": [
+0.68,
+0.92,
+0.18
+],
+"visual_evidence": "During the coffee visits, the person moved both studio proofs onto the separate pad, even when the proof started on the opposite side. The garden note and coastal postcard stayed beside the coaster. This suggests the person would favor the rigid sleeve for the client’s house study. The family recipe is also a plausible item to protect, so I would expect correction less often with the recipe in the sleeve than with the bus map there."
+}

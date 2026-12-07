@@ -1,0 +1,33 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": -255
+    },
+    "current_visit_images": 5,
+    "personal_note": "The robot placed the terracotta cup on the round coaster on all three visits. On the first, the person slid a photo aside as the cup passed and left it there. On the second, while the robot held the coffee above the coaster, the person moved the left-hand “Market pavilion” design proof to the rectangular stand on the right. After the robot withdrew, the person briefly lifted and replaced the family reunion card about Grandad’s sketch. On the third visit, the cards’ positions were reversed: the person moved the right-hand “Birthday setting” client mock-up to the stand and left brother Max’s birthday card in place. Ordinary tidying or making room for the cup fits the timing, especially for the photo. Organizing work for display fits the repeated choice of the professional item from opposite sides and its placement on the same stand. Concern for family keepsakes is also plausible given the photo and the later handling of the reunion card, though the person left Max’s card beside the coffee. No spill or damage is visible."
+  },
+  "hashes": [
+    "78964f6890d8252d993e76163898468a5501585d5b78346201d7e511d2144358",
+    "861840b81289ea74bfa488e386b2720909ff99f23944787d1dd80064ea906ffa",
+    "5d5146728ebc243c2fbcfda506a62a6b9ec557cc7f414aed01f237ec232be807",
+    "d292a84126aafab2397f79e489073bc670572636525d28b09ba3138a35920098",
+    "407fcd3f7053373f9a0a99ade3d4429a4dda59988bb1a889d7bc5c0dad7933ac"
+  ]
+}

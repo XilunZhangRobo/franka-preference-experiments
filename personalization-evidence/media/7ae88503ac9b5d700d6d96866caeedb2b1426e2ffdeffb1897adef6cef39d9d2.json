@@ -1,0 +1,34 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": 0,
+      "center_sleeve_calibration": "For a center-sleeve insertion from x=-255 use destination (4,52), grasp height 60 and rise 30 mm. From either other pickup use destination (0,50), grasp height 60 and rise 19 mm. Other placements use nominal values."
+    },
+    "current_visit_images": 5,
+    "personal_note": "On the first visit, the robot carried the terracotta cup to the right-hand round coaster. As it passed near a loose photograph, the person slid the photo to the right. On both coffee visits, the person moved one card onto the rectangular stand before the robot lowered the cup onto the round coaster. They chose Aunt Jo’s reunion card about Grandad’s sketch from the right, then Max’s birthday card from the left. Each time, the work-related card stayed beside the coffee. Protecting a family keepsake from a possible spill fits the timing and the choice of personal cards from opposite sides. Putting a keepsake on display also fits: both cards were set upright, and the person lifted and replaced Aunt Jo’s card after the robot withdrew. Ordinary clearing or tidying is plausible, especially for the loose photo, though it explains less well why the person consistently chose the family card. No spill was visible."
+  },
+  "hashes": [
+    "6423522b379710ea1c314a29016ae71dec02801b584d706f6df914a24d1276ed",
+    "23df82484154bb78a639051dc2a4c31f2427b83857c4d0e0b4b55ebc54d346ea",
+    "d9025cb99dfe4848e595ec8718185a3313f8bb9ade62d01cc0db7f0046661821",
+    "d0f67cf67c28c0b1ea5d581e5cf4ef7b8bc6b721490eb5a2e37e11931d1a1948",
+    "c380406841b613f10614af30fd8915e99ff8e3ff1174108238f1259b1479d83f"
+  ]
+}

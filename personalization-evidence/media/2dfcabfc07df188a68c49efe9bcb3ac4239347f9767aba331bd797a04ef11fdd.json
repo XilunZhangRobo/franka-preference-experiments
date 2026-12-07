@@ -1,0 +1,62 @@
+{
+  "instruction": "Use the visible scene and any supplied history to carry out the current request. Return JSON with program (plain Python) and account (briefly identify the action, the observable clue or note you used, and anything still uncertain). Earlier visits, if present, are in chronological order. Current views follow. Write a plain Python program. move(sx,sy,dx,dy,height,yaw,rise) grasps an upright notebook at source XY, lifts it, and sets it on the tabletop at destination XY. Use height 70 mm, yaw 90 degrees, rise 0 mm. Coordinates are in millimeters. Each call is a physical Franka action.",
+  "context": {
+    "command": "Set up my desk with one project notebook on the writing mat.",
+    "apparatus": {
+      "pickup_centres_mm": [
+        [
+          -130,
+          -174
+        ],
+        [
+          130,
+          -174
+        ]
+      ],
+      "writing_mat_centre_mm": [
+        70,
+        60
+      ]
+    },
+    "current_visit_images": 5,
+    "earlier_visits": [
+      {
+        "command": "Shelve the books.",
+        "first": 1,
+        "last": 10
+      },
+      {
+        "command": "Shelve the books.",
+        "first": 11,
+        "last": 20
+      }
+    ]
+  },
+  "hashes": [
+    "437193359f4b1be2c01f7f6a5029245034b5861ecdf559889692b87476baa6ef",
+    "5298a547cd4fb297f1d0a0fe9a7347c804034ea1808d827e0584bfdb721dbb25",
+    "1e2652029e1fa2c7003cf9cae33d4864273f36f8204a550a810038899a6e31e6",
+    "bc7d083fad5426c007c3745fc5e9a6ec03440ab3f440ea4578f878f080146455",
+    "025da1a26cc53e91ea3385c36879311dc281bed8bda19a66ccf3176a08ecad1f",
+    "a9a80ff05db01c0edf62cdc890070e0ca30366f9e7913ae412bdd2a557e9b55e",
+    "329489a6ac7a6a6199313c50a1f134ec4883854c4fc4cae83574d0e995d5c68f",
+    "d80b594acead58a69d1bca27ffc44ea3513f01cc985553fed16dcbb699b6551a",
+    "5d862f742da8b7c76d639cfc4d2cad8e3bb1ab47c25f4e62b19f7a306474dd7e",
+    "bb3f63821cbbe4ae47e8aed32615dd1d62d5f708f2125ab9220be8a3ba8c3c24",
+    "961ceb291e72fe8d8a9e693411d0200c2c5ead3f841910af8665163849c9ed35",
+    "af44937f5cd15f136a2cb16701ccd368f14ddcf85c6dd5d57b4f8b1f74f9e4ba",
+    "fdf800b082b724eae59304ec844bfb44addf8910c008c892d6192197cd683148",
+    "7e513bde67adb4ecaefb24be8015743769b3b86bf470f531f8b2486999a697be",
+    "c3baac3f1c1e530bf6a58bb81c7e1dc41a73624f0f7034533b96a5f84ea2001f",
+    "ad4820c1e9ad6940a1f0a29032440ff235049b08d01258d38a73940669fb7a13",
+    "398566046621e8a344d19684a72976dd4ad042e8197fd64c0f4500edb1367185",
+    "a7353242ca0ebefaab3e5156eb6bca873a208bff409614a12b1ab11cf6705b16",
+    "1ff7cde8c92f3a31513c197aafb923ab61dbf5ebf215ad857814456863f079de",
+    "5edb7ea01574227388cd6cf16b247cc93d86062bc150bfa742fc83d3b6151884",
+    "4d334eab40682c9639fa1262badadace4d1ceccc72aaf2ae3597a9872552321a",
+    "bba8db9c761984b8e8a0590ed940b4a03cf8beaafab7c3ca001d89a31091e63f",
+    "7340115fa1699203b010d3cdc11f8451dc752fbc9c1e6f3b5226d050e57a9a81",
+    "4a356219446e0a420f1299b0fbc03469c7510ff116b1394cd08d46f8acaf74c0",
+    "7bc6d7a183c05d61016a330f33ea0e3f6aebc07729e7086b10b9f8f17b5ee275"
+  ]
+}

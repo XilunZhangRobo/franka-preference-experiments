@@ -1,0 +1,31 @@
+{
+  "instruction": "Use the visible scene and any supplied history to carry out the current request. Return JSON with program (plain Python) and account (briefly identify the action, the observable clue or note you used, and anything still uncertain). Earlier visits, if present, are in chronological order. Current views follow. Write a plain Python program. move(sx,sy,dx,dy,height,yaw,rise) grasps an upright notebook at source XY, lifts it, and sets it on the tabletop at destination XY. Use height 70 mm, yaw 90 degrees, rise 0 mm. Coordinates are in millimeters. Each call is a physical Franka action.",
+  "context": {
+    "command": "Set up my desk with one project notebook on the writing mat.",
+    "apparatus": {
+      "pickup_centres_mm": [
+        [
+          -130,
+          -174
+        ],
+        [
+          130,
+          -174
+        ]
+      ],
+      "writing_mat_centre_mm": [
+        70,
+        60
+      ]
+    },
+    "current_visit_images": 5,
+    "personal_note": "Both visits end with all three books upright on the shelf. The person first lifts the blue book on the left in visit 1 and the blue book in the middle in visit 2, then returns each to its spot. Once all three books are on the shelf, the person moves the green book from the right onto the table, moves the left book to the right, and places the green book on the left. Ordinary shelving explains getting the green book off the table. A deliberate rearrangement also fits because the person swaps the two end books in both visits. The initial lifts could be checks of the blue book because the color stays the same while its position changes. No page opening or reading is visible, and the reason for the final order is unclear."
+  },
+  "hashes": [
+    "7010fea3a1e77f325db9ab7c3cb561d8f9267e14b642de553b546164e4a8a2f1",
+    "2987f113bb303e30d97423dadfd23819702cedba4a81489413a4f2533a7294a1",
+    "d981725733b0eb5553a696daf266d15a6c723e66759950597a4cee00afc85720",
+    "9b26ea0af68bd7a8a18ad16109891a98dc357cf108f10bbd4b1cc5a2a3fc04fa",
+    "da1b2698d2e689a99834881ebfbce316683a0054d5dddb4b88084550de946651"
+  ]
+}

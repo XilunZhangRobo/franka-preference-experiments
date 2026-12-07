@@ -1,0 +1,33 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": 0,
+      "center_sleeve_calibration": "For a center-sleeve insertion from x=-255 use destination (4,52), grasp height 60 and rise 30 mm. From either other pickup use destination (0,50), grasp height 60 and rise 19 mm. Other placements use nominal values."
+    },
+    "current_visit_images": 5
+  },
+  "hashes": [
+    "70dce60e9ef6821fd506d980e75b12b313f0c0bf2b69cfe3ca44b8189cbd277c",
+    "95ee4a0508aa3754176088845930e19bad69444a0e6331495d1d08dd29d955fc",
+    "707a1a154bb69daaa04df265605168b7e180c79c161f95e486b3b0c583bb107e",
+    "1d3bb27ce179762527e1103b9adb2ad62c42b1768ab7c71bdc25ea9bc3cc277d",
+    "4a072084656735dd15402d1c53c67b578ff4c62485a1604b92db00f83a4c80ef"
+  ]
+}

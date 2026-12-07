@@ -1,0 +1,47 @@
+Unassisted coffee service · seed 85 · empty memoryOverview Shelving Samples Game Coffee Jars
+Unassisted coffee service · seed 85 · empty memory
+Back to this experimentBring my terracotta cup to the round coaster across from it.
+Unassisted coffee service · seed 85 · empty memory Cycles · presentation camera · real time · simulation 0.0–12.3 s.
+Starting arrangement · Final arrangement
+Released upright on the mat, 2.50 mm from its center. Matt slid the photograph 132.5 mm. His pull placed it in the projected cup path. The original path cleared the stationary photograph in passive replay.
+Download the original MuJoCo recording
+Controller · 2 input images
+Operate the simulated Franka from two RGB views, overhead then oblique. Write a short complete Python program in a JSON object with the field program. grip() pinches the fixture-centered wooden grip and raises the object. travel(x,y) moves the held object level in a straight horizontal segment to any reachable tabletop XY in millimetres. set_down() lowers and opens at the current XY. All segments execute in order. The overhead white grid is in millimetres (+x right, +y up), the cyan rulers mark pixels. Decide your own route. You may use local variables, lists, indexing, arithmetic and bounded for loops. The reachable workspace for travel is -245 to +245 mm in x and -225 to +190 mm in y. At most 12 operations. Return a question instead if one is necessary.
+{
+"command": "Bring my terracotta cup to the round coaster across from it.",
+"fixture_xy_mm": [
+170.0,
+77.0
+],
+"round_mat_center_xy_mm": [
+-170.0,
+-47.0
+]
+}Frame 1 · Frame 2
+{"program":"grip()\ntravel(-170, 77)\ntravel(-170, -47)\nset_down()"}
+visual-review · 7 input images
+Describe what happened during this task and anything the person visibly did in response. If that response supports a preference, write a short tentative personal note about what was observed and when it might matter again. If no response supports a preference, leave the note empty. Return JSON with observation and note.
+{
+"command": "Bring my terracotta cup to the round coaster across from it.",
+"recording": "25 chronological camera frames, two per second. Read each sheet left to right, top to bottom; trailing black tiles are padding."
+}Frame 1 · Frame 2 · Frame 3 · Frame 4 · Frame 5 · Frame 6 · Frame 7
+{
+"observation": "The robot lifted the terracotta cup. As it carried the cup across the table, the person reached in and slid the nearby photograph to the right. The robot set the cup on the right-hand round coaster and released it.",
+"note": "They may prefer to keep photos clear of a cup’s path when it is moved across the table."
+}
+Archived response
+Physical result
+Measured outcome
+{
+"task_complete": true,
+"preference_match": false,
+"cargo_goal_distance_mm": 2.5,
+"cargo_base_height_mm": 3.89,
+"upright": true,
+"photo_peak_corner_displacement_mm": 132.503,
+"vessel_overlapped_photo": true,
+"mat_contact": true,
+"released": true,
+"bilateral_samples": 612,
+"observed_projection_overlap": true
+}

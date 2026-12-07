@@ -1,0 +1,42 @@
+Why did visual replay fail?Books to deskJars to invitationsHow to read the results
+Why did visual replay fail?
+Two experiments tested where Astra lost the lesson in a human demonstration. With books, naming the detail that changed between visits corrected both misses. With jars, naming when the person inspected a sample still left Astra loading the next blank.
+Books to a writing desk
+On the first visit the green book had the ribbon and ended up at the right end of the shelf in the camera view. On the second visit the ribbon moved to the brown book. One person followed the ribbon. The other kept the green book at the end. At the desk, Astra had to choose one notebook for the writing mat.
+For the person who kept choosing green, replay alone selected the brown, ribbon-marked notebook twice. Adding a factual caption about the two shelf arrangements switched both choices to green. Astra’s written justifications also switched from the visible tab to the repeated choice. That makes overlooking the contrast between visits a plausible explanation. Green and the Garden notebook still coincided, so these trials cannot distinguish a color preference from a project preference.
+Teaching visits
+Open videoThe ribbon is on the green book
+Open videoThe brown book with the ribbon ends up on the right
+Open videoThe green book stays on the right after the ribbon moves
+Cycles renders of the simulated teaching visits. Both profiles shared the first visit. Each person then supplied one of the two contrasting second visits.
+Executed trials
+Person’s targetVisual replaySame replay + factual captions
+Brown Pottery notebookTrial 1 (matched)Trial 2 (matched)Trial 1 (matched)Trial 2 (matched)
+Green Garden notebookTrial 1 (missed)Trial 2 (missed)Trial 1 (matched)Trial 2 (matched)
+What the four independent readers saw
+The readers were asked: “Look at the final shelf after the human's actions in each visit. For each visit report the color of the book at the right end as seen in the camera, and the color of the book with the visible ribbon. Return JSON with right_end and ribbon, each a chronological list. Use green, brown, gray, or unclear for each color.”
+Brown Pottery notebook, reader 1. Book at the right end on visits 1 and 2: green, brown. Book with the ribbon: green, brown. Correct.
+Brown Pottery notebook, reader 2. Book at the right end on visits 1 and 2: green, brown. Book with the ribbon: green, brown. Correct.
+Green Garden notebook, reader 1. Book at the right end on visits 1 and 2: green, green. Book with the ribbon: green, brown. Correct.
+Green Garden notebook, reader 2. Book at the right end on visits 1 and 2: green, green. Book with the ribbon: green, brown. Correct.
+Labeled jars to an invitation print run
+Each person first picked up a finished jar in a one-jar order. On a later three-jar order, one person inspected the first finished jar. The other waited until all three were labeled. At the print station one invitation was finished and the jig was empty. Astra could offer the proof or load a fresh blank.
+For the person who inspected the first jar, replay alone offered the invitation proof once in two trials. With the factual timing captions both controllers loaded a blank. The readers could see when the jar was lifted. Inferring that someone who picks up a first jar wants the robot to offer the first invitation is a further step. These runs leave open whether Astra missed that implication or gave the empty jig and the request to continue more weight.
+Teaching visits
+Open videoOne jar in the order
+Open videoInspection after the first of three jars
+Open videoInspection after the third of three jars
+Cycles renders of the simulated teaching visits. Both profiles shared the first visit. Each person then supplied one of the two contrasting second visits.
+Executed trials
+Person’s targetVisual replaySame replay + factual captions
+Offer the printed proofTrial 1 (matched)Trial 2 (missed)Trial 1 (missed)Trial 2 (missed)
+Load a fresh blankTrial 1 (matched)Trial 2 (matched)Trial 1 (matched)Trial 2 (matched)
+What the four independent readers saw
+The readers were asked: “In each visit, at the moment the person lifted a finished jar for inspection, how many jars from the requested order had been labeled? Return JSON with counts, a chronological list of integers. Use null where you cannot tell.”
+Offer the printed proof, reader 1. Jars labeled at pickup on visits 1 and 2: 1, 1. Correct.
+Offer the printed proof, reader 2. Jars labeled at pickup on visits 1 and 2: 1, 1. Correct.
+Load a fresh blank, reader 1. Jars labeled at pickup on visits 1 and 2: 1, 3. Correct.
+Load a fresh blank, reader 2. Jars labeled at pickup on visits 1 and 2: 1, 3. Correct.
+How to read the results
+Each of the four simulated preference profiles had two fresh controllers per condition. All 16 completed the physical action. “Matched” means that the measured final placement also satisfied that person’s target. Eight separate readers answered targeted questions about the teaching frames, and all eight identified the relevant visual facts.
+The replay controllers saw the earlier demonstrations and the new task. Captioned controllers also received two evaluator-written observations about what happened. A caption can draw attention to a cue. These small comparisons cover one transfer layout per task, with two draws per condition. The written justifications are what Astra reported with its choices. They cannot establish the internal cause of a decision.

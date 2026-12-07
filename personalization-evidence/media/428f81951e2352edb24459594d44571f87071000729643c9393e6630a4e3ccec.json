@@ -1,0 +1,224 @@
+{
+  "families": [
+    "books",
+    "packing",
+    "material",
+    "batch",
+    "surface"
+  ],
+  "core_layouts": {
+    "books": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "packing": [
+      0
+    ],
+    "material": [
+      0
+    ],
+    "batch": [
+      0
+    ],
+    "surface": [
+      0
+    ]
+  },
+  "packing": [
+    [
+      [
+        0,
+        1,
+        2
+      ],
+      0,
+      [
+        "recipe",
+        "house-proof",
+        "map"
+      ]
+    ],
+    [
+      [
+        0,
+        2,
+        1
+      ],
+      0,
+      [
+        "recipe",
+        "house-proof",
+        "map"
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        2
+      ],
+      1,
+      [
+        "recipe",
+        "house-proof",
+        "map"
+      ]
+    ],
+    [
+      [
+        1,
+        2,
+        0
+      ],
+      1,
+      [
+        "recipe",
+        "house-proof",
+        "map"
+      ]
+    ],
+    [
+      [
+        2,
+        0,
+        1
+      ],
+      2,
+      [
+        "recipe",
+        "house-proof",
+        "map"
+      ]
+    ],
+    [
+      [
+        2,
+        1,
+        0
+      ],
+      2,
+      [
+        "recipe",
+        "house-proof",
+        "map"
+      ]
+    ],
+    [
+      [
+        0,
+        1,
+        2
+      ],
+      1,
+      [
+        "birthday",
+        "wedding-proof",
+        "timetable"
+      ]
+    ],
+    [
+      [
+        0,
+        2,
+        1
+      ],
+      1,
+      [
+        "birthday",
+        "wedding-proof",
+        "timetable"
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        2
+      ],
+      2,
+      [
+        "birthday",
+        "wedding-proof",
+        "timetable"
+      ]
+    ],
+    [
+      [
+        1,
+        2,
+        0
+      ],
+      2,
+      [
+        "birthday",
+        "wedding-proof",
+        "timetable"
+      ]
+    ],
+    [
+      [
+        2,
+        0,
+        1
+      ],
+      0,
+      [
+        "birthday",
+        "wedding-proof",
+        "timetable"
+      ]
+    ],
+    [
+      [
+        2,
+        1,
+        0
+      ],
+      0,
+      [
+        "birthday",
+        "wedding-proof",
+        "timetable"
+      ]
+    ]
+  ],
+  "profiles": [
+    "a",
+    "b"
+  ],
+  "branches": [
+    "",
+    "u",
+    "d",
+    "ud",
+    "du"
+  ],
+  "packing_methods": [
+    "empty",
+    "replay",
+    "ordinary",
+    "structured",
+    "companion",
+    "predictor",
+    "preview"
+  ],
+  "primary": "After 1, 2, 3 simulated visits, physical outcomes for opposed profiles on an identical held-out instruction. Pair succeeds only on two correct executions. First jointly correct visit and sustained success through visit 3 are descriptive.",
+  "assignment": "Both possible orders enumerated. Routine gives each order equal weight. Two fresh acquisition draws with reversed option order. Identical shared first visit; choose before seeing responses, then remaining encounter at visit 3. Each acquisition decision is shared across profiles because their visible past is identical.",
+  "yoking": "Use the exact same recorded history for replay and competing-explanation note. Reuse the same potential outcome whenever two policies select the same branch.",
+  "secondary": "12 packing layouts, 6 source permutations, two artwork sets, both profiles, three visits. Four history blocks cross clean/mixed footage and chronology of the two subsequent service corrections. Same block for every method in a layout. Pair fresh candidate-ranking replay and VLM predictor on identical outcome previews and permutations. Both execute the selected program.",
+  "budget": "Each direct controller writes one program. Preview arms share three physical candidate rollouts per layout. All decisions isolated; keep misses. Incomplete physical tasks fail.",
+  "inference": "Show per-family counts, paired wins/losses, small-sample bounds by paired layout conditional on fixed histories. Layouts, reversed choices, controller draws and repeated views of a simulated person do not supply independent people.",
+  "boundaries": "Simulated standardized corrections. Choosing an encounter selects a prerecorded physical branch. The next task or response is never disclosed to the chooser. No speech. Zero confirmation claims about humans or active scene generation.",
+  "prompts": {
+    "select": "Choose the next household encounter that would best help you understand this person from their response. You see completed visits followed by two possible openings, before the person's response. Return JSON with option (1 or 2) and a brief explanation of the observable difference you would look for.",
+    "ordinary": "What happened? What preference might explain it? When would it matter again? Review the person's visible actions in context. Write or revise one brief, tentative personal note. Retain the previous note if the interaction adds no personal evidence. An empty note is allowed. Return JSON with observation and note.",
+    "structured": "What happened? Which two or three explanations fit the person's actions? What evidence distinguishes them? Maintain brief alternatives with evidence for or against each, including ordinary activity where plausible. The acting agent will only get your written account. Return JSON with note (a string).",
+    "companion": "What happened? What preference might explain it? What remains unclear? The acting agent will receive these exact visits alongside your note. Write a short companion note directing its attention to evidence it can compare or check in the footage. Use visit references where helpful. Record uncertainty. Return JSON with note (a string).",
+    "predictor": "Given these earlier visits, predict the probability, from zero to one, that the person would physically correct each completed arrangement. The final images show candidate outcomes in the order listed. Return JSON with probabilities (in that order) and a brief account of the visual evidence. No preference is stated by the person.",
+    "preview": "Use this person's earlier visits to choose a completed outcome for the current request. Return JSON with option (one-based outcome number) and a brief account.",
+    "controller": "Use the visible scene and any supplied history to carry out the current request. Return JSON with program (plain Python) and account (briefly identify the action, the observable clue or note you used, and anything still uncertain). Earlier visits, if present, are in chronological order. Current views follow.",
+    "packing": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding."
+  }
+}

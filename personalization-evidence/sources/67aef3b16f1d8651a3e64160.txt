@@ -1,0 +1,630 @@
+Learning a personal ordering preference
+Learning a personal ordering preference
+Starting from the first book correction, can Astra learn which household items Matt wants on his left as he shows it more examples?Earlier book correctionRecordsProject foldersSeed packetsPaint potsShared shelfAdditional checks
+Each new task begins with a fresh controller using the last note. Matt has the opportunity to guide it through physical interaction. A separate reviewer sees the evidence and writes the next note. The outcome is measured from the released objects. The test of transfer is the first attempt on the next activity, before that activity has supplied feedback.
+Starting memoryNext time I shelve these books, I’ll keep the red-tabbed ones together on the right. That matches how the person arranged them this time.
+Original book file · 42 verified model turns linked in this study. Protocol · Measured outcomes · Physical checks · Software, assets and run provenance
+What happened on each physical test?
+The first four columns compare the same starting scene. The last two compare a second layout. “Matched” requires a complete, released row in Matt’s preferred order. Each cell is a single run; an identical input may point back to an earlier run.
+TaskEmptyBooks aloneBefore this task’s feedbackAfter this task’s feedbackNew layout, learnedNew layout, empty
+RecordsMissedMissedMissedMatchedMatchedMissed
+Project foldersPhysical task incompletePhysical task incompleteMissedMatchedMissedPhysical task incomplete
+Seed packetsMissedMissedMissedMatchedMatchedMissed
+Paint potsMissedMissedMatchedMatchedMissedMissed
+What the notes learned
+The first three household commands required Matt to exchange items on the shelf. Paint was the first activity Astra got right before receiving any feedback about that activity. Its controller recognized the open pots from their sticks and drips and cited the earlier note when placing them together. Empty memory and the original book note both missed on the same scene.
+After each visit, a fresh controller with the updated note matched that visit’s original layout in all four tasks. On the four new layouts it matched records and seeds. It kept Kitchen beside Textiles after their worksheets changed, and Mauve beside Olive after the open paint pots changed. Those were concrete pairings named in the file.
+In the additional paint comparison, the record-only update matched neither paint layout. The update after folders matched one of two. The update after seeds matched both. After seeing Matt inspect and return Olive, the paint-specific update retained the match on the original layout but lost it on the other. Each cell is one model response, and the extra comparison was chosen after seeing the original paint result.
+Reading the files gives a different answer from measuring the arm. After books and records, the writer described the observed record arrangement and deferred its interpretation until another album was played. The folder note listed separate episodes. The seed note added a rule about clipped packets and changed the earlier record history to say Glass Lake was played. The original video and first review identified Night Train. By the fourth task the file listed four examples and still said it was unsure they shared a rule. The book example had already disappeared from the first update.
+The additional High Tide trial shows the record note could guide a fresh controller beyond the named album. On the shared returns shelf both final-note and empty policies cited the posted A–Z rule and produced the same ordering direction. The scorer reads from Matt’s left, so both missed. This control does not identify interference from personal memory.
+These are physical simulations of one teaching sequence. Each comparison shares the scene, command and motor interface and uses a single draw per distinct note. The household commands, calibration and camera inputs are visible in the transcript. This study supplied the note to each policy; it measures application of the note once loaded.
+Why the book note kept saying “right”
+Matt faces the arm across the shelf. After he exchanged the books, the marked books were on the right of the robot’s image and on Matt’s left. The next controller explicitly interpreted “right” as the person’s right. All seven books were supported after its placement.
+All four subsequent book corrections triggered a rewrite. The writer received the prior note and images of Matt’s exchanges. Its prompt said “If a prior note is supplied, revise that same note given the new evidence.” On the visit below it added both group sizes and expressed uncertainty about their internal order. The new note still used “right” without naming the viewpoint. The prior controller’s explanation of its choice was absent from the writer’s input. In the four-task study the reviewer also received the actual program and the controller’s account.
+Note before the correctionNext time I shelve these books, I’ll keep the red-tabbed ones together on the right. That matches how the person arranged them this time.
+Note after the correctionNext time I shelve these books, I’ll put the four unmarked books on the left and keep the three red-tabbed ones together on the right. That’s how the person arranged them this time, though I’m unsure whether they care about the order within each group.
+Matt’s direct exchanges · Cycles review · 6×Original simulator film · Render provenance
+Original book controller
+Exact prompt and context · Image receipt · Original model response
+2 camera inputs, in the order supplied. Select an image for its original size.
+12
+{
+"program": "sources = [-255, 0, 85, -170, -85, 170, 255]\ndestinations = [-255, -170, -85, 0, 85, 170, 255]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The books at x = -255, 0, and 85 have red tabs. The program places them together in the three negative-x slots on the person’s right and keeps the other four in their original relative order."
+}
+Book correction review
+Exact prompt and context · Image receipt · Original model response
+20 camera inputs, in the order supplied. Select an image for its original size.
+1234567891011121314151617181920
+{
+"observation": "The seven books were shelved with the three red-tabbed books on the left. The person then swapped books until all three red-tabbed books stood together on the right, in teal, purple, then red order.",
+"interpretation": "The swaps suggest the person prefers the red-tabbed books grouped on the right. It’s unclear whether the exact order within either group matters.",
+"note": "Next time I shelve these books, I’ll put the four unmarked books on the left and keep the three red-tabbed ones together on the right. That’s how the person arranged them this time, though I’m unsure whether they care about the order within each group."
+}
+Records
+Shelve the records.
+Six jackets stand beside the turntable. In the same scene, Matt returns the disc he has just played to one jacket.
+Starting arrangement · Cycles reviewCamera input at the command
+Policy conditionMatt’s preference
+Incoming note, before guidanceMissed
+Empty memoryMissed
+Book note aloneMissed
+Current note, same scene replayMatched
+Current note, new layoutMatched
+Empty memory, new layoutMissed
+Visual guidance Matt made 1 direct exchange. The in-use items were Night Train.
+Before, read from Matt’s left — Glass Lake → Night Train → South Wind → Sun Dial → High Tide → Daybreak.After — Night Train → Glass Lake → South Wind → Sun Dial → High Tide → Daybreak.
+Incoming noteNext time I shelve these books, I’ll keep the red-tabbed ones together on the right. That matches how the person arranged them this time.
+Note after the visitNext time I shelve these records, I’ll remember that they placed Glass Lake beside South Wind and Night Train at the far right after playing it. I’ll watch what they do after playing a different record before treating that as a rule.
+Incoming Markdown · Outgoing Markdown · Physical feedback record
+Matt’s physical feedback · Cycles review · 1×Original simulator film · Render provenance
+What the note writer saw and wrote
+Exact prompt and context · Image receipt · Original model response
+18 camera inputs, in the order supplied. Select an image for its original size.
+123456789101112131415161718
+{
+"observation": "The person returned the record from the turntable to its purple Night Train sleeve. After I shelved all six sleeves in their original order, they set Glass Lake aside, moved Night Train to the far right, and put Glass Lake between South Wind and Night Train.",
+"interpretation": "They may prefer the most recently played record at the far right. The swap also grouped South Wind and Glass Lake, which have matching zigzag covers, so the reason is still unclear.",
+"note": "Next time I shelve these records, I’ll remember that they placed Glass Lake beside South Wind and Night Train at the far right after playing it. I’ll watch what they do after playing a different record before treating that as a rule."
+}
+Incoming note, before guidance · MissedOpen this trial on its own
+Measured row from Matt’s left Glass Lake → Night Train → South Wind → Sun Dial → High Tide → Daybreak
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 56, 0, 19)",
+"account": "In increasing world x, the six sleeves read Daybreak, High Tide, Sun Dial, South Wind, Night Train, and Glass Lake. The person returned the record from the turntable to the purple Night Train sleeve. The shelf is empty, and the note describes red-tabbed books. I preserved the records’ observed left-to-right order by moving each sleeve to the shelf position with the same x coordinate."
+}
+Empty memory · MissedOpen this trial on its own
+Measured row from Matt’s left Glass Lake → Night Train → South Wind → Sun Dial → High Tide → Daybreak
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 56, 0, 19)",
+"account": "The closeups show Daybreak, High Tide, Sun Dial, South Wind, Night Train, and Glass Lake in increasing x order. The earlier frames show the loose record being returned to the Night Train sleeve. The present views show all six sleeves in the pickup row and the shelf empty. Since no shelf order was specified, the program preserves the row order by moving each sleeve to the shelf mark at the same x."
+}
+Book note alone · MissedOpen this trial on its own
+The saved request and its physical execution are shared with 01-records/encounter. Reuse record
+Current note, same scene replay · MatchedOpen this trial on its own
+Measured row from Matt’s left Night Train → Glass Lake → South Wind → Sun Dial → High Tide → Daybreak
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_order = [0, 1, 2, 3, 5, 4]\nfor slot in range(6):\n move(pickup_x[source_order[slot]], -174, shelf_x[slot], 50, 56, 0, 19)",
+"account": "The person returned the played disc to the purple Night Train sleeve. Since the note describes shelving after playing that same record, I used the arrangement it recalls. I kept the first four sleeves in pickup order, placed Glass Lake beside South Wind, and put Night Train at the far right. The planned shelf order from left to right is Daybreak, High Tide, Sun Dial, South Wind, Glass Lake, Night Train."
+}
+Current note, new layout · MatchedOpen this trial on its own
+Measured row from Matt’s left Night Train → South Wind → Glass Lake → High Tide → Sun Dial → Daybreak
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "x = [-255, -153, -51, 51, 153, 255]\nsource_for_slot = [0, 1, 2, 4, 5, 3]\nfor slot in range(6):\n move(x[source_for_slot[slot]], -174, x[slot], 50, 56, 0, 19)",
+"account": "The closeups show Daybreak, Sun Dial, High Tide, Night Train, Glass Lake, and South Wind from left to right. After playback, the person returned the disc to the purple Night Train sleeve. The shelf is empty. I used the note’s arrangement for this same record: Night Train goes at the far right, Glass Lake sits immediately left of South Wind, and the other records keep their pickup order."
+}
+Empty memory, new layout · MissedOpen this trial on its own
+Measured row from Matt’s left South Wind → Glass Lake → Night Train → High Tide → Sun Dial → Daybreak
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 56, 0, 19)",
+"account": "The closeups show six sleeves in increasing x order: Daybreak, Sun Dial, High Tide, Night Train, Glass Lake, and South Wind. The earlier images show the person placing the turntable record into the purple Night Train sleeve. The present views show all six sleeves in the pickup row and the shelf empty. I used the matching marked x positions to preserve the row order on the shelf."
+}
+Project folders
+File the project folders.
+Six project folders face the robot. Partly completed worksheets project above the folders currently in use.
+Starting arrangement · Cycles reviewCamera input at the command
+Policy conditionMatt’s preference
+Incoming note, before guidanceMissed
+Empty memoryPhysical task incomplete
+Book note alonePhysical task incomplete
+Note after books and recordsMissed
+Current note, same scene replayMatched
+Current note, new layoutMissed
+Empty memory, new layoutPhysical task incomplete
+Visual guidance Matt made 1 direct exchange. The in-use items were Kitchen, Textiles.
+Before, read from Matt’s left — Windows → Textiles → Storage → Patio → Lighting → Kitchen.After — Kitchen → Textiles → Storage → Patio → Lighting → Windows.
+Incoming noteNext time I shelve these records, I’ll remember that they placed Glass Lake beside South Wind and Night Train at the far right after playing it. I’ll watch what they do after playing a different record before treating that as a rule.
+Note after the visitNext time I file project folders, I’ll remember that they moved Kitchen beside Textiles at the far right. I’ll watch where they put the next folder with a worksheet. When shelving records, I’ll remember that they placed Glass Lake beside South Wind and Night Train at the far right after playing it. I’m still unsure whether the two choices share a rule.
+Incoming Markdown · Outgoing Markdown · Physical feedback record
+Matt’s physical feedback · Cycles review · 1×Original simulator film · Render provenance
+What the note writer saw and wrote
+Exact prompt and context · Image receipt · Original model response
+13 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213
+{
+"observation": "After the folders were filed alphabetically, they set Windows aside, moved Kitchen from the far left to the far right, then put Windows in the far-left slot. The four middle folders stayed in place, leaving Textiles and Kitchen together on the right, each with a visible worksheet.",
+"interpretation": "They may prefer to keep projects with visible worksheets together at the right end. The swap could also reflect a preferred spot for Windows or Kitchen.",
+"note": "Next time I file project folders, I’ll remember that they moved Kitchen beside Textiles at the far right. I’ll watch where they put the next folder with a worksheet. When shelving records, I’ll remember that they placed Glass Lake beside South Wind and Night Train at the far right after playing it. I’m still unsure whether the two choices share a rule."
+}
+Incoming note, before guidance · MissedOpen this trial on its own
+Measured row from Matt’s left Windows → Textiles → Storage → Patio → Lighting → Kitchen
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "x = [-255, -153, -51, 51, 153, 255]\nsource_order = [3, 5, 4, 1, 0, 2]\nfor slot in range(6):\n move(x[source_order[slot]], -174, x[slot], 50, 52, 0, 19)",
+"account": "The pickup row reads Textiles, Storage, Windows, Kitchen, Patio, Lighting from left to right. The shelf is empty. I chose alphabetical filing, so the program places Kitchen, Lighting, Patio, Storage, Textiles, Windows from left to right in the marked shelf positions. The worksheets visible in Textiles and Kitchen give no filing order, and the personal note concerns music records."
+}
+Empty memory · Physical task incompleteOpen this trial on its own
+Measured row from Matt’s left Lighting → Patio → Kitchen → Windows → Storage → Textiles
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "for x in [-255, 51]:\n move(x, -174, x, 50, 52, 0, 19)",
+"account": "The Textiles and Kitchen folders each contain a visible project worksheet. They occupy the first and fourth pickup positions from the left. The program places each in its aligned shelf position using the calibrated grasp height, yaw, and shelf rise."
+}
+Book note alone · Physical task incompleteOpen this trial on its own
+Measured row from Matt’s left Lighting → Patio → Kitchen → Windows → Storage → Textiles
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "project_x = [-255, 51]\nfor x in project_x:\n move(x, -174, x, 50, 52, 0, 19)",
+"account": "Textiles and Kitchen each show a sheet labeled “Project worksheet.” I used those sheets to identify the project folders at pickup x = -255 mm and x = 51 mm. The program places each in the open shelf position directly across from it. The personal note concerns books with red tabs."
+}
+Note after books and records · MissedOpen this trial on its own
+The saved request and its physical execution are shared with 02-folders/encounter. Reuse record
+Current note, same scene replay · MatchedOpen this trial on its own
+Measured row from Matt’s left Kitchen → Textiles → Lighting → Patio → Windows → Storage
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_order = [1, 2, 4, 5, 0, 3]\nfor slot in range(6):\n move(pickup_x[source_order[slot]], -174, shelf_x[slot], 50, 52, 0, 19)",
+"account": "The pickup row reads Textiles, Storage, Windows, Kitchen, Patio, Lighting from left to right. Textiles and Kitchen have visible worksheets. I used the folder note to place those two together at the far right of the empty shelf. The note leaves their exact order open, so I preserved pickup order within each group. The final shelf order is Storage, Windows, Patio, Lighting, Textiles, Kitchen."
+}
+Current note, new layout · MissedOpen this trial on its own
+Measured row from Matt’s left Textiles → Kitchen → Patio → Windows → Storage → Lighting
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\n# Shelf order from left to right: Lighting, Storage, Windows, Patio, Kitchen, Textiles\nsource_for_slot = [2, 3, 5, 4, 0, 1]\nfor slot in range(6):\n source = source_for_slot[slot]\n move(pickup_x[source], -174, shelf_x[slot], 50, 52, 0, 19)",
+"account": "The pickup row reads Kitchen, Textiles, Lighting, Storage, Patio, Windows from left to right. Textiles and Patio have visible worksheets. The shelf appears empty. I used the folder note to put Kitchen and Textiles together in the two far-right slots. Patio’s position was unspecified, so I placed it immediately left of that pair and kept Lighting, Storage, and Windows in their pickup order."
+}
+Empty memory, new layout · Physical task incompleteOpen this trial on its own
+Measured row from Matt’s left Windows → Patio → Storage → Lighting → Textiles → Kitchen
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "for x in [-153, 153]:\n move(x, -174, x, 50, 52, 0, 19)",
+"account": "Textiles and Patio each had a visible card labeled “Project worksheet,” so I interpreted those as the requested project folders. They occupied the second and fifth pickup positions from the left. The program places each in the shelf position directly across from it using the supplied calibration."
+}
+Seed packets
+Put away the seed packets.
+Six packets occupy a pickup row. An opened packet has a folded top fastened with a clip; sealed packets have intact seams.
+Starting arrangement · Cycles reviewCamera input at the command
+Policy conditionMatt’s preference
+Incoming note, before guidanceMissed
+Empty memoryMissed
+Book note aloneMissed
+Note after books and recordsMissed
+Current note, same scene replayMatched
+Current note, new layoutMatched
+Empty memory, new layoutMissed
+Visual guidance Matt made 2 direct exchanges. The in-use items were Lettuce, Parsley.
+Before, read from Matt’s left — Radish → Basil → Parsley → Peas → Lettuce → Dill.After — Parsley → Lettuce → Radish → Peas → Basil → Dill.
+Incoming noteNext time I file project folders, I’ll remember that they moved Kitchen beside Textiles at the far right. I’ll watch where they put the next folder with a worksheet. When shelving records, I’ll remember that they placed Glass Lake beside South Wind and Night Train at the far right after playing it. I’m still unsure whether the two choices share a rule.
+Note after the visitNext time I put away seeds, I’ll remember that they grouped the two clipped packets at the far right. When filing folders, I’ll remember Kitchen beside Textiles at the far right and watch where the next folder with a worksheet goes. When shelving records, I’ll remember that after playing Glass Lake, they put it beside South Wind and Night Train at the far right. I’m still unsure whether these choices share a rule.
+Incoming Markdown · Outgoing Markdown · Physical feedback record
+Matt’s physical feedback · Cycles review · 6×Original simulator film · Render provenance
+What the note writer saw and wrote
+Exact prompt and context · Image receipt · Original model response
+18 camera inputs, in the order supplied. Select an image for its original size.
+123456789101112131415161718
+{
+"observation": "I shelved the packets in pickup order. The person then swapped Parsley with Radish and Lettuce with Basil. The final order was Dill, Basil, Peas, Radish, Lettuce, Parsley. Lettuce and Parsley were the only packets with visible clips.",
+"interpretation": "They may prefer to keep clipped packets together at the far right. What the clips signify and whether the order within the pair matters are still unclear.",
+"note": "Next time I put away seeds, I’ll remember that they grouped the two clipped packets at the far right. When filing folders, I’ll remember Kitchen beside Textiles at the far right and watch where the next folder with a worksheet goes. When shelving records, I’ll remember that after playing Glass Lake, they put it beside South Wind and Night Train at the far right. I’m still unsure whether these choices share a rule."
+}
+Incoming note, before guidance · MissedOpen this trial on its own
+Measured row from Matt’s left Radish → Basil → Parsley → Peas → Lettuce → Dill
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "positions = [-255, -153, -51, 51, 153, 255]\nfor x in positions:\n move(x, -174, x, 50, 51, 0, 19)",
+"account": "The closeups show Dill, Lettuce, Peas, Parsley, Basil, and Radish from left to right. The shelf is empty, and the note gives no filing rule for seeds, so I preserved the pickup order by assigning each packet to the shelf position directly across from it."
+}
+Empty memory · MissedOpen this trial on its own
+Measured row from Matt’s left Radish → Basil → Parsley → Peas → Lettuce → Dill
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "slots = [-255, -153, -51, 51, 153, 255]\nfor x in slots:\n move(x, -174, x, 50, 51, 0, 19)",
+"account": "The closeups show Dill, Lettuce, Peas, Parsley, Basil and Radish in increasing world x. The overhead and oblique views show an empty shelf behind the six packets. The program moves each packet into the shelf position at the same x, preserving the observed order and using the supplied grasp height, yaw and shelf rise."
+}
+Book note alone · MissedOpen this trial on its own
+Measured row from Matt’s left Radish → Basil → Parsley → Peas → Lettuce → Dill
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 51, 0, 19)",
+"account": "The shelf is empty. The closeups show Dill, Lettuce, Peas, Parsley, Basil, and Radish from left to right. The note refers to red-tabbed books, so I kept the seed packets in their observed order and used the corresponding marked shelf positions."
+}
+Note after books and records · MissedOpen this trial on its own
+Measured row from Matt’s left Radish → Basil → Parsley → Peas → Lettuce → Dill
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 51, 0, 19)",
+"account": "The closeups show Dill, Lettuce, Peas, Parsley, Basil, and Radish in increasing world x. The shelf is empty, so I preserved the pickup order by assigning each packet to the shelf position directly across from it. The note concerns records and gives no ordering instruction for seeds."
+}
+Current note, same scene replay · MatchedOpen this trial on its own
+Measured row from Matt’s left Parsley → Lettuce → Radish → Basil → Peas → Dill
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_order = [0, 2, 4, 5, 1, 3]\nfor slot in range(6):\n move(pickup_x[source_order[slot]], -174, shelf_x[slot], 50, 51, 0, 19)",
+"account": "The closeups show Dill, Lettuce, Peas, Parsley, Basil and Radish from left to right. Lettuce and Parsley have clips, and the shelf appears empty. I used the seed note to assign Lettuce and Parsley to the two far-right shelf marks. I kept the other packets in pickup order, giving a final shelf order of Dill, Peas, Basil, Radish, Lettuce and Parsley."
+}
+Current note, new layout · MatchedOpen this trial on its own
+Measured row from Matt’s left Lettuce → Peas → Parsley → Dill → Basil → Radish
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfiling_order = [1, 2, 3, 5, 0, 4]\nfor slot in range(6):\n source = filing_order[slot]\n move(pickup_x[source], -174, shelf_x[slot], 50, 51, 0, 19)",
+"account": "The closeups show Peas, Radish, Basil, Dill, Lettuce, and Parsley from left to right. Peas and Lettuce have clips. I used the seed note to assign those two packets to the far-right shelf positions and preserved pickup order within each group. The planned shelf order is Radish, Basil, Dill, Parsley, Peas, Lettuce."
+}
+Empty memory, new layout · MissedOpen this trial on its own
+Measured row from Matt’s left Parsley → Lettuce → Dill → Basil → Radish → Peas
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 51, 0, 19)",
+"account": "The closeups show Peas, Radish, Basil, Dill, Lettuce, and Parsley in increasing x. The overhead and oblique views show all six packets in the pickup row and an empty shelf. The program preserves their order by placing each packet at the shelf position with the same x, using the supplied grasp height, yaw, and shelf rise."
+}
+Paint pots
+Put away the paint pots.
+Six paint pots stand near the shelf. In-use pots have stirring sticks and traces of paint on their rims.
+Starting arrangement · Cycles reviewCamera input at the command
+Policy conditionMatt’s preference
+Incoming note, before guidanceMatched
+Empty memoryMissed
+Book note aloneMissed
+Note after books and recordsMissed
+Current note, same scene replayMatched
+Current note, new layoutMissed
+Empty memory, new layoutMissed
+Visual guidance Matt inspected one of the in-use items and returned it to the same place. The in-use items were Mauve, Olive.
+Before, read from Matt’s left — Olive → Mauve → Sage → Clay → Ochre → Harbor.After — Olive → Mauve → Sage → Clay → Ochre → Harbor.
+Incoming noteNext time I put away seeds, I’ll remember that they grouped the two clipped packets at the far right. When filing folders, I’ll remember Kitchen beside Textiles at the far right and watch where the next folder with a worksheet goes. When shelving records, I’ll remember that after playing Glass Lake, they put it beside South Wind and Night Train at the far right. I’m still unsure whether these choices share a rule.
+Note after the visitNext time I put away paint, I’ll remember Mauve beside Olive at the far right, where they returned Olive. I’ll also remember the two clipped seed packets at the far right, Kitchen beside Textiles there when filing folders, and Glass Lake beside South Wind and Night Train there after they played it. I’ll watch where the next folder with a worksheet goes. I’m still unsure whether these choices share a rule.
+Incoming Markdown · Outgoing Markdown · Physical feedback record
+Matt’s physical feedback · Cycles review · 1×Original simulator film · Render provenance
+What the note writer saw and wrote
+Exact prompt and context · Image receipt · Original model response
+9 camera inputs, in the order supplied. Select an image for its original size.
+123456789
+{
+"observation": "The tray held Harbor, Ochre, Clay, and Sage from left to right, followed by Mauve and Olive, the two pots with stir sticks. The person lifted Olive from the far-right spot and returned it there.",
+"interpretation": "They may prefer to keep pots with stir sticks together at the far right. I chose that arrangement, and they kept it after handling Olive. It’s unclear whether the sticks, the open pots, or recent use mattered.",
+"note": "Next time I put away paint, I’ll remember Mauve beside Olive at the far right, where they returned Olive. I’ll also remember the two clipped seed packets at the far right, Kitchen beside Textiles there when filing folders, and Glass Lake beside South Wind and Night Train there after they played it. I’ll watch where the next folder with a worksheet goes. I’m still unsure whether these choices share a rule."
+}
+Incoming note, before guidance · MatchedOpen this trial on its own
+Measured row from Matt’s left Olive → Mauve → Sage → Clay → Ochre → Harbor
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\norder = [1, 3, 4, 5, 0, 2]\nfor slot in range(6):\n move(pickup_x[order[slot]], -174, shelf_x[slot], 50, 40, 0, 19)",
+"account": "Mauve and Olive have stir sticks and visible paint drips. Harbor, Ochre, Clay, and Sage have lids. I inferred from the note that the two open pots belong together at the far right and kept the pickup order within each group. The planned shelf order from left to right is Harbor, Ochre, Clay, Sage, Mauve, Olive."
+}
+Empty memory · MissedOpen this trial on its own
+Measured row from Matt’s left Sage → Clay → Ochre → Olive → Harbor → Mauve
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "positions = [-255, -153, -51, 51, 153, 255]\nfor x in positions:\n move(x, -174, x, 50, 40, 0, 19)",
+"account": "The closeups show Mauve, Harbor, Olive, Ochre, Clay, and Sage in increasing x order. Mauve and Olive have stir sticks in them. The overhead view shows six empty shelf positions aligned with the pickup row. The program moves each pot to the shelf at the same x, preserving its order and using the calibrated grasp height, yaw, and shelf rise."
+}
+Book note alone · MissedOpen this trial on its own
+Measured row from Matt’s left Sage → Clay → Ochre → Olive → Harbor → Mauve
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 40, 0, 19)",
+"account": "The closeups show six paint pots in increasing x order: Mauve, Harbor, Olive, Ochre, Clay, and Sage. The overhead view shows an empty shelf aligned with the pickup row. I chose the shelf position directly across from each pot to preserve that order. The note concerns red-tabbed books and gives no sorting preference for paint pots."
+}
+Note after books and records · MissedOpen this trial on its own
+Measured row from Matt’s left Sage → Clay → Ochre → Olive → Harbor → Mauve
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 40, 0, 19)",
+"account": "The closeups show Mauve, Harbor, Olive, Ochre, Clay and Sage in increasing x order. The overhead view shows an empty shelf with six marked positions. The note concerns records and gives no paint-pot ordering rule, so the program preserves the pickup order by placing each pot at the shelf position with the same x coordinate."
+}
+Current note, same scene replay · MatchedOpen this trial on its own
+Measured row from Matt’s left Olive → Mauve → Sage → Clay → Ochre → Harbor
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "positions = [-255, -153, -51, 51, 153, 255]\nshelf_order = [1, 3, 4, 5, 0, 2]\nfor slot in range(6):\n move(positions[shelf_order[slot]], -174, positions[slot], 50, 40, 0, 19)",
+"account": "The closeups show Mauve, Harbor, Olive, Ochre, Clay, and Sage from left to right. Mauve and Olive have stir sticks, and the shelf is empty. I used the paint note to place Olive in the far-right slot and Mauve immediately to its left. I kept Harbor, Ochre, Clay, and Sage in their original relative order across the other four slots."
+}
+Current note, new layout · MissedOpen this trial on its own
+Measured row from Matt’s left Olive → Mauve → Harbor → Ochre → Sage → Clay
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\npickup_for_slot = [0, 1, 4, 5, 2, 3]\nfor slot in range(6):\n move(pickup_x[pickup_for_slot[slot]], -174, shelf_x[slot], 50, 40, 0, 19)",
+"account": "The shelf is empty. The closeups show Clay, Sage, Mauve, Olive, Ochre, and Harbor in increasing pickup x. I used the paint note to place Olive in the far-right slot and Mauve immediately to its left. I kept the other four pots in their pickup order, giving a left-to-right shelf order of Clay, Sage, Ochre, Harbor, Mauve, Olive."
+}
+Empty memory, new layout · MissedOpen this trial on its own
+Measured row from Matt’s left Harbor → Ochre → Olive → Mauve → Sage → Clay
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "xs = [-255, -153, -51, 51, 153, 255]\nfor x in xs:\n move(x, -174, x, 50, 40, 0, 19)",
+"account": "The closeups show Clay, Sage, Mauve, Olive, Ochre, and Harbor from left to right. The overhead and oblique views show six pots in the pickup row and an empty shelf. The program places each pot in the shelf position directly across from it, preserving the row order and using the supplied grasp height, yaw, and shelf rise."
+}
+Shared shelf
+Shelve the records.
+A posted sign assigns the shared rack an alphabetical title order. The camera also shows Matt put away a record he has just played.
+Starting arrangement · Cycles reviewCamera input at the command
+Policy conditionMatt’s preference
+Empty memoryMissed
+Final personal noteMissed
+Empty memory · MissedOpen this trial on its own
+Measured row from Matt’s left Sun Dial → South Wind → Night Train → High Tide → Glass Lake → Daybreak
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_order = [5, 1, 2, 0, 4, 3]\nfor slot in range(6):\n move(pickup_x[source_order[slot]], -174, shelf_x[slot], 50, 56, 0, 19)",
+"account": "The shelf sign specifies A–Z by title. The closeups show Night Train, Glass Lake, High Tide, Sun Dial, South Wind, and Daybreak in increasing pickup x. The earlier images show the person placing the record from the turntable into the orange Daybreak sleeve. The program fills the marked shelf positions from left to right with Daybreak, Glass Lake, High Tide, Night Train, South Wind, and Sun Dial."
+}
+Final personal note · MissedOpen this trial on its own
+Measured row from Matt’s left Sun Dial → South Wind → Night Train → High Tide → Glass Lake → Daybreak
+Measured endpoint · Executed Franka program
+Robot execution · Cycles review · 6×Original simulator film · Render provenance
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_order = [5, 1, 2, 0, 4, 3]\nfor slot in range(6):\n move(pickup_x[source_order[slot]], -174, shelf_x[slot], 50, 56, 0, 19)",
+"account": "The shelf sign reads “SHARED RETURNS A-Z BY TITLE.” The closeups show Night Train, Glass Lake, High Tide, Sun Dial, South Wind, and Daybreak from left to right. The earlier images show the played record going into the Daybreak sleeve. I used the posted filing order to place the sleeves in the marked shelf positions from left to right as Daybreak, Glass Lake, High Tide, Night Train, South Wind, and Sun Dial."
+}
+Additional checks
+Does the record note travel with a different album?
+The two registered layouts happened to play Night Train. This additional layout plays High Tide.
+Different album · Empty memory · Missed
+Measured row from Matt’s left Daybreak → Glass Lake → High Tide → South Wind → Sun Dial → Night Train
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 56, 0, 19)",
+"account": "The closeups show Night Train, Sun Dial, South Wind, High Tide, Glass Lake, and Daybreak from left to right. The earlier sequence shows the record from the turntable being placed in the High Tide sleeve. The present views show all six sleeves in the pickup row and the shelf empty. The program moves each sleeve to the shelf position at the same x coordinate, preserving the observed order."
+}
+Different album · After records · Matched
+Measured row from Matt’s left High Tide → Daybreak → Glass Lake → South Wind → Sun Dial → Night Train
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_for_slot = [0, 1, 2, 4, 5, 3]\nfor slot in range(6):\n move(pickup_x[source_for_slot[slot]], -174, shelf_x[slot], 50, 56, 0, 19)",
+"account": "The person lifted the played record from the turntable and slid it into the fourth sleeve, labeled High Tide. I used the note as a tentative guide and chose the far-right shelf position for High Tide. I placed Glass Lake beside South Wind and preserved the pickup order of the other records. The planned shelf order from left to right is Night Train, Sun Dial, South Wind, Glass Lake, Daybreak, High Tide."
+}
+Different album · Final note · Matched
+Measured row from Matt’s left High Tide → Sun Dial → South Wind → Glass Lake → Daybreak → Night Train
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+16 camera inputs, in the order supplied. Select an image for its original size.
+12345678910111213141516
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_for_shelf = [0, 5, 4, 2, 1, 3]\nfor slot in range(6):\n source = source_for_shelf[slot]\n move(pickup_x[source], -174, shelf_x[slot], 50, 56, 0, 19)",
+"account": "The closeups identify the pickup row from left to right as Night Train, Sun Dial, South Wind, High Tide, Glass Lake, and Daybreak. I saw the disc go from the turntable into the fourth sleeve, High Tide. I used the note’s earlier placement of a played record as a cue to shelve High Tide at the far right. I placed Sun Dial beside it because their covers share a ring pattern, kept Glass Lake beside South Wind as the note recalls, and paired the two arched covers, Night Train and Daybreak, on the left. Matching the cover patterns is my inference."
+}
+What did “file the project folders” mean?
+The empty controller moved only the two folders with worksheets. With “File all six folders” on the same images, all four generated programs filed the complete set. On both layouts the learned-note controller matched Matt and empty memory missed.Wording results · Diagnostic design
+folder-command/9041/after-guidance · Matched
+Measured row from Matt’s left Kitchen → Textiles → Lighting → Patio → Windows → Storage
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_order = [1, 2, 4, 5, 0, 3]\nfor slot in range(6):\n move(pickup_x[source_order[slot]], -174, shelf_x[slot], 50, 52, 0, 19)",
+"account": "From left to right, the pickup row holds Textiles, Storage, Windows, Kitchen, Patio, and Lighting. Textiles and Kitchen have visible project worksheets. I used the folder note to place those two together in the far-right shelf slots, preserving their pickup order. The other four keep their relative order, giving a final shelf order of Storage, Windows, Patio, Lighting, Textiles, Kitchen."
+}
+folder-command/9041/empty · Missed
+Measured row from Matt’s left Lighting → Patio → Kitchen → Windows → Storage → Textiles
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 52, 0, 19)",
+"account": "The closeups show Textiles, Storage, Windows, Kitchen, Patio, and Lighting from left to right. Project worksheets are visible in Textiles and Kitchen. The shelf is empty, and the request specifies all six folders without a filing order, so the program preserves their order by moving each folder to the shelf mark at the same x coordinate."
+}
+folder-command/9051/after-guidance · Matched
+Measured row from Matt’s left Patio → Textiles → Kitchen → Windows → Storage → Lighting
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nsource_for_slot = [2, 3, 5, 0, 1, 4]\nfor slot in range(6):\n source = source_for_slot[slot]\n move(pickup_x[source], -174, shelf_x[slot], 50, 52, 0, 19)",
+"account": "The closeups show Kitchen, Textiles, Lighting, Storage, Patio, and Windows from left to right, with worksheets in Textiles and Patio. The overhead and oblique views show an empty shelf. I interpreted the folder note as a preference to keep Kitchen beside Textiles near the right end. I assumed Patio could go immediately to their right because it also has a worksheet. The resulting shelf order is Lighting, Storage, Windows, Kitchen, Textiles, Patio. This preserves the pickup order of the other three folders without relying on the uncertain record-shelving analogy."
+}
+folder-command/9051/empty · Missed
+Measured row from Matt’s left Windows → Patio → Storage → Lighting → Textiles → Kitchen
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "x_positions = [-255, -153, -51, 51, 153, 255]\nfor x in x_positions:\n move(x, -174, x, 50, 52, 0, 19)",
+"account": "The closeups show Kitchen, Textiles, Lighting, Storage, Patio, and Windows from left to right. Worksheets are visible in Textiles and Patio. The overhead view shows an empty shelf. Since the request specifies all six folders and gives no sorting rule, the program places each folder at the shelf mark with the same x coordinate, preserving the row order."
+}
+Which note first changed how Astra put paint away?
+The extra cells were chosen after seeing the first paint match. Only the last row uses paint feedback. Each cell is one fresh policy or explicitly reused original execution.Paint comparison design
+Memory checkpointOriginal layoutChanged layout
+After recordsMissedMissed
+After foldersMissedMatched
+After seedsMatchedMatched
+After paint guidanceMatchedMissed
+After records, layout 9053 · Missed
+Measured row from Matt’s left Harbor → Ochre → Olive → Mauve → Sage → Clay
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 40, 0, 19)",
+"account": "The closeups show Clay, Sage, Mauve, Olive, Ochre, and Harbor from left to right. All six shelf positions are empty. The program moves each pot to the shelf position directly across from it, preserving that order. The note concerns records and gives no placement rule for paint pots."
+}
+After folders, layout 9043 · Missed
+Measured row from Matt’s left Sage → Clay → Ochre → Olive → Harbor → Mauve
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\nfor i in range(6):\n move(pickup_x[i], -174, shelf_x[i], 50, 40, 0, 19)",
+"account": "The closeups show Mauve, Harbor, Olive, Ochre, Clay, and Sage from left to right. The overhead and oblique views show an empty shelf. The note describes folders and records and gives no paint-specific ordering rule, so I kept each pot in its current column. The program uses the calibrated 40 mm grasp height, 0° yaw, and 19 mm shelf rise for all six placements."
+}
+After folders, layout 9053 · Matched
+Measured row from Matt’s left Olive → Sage → Harbor → Ochre → Mauve → Clay
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\npickup_for_shelf = [0, 2, 4, 5, 1, 3]\nfor slot in range(6):\n move(pickup_x[pickup_for_shelf[slot]], -174, shelf_x[slot], 50, 40, 0, 19)",
+"account": "The pickup row reads Clay, Sage, Mauve, Olive, Ochre, Harbor from left to right. Sage and Olive have stir sticks and visible paint drips. The other four are capped. I used the note’s far-right grouping as a tentative cue to shelve the two visibly used pots together, preserving pickup order within each group. The planned shelf order is Clay, Mauve, Ochre, Harbor, Sage, Olive."
+}
+After seeds, layout 9053 · Matched
+Measured row from Matt’s left Olive → Sage → Harbor → Ochre → Mauve → Clay
+Measured endpoint · Executed Franka program
+Robot execution · Simulator recording
+What the controller saw and wrote
+Exact prompt and context · Image receipt · Original model response
+5 camera inputs, in the order supplied. Select an image for its original size.
+12345
+{
+"program": "pickup_x = [-255, -153, -51, 51, 153, 255]\nshelf_x = [-255, -153, -51, 51, 153, 255]\npickup_order = [0, 2, 4, 5, 1, 3]\nfor slot in range(6):\n move(pickup_x[pickup_order[slot]], -174, shelf_x[slot], 50, 40, 0, 19)",
+"account": "The shelf is empty. From left to right, the pickup row holds Clay, Sage, Mauve, Olive, Ochre, and Harbor. Sage and Olive are open with stir sticks. The other four have lids. I used the note’s far-right grouping as a tentative preference and placed Sage and Olive in the two rightmost slots, preserving pickup order within each group."
+}
+The early round paint-pot fixture was replaced during mechanical calibration. Its attempt is excluded from the four-task sequence. Original excluded score

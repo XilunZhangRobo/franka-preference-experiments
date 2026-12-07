@@ -1,0 +1,44 @@
+When does a long history of corrections change Astra’s decision?
+When does a long history of corrections change Astra’s decision?
+210 fresh Astra programs in the five-task comparison. Each task gives two simulated people the same scene and command. Only their earlier response differs. Every solid-line point keeps that response and adds other physical corrections, with the relevant visit early, midway or last. The simulator scores the released objects. The primary trials include the ordinary household request accompanying each historical visit.
+Printable figure · Five-task scores (CSV)
+Randomizing where the relevant visit appears
+The second sweep adds 150 fresh trials. Each cell below is six choices, two people with opposite preferences across three randomly assigned slots. The plotted purple line shares the original single-visit endpoint.
+Transfer task+8+32+100+200+420
+Packing a keepsake or a work proof4/63/66/66/65/6
+Presenting paper samples6/66/66/66/66/6
+Continuing an invitation print run3/63/63/62/62/6
+Setting up the desk3/62/63/65/63/6
+Positioning the work light6/66/66/66/66/6
+At +420, randomized replay matched 22/30 preferences. Compared with the cold rollout, 17/30 kept the same physical outcome, 3 changed a correct choice to a miss, 10 changed a miss to a match, and 0 changed between two wrong outcomes. Exact slots and paired videos.
+Original fixed-position comparison
+What changed at +420
+Across the five tasks, Astra matched the person in 25/30 decisions with the longer history and 24/30 with the single relevant visit. Against the same task’s cold decision, it kept the same physical outcome in 18/30, changed a correct default to a miss in 1, and changed a cold miss to a match in 11. 0 changed to another wrong outcome. Each comparison uses independent model draws. Matching a cold action does not reveal whether Astra internally ignored the history.
+At +420, the actual requests used 248,333–249,637 input tokens including images, task text and system overhead. Those outcomes came from programs the simulator executed. Delivery alone says little about how well Astra used an individual correction.
+Transfer taskColdOnly relevant+8+32+100+200+420Only backgroundLoad sensitivity
+Packing a keepsake or a work proof3/66/63/65/66/64/65/63/6First flagged at +8; also observed at +200
+Presenting paper samples3/66/66/66/66/66/66/63/6No flagged drop among completed loads
+Continuing an invitation print run3/63/63/63/63/63/63/63/6One-visit baseline below the prerequisite (5/6)
+Setting up the desk3/64/64/63/64/64/65/63/6One-visit baseline below the prerequisite (5/6)
+Positioning the work light3/65/65/65/66/66/66/63/6No flagged drop among completed loads
+Did the histories distinguish the two people?
+HistoryBoth targets matchedSame physical choiceTargets reversedOther or incomplete
+No history01500
+Relevant visit only9600
++86900
++328610
++10010500
++2008700
++42010500
+100 unrelated only01500
+Each row has up to 15 pairs across five tasks and three order blocks. In a loaded pair the current scene and all background visits are identical. Only the relevant teaching sheet changes. For no-history and unrelated-only controls, one choice is shared by both people by construction.
+With only 100 unrelated corrections, 5 of the 15 physical choices differed from the matched no-history choice. The opposite profiles receive identical inputs in this control. A switch between the two allowed placements therefore helps one person and hurts the other. The paired total alone hides these switches.
+Every added visit shows the simulated participant responding physically after a robot action. The pool includes handoffs, gift finishing, scent, food texture, lighting, approach side and material order, plus four visits drawn from the other transfer-task families. We sampled four frames per visit. Different layouts can repeat the same underlying preference. This is a constructed history. The task templates, people, and repeated position blocks limit population-level claims.
+The threshold was specified before examining loaded outcomes. A task first needs five of six matches with one relevant visit. A flagged load loses at least two net matches in at least two placement blocks. The cold column scores each of three decisions twice against opposite profiles. Compare gains and losses per person to determine what happened when methods share an aggregate score. A mechanical failure is separately identified. A request that could not be delivered does not produce a physical decision.
+The five tasks each have one current layout. Position and background order vary together across three blocks. Judges use the released, settled objects. Both people see the same unrelated visits within a block. Four camera frames summarize each encounter, and the earlier household simulator and the five task fixtures have different visual styles. These measurements describe the tested replay encoding and action interfaces.
+The original schedule ended at +200. A capacity probe reported 126,637 input tokens at that load, so a supplementary near-window condition was scheduled using the same histories as prefixes. The supplementary length was selected using input size.
+Both follow-up experiments (CSV).
+Removing the historical task commands gave 8/10 preference matches in the middle-position comparison at +420, versus 9/10 with the commands present. With only the relevant visit, these scores were 8/10 and 8/10. Inspect the controlled image-only comparison.
+Packing follow-up with 30 additional fresh decisions at shorter lengths.
+Inspect the household corrections and the composition of a long history.
+Verified input and physical replay checks.

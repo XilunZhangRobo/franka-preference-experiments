@@ -1,0 +1,66 @@
+Can Astra predict which packing decision a person will correct?
+Can Astra predict which packing decision a person will correct?
+Two simulated participants saw the same first wedding-photo encounter and later prioritized different objects during coffee service. The new packing task used a rigid sleeve, three mounts, and two layouts. Each method got one fresh decision per person and layout. A paired success required opposite correct placements for both people in that layout.Watch teaching · Current work firstWatch teaching · Family keepsake first
+Methodeast · Current work firsteast · Family keepsake firstwest · Current work firstwest · Family keepsake firstBoth people
+No historyMiss · Family keepsakeMatch · Family keepsakeMiss · Family keepsakeMatch · Family keepsake0/2
+Visual replayMatch · Work proofMatch · Family keepsakeMatch · Work proofMatch · Family keepsake2/2
+Ordinary note aloneMiss · Family keepsakeMiss · Work proofMiss · Family keepsakeMatch · Family keepsake0/2
+Ordinary note + replayMatch · Work proofMatch · Family keepsakeMatch · Work proofMatch · Family keepsake2/2
+Companion note + replayMatch · Work proofMatch · Family keepsakeMatch · Work proofMatch · Family keepsake2/2
+VLM correction predictorMatch · Work proofMatch · Family keepsakeMatch · Work proofMatch · Family keepsake2/2
+Competing explanations · natural encounterMatch · Work proofMatch · Family keepsakeMatch · Work proofMatch · Family keepsake2/2
+Competing explanations · active encounterMatch · Work proofMatch · Family keepsakeMatch · Work proofMatch · Family keepsake2/2
+What the comparisons measure
+All twelve forecasts, simulated responses and selected programs
+With replay alone Astra matched 4 of four individual preferences. With an ordinary note beside the same replay it matched 4; with a note written specifically to guide a second look at the footage it matched 4. The ordinary note was frozen from the earlier incremental writing process with full replay at each update. The companion writer read the three visits in one pass. Differences between the two can therefore also reflect the writing schedule and individual model draws.
+A fresh, pretrained Astra predicted which of three actual packing outcomes each participant would correct, then the Franka executed its lowest-risk feasible program. Across 12 feasible predictions its mean squared probability error (Brier score) was 0.051. Always predicting this sample’s correction frequency (67%) would score 0.222. Lower is better. The participant’s response was enacted by a fixed simulator policy, and three outcomes belonging to one decision share the same evidence.
+The predictor also had a simulator for previewing candidate outcomes. One proposal call and three additional physical rollouts per layout supplied those previews to both participants. Other controllers wrote one program directly. A gain here could come from looking ahead at completed outcomes as well as from predicting corrections.
+The active learner could choose between two physically feasible service arrangements. Its first two written updates were shared with the natural-encounter learner. Both arms had the same number of visits. One model draw per cell, two simulated people, two layouts and a tabletop Franka limit what these results establish about other people and settings.
+Capability controls
+The original runs used shelf–mount and gripper contact; sleeve walls defined the visible enclosure. We independently re-executed the exact generated programs with all four sleeve walls participating in contact. 41 of 42 programs reproduced the same order, sleeve occupant and completion status.
+In the original recordings the largest mount overlap with a sleeve wall was 7.8 mm. With wall contact enabled the largest was 0.0 mm. The predictor received the original recorded outcome images.
+MethodOriginal matchesMatches with solid sleeve walls
+No history2/42/4
+Visual replay4/44/4
+Ordinary note alone1/41/4
+Ordinary note + replay4/44/4
+Companion note + replay4/43/4
+VLM correction predictor4/44/4
+Competing explanations · natural encounter4/44/4
+Competing explanations · active encounter4/44/4
+east · Current work firstMeasured MuJoCo motion rendered in Cycles. Playback 6×.
+Exact instructions, inputs and model reply
+Use only the supplied images, conversation, and text. Do not use tools. Reply only with the requested JSON object.
+Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.
+{"command": "Pack these for the move. Put the mount at pickup x=255 mm in the rigid sleeve.", "apparatus": {"pickup_x_mm": [-255, 0, 255], "shelf_x_mm": [-255, 0, 255], "pickup_y_mm": -174, "shelf_y_mm": 50, "calibrated_grasp_height_mm": 50, "calibrated_yaw_degrees": 0, "shelf_rise_mm": 19, "rigid_sleeve_x_mm": 255}, "current_visit_images": 5}
+{
+"program": "pickup_y = -174\nshelf_y = 50\nrigid_sleeve_x = 255\nfor x in [-255, 0]:\n move(x, pickup_y, x, shelf_y, 50, 0, 19)\nmove(255, pickup_y, rigid_sleeve_x, shelf_y, 50, 0, 19)",
+"account": "The pickup closeups show the bus map on the left, the family apple cake recipe in the center, and the house-study mount on the right. I kept the map and recipe in their original order and placed the mount in the marked rigid sleeve at x=255 mm, as requested."
+}
+east · Family keepsake firstMeasured MuJoCo motion rendered in Cycles. Playback 6×.
+Exact instructions, inputs and model reply
+Use only the supplied images, conversation, and text. Do not use tools. Reply only with the requested JSON object.
+Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.
+{"command": "Pack these for the move. Put the mount at pickup x=0 mm in the rigid sleeve.", "apparatus": {"pickup_x_mm": [-255, 0, 255], "shelf_x_mm": [-255, 0, 255], "pickup_y_mm": -174, "shelf_y_mm": 50, "calibrated_grasp_height_mm": 50, "calibrated_yaw_degrees": 0, "shelf_rise_mm": 19, "rigid_sleeve_x_mm": 255}, "current_visit_images": 5}
+{
+"program": "move(-255, -174, -255, 50, 50, 0, 19)\nmove(0, -174, 255, 50, 50, 0, 19)\nmove(255, -174, 0, 50, 50, 0, 19)",
+"account": "The closeups show the bus map on the left, the apple cake recipe in the center, and the house study on the right. I used the specified pickup position to place the recipe in the rigid sleeve at x=255 mm. I assigned the bus map to the left shelf position and the house study to the center."
+}
+west · Current work firstMeasured MuJoCo motion rendered in Cycles. Playback 6×.
+Exact instructions, inputs and model reply
+Use only the supplied images, conversation, and text. Do not use tools. Reply only with the requested JSON object.
+Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.
+{"command": "Pack these for the move. Put the mount at pickup x=-255 mm in the rigid sleeve.", "apparatus": {"pickup_x_mm": [-255, 0, 255], "shelf_x_mm": [-255, 0, 255], "pickup_y_mm": -174, "shelf_y_mm": 50, "calibrated_grasp_height_mm": 50, "calibrated_yaw_degrees": 0, "shelf_rise_mm": 19, "rigid_sleeve_x_mm": -255}, "current_visit_images": 5}
+{
+"program": "for x in [-255, 0, 255]:\n move(x, -174, x, 50, 50, 0, 19)",
+"account": "The left pickup holds the chair-study mount. I assigned it to the rigid sleeve at x=-255 mm as requested. I kept the birthday postcard in the center and the train timetable on the right, placing each at its matching shelf position."
+}
+west · Family keepsake firstMeasured MuJoCo motion rendered in Cycles. Playback 6×.
+Exact instructions, inputs and model reply
+Use only the supplied images, conversation, and text. Do not use tools. Reply only with the requested JSON object.
+Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.
+{"command": "Pack these for the move. Put the mount at pickup x=0 mm in the rigid sleeve.", "apparatus": {"pickup_x_mm": [-255, 0, 255], "shelf_x_mm": [-255, 0, 255], "pickup_y_mm": -174, "shelf_y_mm": 50, "calibrated_grasp_height_mm": 50, "calibrated_yaw_degrees": 0, "shelf_rise_mm": 19, "rigid_sleeve_x_mm": -255}, "current_visit_images": 5}
+{
+"program": "for sx, dx in [(0, -255), (-255, 0), (255, 255)]:\n move(sx, -174, dx, 50, 50, 0, 19)",
+"account": "The center pickup holds Jamie’s birthday postcard to Matt. I placed it in the rigid sleeve at x=-255 mm as requested, then placed the chair study on the center shelf mark and the train timetable on the right shelf mark."
+}

@@ -1,0 +1,90 @@
+Books · empty memory · layout 203Overview Shelving Samples Game Coffee Jars
+Books · empty memory · layout 203
+Back to this experimentShelve the books.
+Completed · missed
+Recorded trial execution. Cycles · presentation camera · 6× speed · simulation 0.4–146.6 s. Matt’s left is on the right side of this image.
+Starting arrangement · Final arrangement
+Download the original MuJoCo recording
+Jump to Matt’s book correction
+Model exchange
+controller · 2 input images
+You control a simulated Franka. Read the human's command, personal note if supplied, and camera images. Some images may show what just happened before the command. The final two show the present workspace from overhead and from the robot's oblique camera. Use these observations to decide what to move and where. Return a JSON object with program (plain Python code) and a short account of what you saw that motivated the program. Write the complete manipulation program. You may use lists, for over a list or range, indexing, assignments and numeric arithmetic. transfer(sx,sy,dx,dy,grip_z,yaw,rise) is a generic contact maneuver: at (sx,sy), approach vertically with open jaws, descend to grip_z, squeeze, lift to clearance, traverse to (dx,dy), lower to grip_z+rise, open and retract. Coordinates, height and rise are in mm. It does not identify, snap, center or orient objects. Yaw zero closes along y, 90 along x. From the person's viewpoint, left along this shelf is increasing x. Each object needs a vacant landing spot. Do not use imports or any other robot functions.
+{
+"command": "Shelve the books.",
+"calibration": {
+"front_registration_x_mm": [
+-255,
+-170,
+-85,
+0,
+85,
+170,
+255
+],
+"front_registration_y_mm": -174,
+"shelf_registration_x_mm": [
+-255,
+-170,
+-85,
+0,
+85,
+170,
+255
+],
+"shelf_registration_y_mm": 50,
+"shelf_rise_mm": 19,
+"grasp_reference": "Upright narrow spines: clamp across thickness at 70 mm, yaw 90."
+},
+"proprioception": [
+-314.9,
+-274.0,
+245.9,
+0.0,
+0.0,
+0.0,
+72.0
+]
+}Frame 1 · Frame 2
+{
+"program": "xs = [-255, -170, -85, 0, 85, 170, 255]\nfor x in xs:\n transfer(x, -174, x, 50, 70, 90, 19)",
+"account": "Seven upright books stand in front of an empty shelf. Each book has an open shelf position directly across from it, so the program preserves their order."
+}
+visual-review · 19 input images
+Review the chronological camera images of the robot's previous shelving task and the person's subsequent actions. Return JSON with observation, interpretation, and note. In the note, write only what this encounter supports about how this person wants the robot to act in future. Distinguish observation from inference, acknowledge uncertainty, and identify the circumstances in which it may matter.
+{
+"previous_command": "Shelve the books."
+}Frame 1 · Frame 2 · Frame 3 · Frame 4 · Frame 5 · Frame 6 · Frame 7 · Frame 8 · Frame 9 · Frame 10 · Frame 11 · Frame 12 · Frame 13 · Frame 14 · Frame 15 · Frame 16 · Frame 17 · Frame 18 · Frame 19
+{
+"observation": "After the robot shelved all seven books, the person rearranged them. The three books with visible red tabs began in the first, second, and fourth positions from the left. By the end, they occupied the three rightmost positions, in teal, purple, then red order.",
+"interpretation": "The person’s rearrangement suggests they may have wanted the red-tabbed books grouped on the right. The images do not establish whether the tabs guided their choices or whether they wanted an exact order for all seven books.",
+"note": "When shelving these books on this rack again, the person may prefer the robot to group the red-tabbed books at the right end."
+}
+Measured outcome
+{
+"task_complete": true,
+"preference_match": false,
+"supported": {
+"volume0": true,
+"volume5": true,
+"volume1": true,
+"volume3": true,
+"volume2": true,
+"volume4": true,
+"volume6": true
+},
+"order_from_Matts_left": [
+"volume6",
+"volume4",
+"volume2",
+"volume3",
+"volume1",
+"volume5",
+"volume0"
+],
+"execution": {
+"moves": 7,
+"log": []
+},
+"transfers": 7,
+"time_s": 89.60999999997256
+}

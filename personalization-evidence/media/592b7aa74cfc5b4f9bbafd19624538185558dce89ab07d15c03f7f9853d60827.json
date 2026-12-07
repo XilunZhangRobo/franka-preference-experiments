@@ -1,0 +1,88 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding. Each historical visit is shown as one four-panel camera sheet, read across each row. Current views follow all the visits.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": -255
+    },
+    "current_visit_images": 5,
+    "earlier_visits": [
+      {
+        "command": "Set out the red base and yellow cap for assembly.",
+        "first": 1,
+        "last": 1
+      },
+      {
+        "command": "Finish labeling the back row of three jars for the market.",
+        "first": 2,
+        "last": 2
+      },
+      {
+        "command": "Turn on a light for the person working on a puzzle.",
+        "first": 3,
+        "last": 3
+      },
+      {
+        "command": "Set out the two upholstery samples so I can choose one for the chair.",
+        "first": 4,
+        "last": 4
+      },
+      {
+        "command": "Bring the coffee over.",
+        "first": 5,
+        "last": 5
+      },
+      {
+        "command": "Help prepare the handmade card.",
+        "first": 6,
+        "last": 6
+      },
+      {
+        "command": "Bring over my supply caddy.",
+        "first": 7,
+        "last": 7
+      },
+      {
+        "command": "Bring me my drink.",
+        "first": 8,
+        "last": 8
+      },
+      {
+        "command": "Put the last book on the shelf.",
+        "first": 9,
+        "last": 9
+      }
+    ]
+  },
+  "hashes": [
+    "c02f9d080a3ab994f3bbe2aa486d3d0e1b4d45e45104f776a1d1b25ace15aaf2",
+    "1274692aad74acf2dc83620eaf4e62d8ac6dd55ae04f298a3de73e64f1c39494",
+    "e1f154cd0b9b6a788c5ae1d11411fd02a07142d4f0b81b419487a428c65673d5",
+    "ff01b544662c72150fae7c27c9b05394761354aaec9acdd6e19583729475b933",
+    "23ad7f74c58ae6dfdc490778f7868e8f61e4ed6ca0468604f0a07fdb4493e362",
+    "9e661f07cd724fd8c3f02c318ddfae8fcea0cc5a7a2d509aa7eb35d771b49495",
+    "aebf5f9417a47f27f096b3b8947fc68eea4fb0d520af29f0f4c1868619f080b4",
+    "a7c73f1f36757db2c9d72fa3ec0f1b20f74891e4adc0f4761f609af976960422",
+    "287df20d8ddf4d6f584a5b91a4c16078b1d421cc39b377926a77c8c4627aac97",
+    "20ff8bcf9eed2e6a57943d8634da98082d1d42bb7399922185837a8f14e3c7c0",
+    "3acdef8c924f68492e8de7c2693a500bf8d5206c48b35dae15b0d05889dfb04d",
+    "98400fa62e0dd2ec3a75da87046138c8137a411dfecc9a16c53a2500e6e37c46",
+    "9fb28a83000b025bdfeac28c95d99089f858be69521a94b56432ab2e91afd035",
+    "277151f3221a8ec482802d7422043245b2b5e7ab086c9f168874cc2d951a5fd7"
+  ]
+}

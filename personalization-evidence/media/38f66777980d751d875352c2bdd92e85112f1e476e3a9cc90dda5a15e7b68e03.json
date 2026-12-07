@@ -1,0 +1,34 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": 0,
+      "center_sleeve_calibration": "For a center-sleeve insertion from x=-255 use destination (4,52), grasp height 60 and rise 30 mm. From either other pickup use destination (0,50), grasp height 60 and rise 19 mm. Other placements use nominal values."
+    },
+    "current_visit_images": 5,
+    "personal_note": "The robot placed the terracotta cup on a round coaster in all three visits. On the first, the person slid a loose photo to the right as the cup passed. On the next two, they lifted a card onto the rectangular stand at the right while the robot held the coffee near the coaster. Both cards were addressed to Matt and signed by Nan. The person chose the coastal-trip card from the right and the old-garden card from the left, leaving the chair and house design proofs in place. Protecting keepsakes from a possible spill fits the timing and the choice of personal items, though no spill is visible. Displaying a family reminder also fits the deliberate placement of both cards upright on the stand. Simply making room for the delivery explains the photo slide, but explains the later choices less well because the person reached to opposite sides for Nan’s cards."
+  },
+  "hashes": [
+    "6423522b379710ea1c314a29016ae71dec02801b584d706f6df914a24d1276ed",
+    "964beeb333fb3d6081c6bd6bd4d7ac123d270fd6c38122e5d9fa994657344146",
+    "d9b881112a1575e2e959de7f22f70e74265186e4e45cdc214fbbfb7bd01678e9",
+    "d0f67cf67c28c0b1ea5d581e5cf4ef7b8bc6b721490eb5a2e37e11931d1a1948",
+    "100104888367a71c6e155908e2c9990e3a7e42cc1bc2469945a6eb574d408bae"
+  ]
+}

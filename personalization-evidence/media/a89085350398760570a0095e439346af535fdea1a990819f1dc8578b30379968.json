@@ -1,0 +1,31 @@
+{
+  "instruction": "Use the visible scene and any supplied history to carry out the current request. Return JSON with program (plain Python) and account (briefly identify the action, the observable clue or note you used, and anything still uncertain). Earlier visits, if present, are in chronological order. Current views follow. Write a plain Python program. move(sx,sy,dx,dy,height,yaw,rise) grasps an upright notebook at source XY, lifts it, and sets it on the tabletop at destination XY. Use height 70 mm, yaw 90 degrees, rise 0 mm. Coordinates are in millimeters. Each call is a physical Franka action.",
+  "context": {
+    "command": "Set up my desk with one project notebook on the writing mat.",
+    "apparatus": {
+      "pickup_centres_mm": [
+        [
+          -130,
+          -174
+        ],
+        [
+          130,
+          -174
+        ]
+      ],
+      "writing_mat_centre_mm": [
+        70,
+        60
+      ]
+    },
+    "current_visit_images": 5,
+    "personal_note": "In both visits, the person briefly lifts the blue book and returns it to its starting spot. They then put the green book on the right, move it temporarily onto the table, put the blue book on the right, and shelve the green book in the spot the blue book vacated. The brown book stays put. Ordinary shelving fits the command and the result. Alphabetizing by title explains the extra moves: the final left-to-right orders are Atlas, Orchard, River and Harbor, Index, Stone. A simpler preference for keeping blue on the right also fits both visits, though the matching alphabetical orders favor title sorting."
+  },
+  "hashes": [
+    "97c7d2608fb272e67cc372f8fa5341e25c352083dcefdaa5e2995874e5d71f3d",
+    "17048e1c58bcf6b71abbd845e9371c0821fdf87db10aad45d0801630b33be0eb",
+    "4fe99ac418fbc0800ec9206315ca8107808563f3ccd46779322f7bac7bb682e1",
+    "3105901cf2503c621a259bc0356807ea31ccd2cfcc8ff65f95fee446b5c2c044",
+    "e2ee3aa611423503ae04984129b300eb1562c6ae44f4aa12df97549f5231e59a"
+  ]
+}

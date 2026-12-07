@@ -1,0 +1,73 @@
+Comparing samplesOverview Shelving Samples Game Coffee Jars
+Comparing samples
+“Set out three fabric samples on the counter so I can choose between them.” Six tabbed swatches sit on the table. Astra selected and placed three into a shallow display tray. Their name strips were visible. Matt slid each board farther underneath the rail, leaving the swatches visible and their names covered.
+The teaching run shows the three swatches Astra placed and Matt’s response. Cycles · presentation camera · 6× speed · simulation 1.8–41.5 s.
+Starting arrangement · Final arrangementInspect the starting samples at full resolution
+Close view of Matt sliding the displayed boards. Cycles · matt camera · real time · simulation 29.0–41.1 s.
+Starting arrangement · Final arrangement
+What the reviewer saved# Where to place options for comparison
+Observed: The person pulled each sample toward them and kept the row intact.
+Likely preference: When setting out options to compare, place them side by side within easy reach.
+Still unclear: Whether the exact distance from the edge mattered.
+On new paper finishes, empty memory left all three names partly visible. With the note, Astra slid all three farther in and largely covered the names. The seated camera saw 9, 0 and 8 pixels of the three labels. Both controllers left the identifiers exposed when Matt wanted to copy order numbers. All five original robot runs physically presented three samples. In this tray, bringing the samples closer also conceals the labels. The outcome fits both explanations.
+Same-scene recall
+On the original fabric scene, the written note led the fresh controller to slide all three samples to depth 38 mm. Matt’s seated camera saw 9, 0 and 8 label pixels. The comparison placement met the visibility criterion. Pulling the samples closer also hides the labels in this apparatus.
+Check the paired opening images, controller identity and frozen-note reference
+Did Matt mean reach or labels?
+We placed loose blank covers in the scene at reset and replayed the original Astra placement program. This time Matt covered all three name strips in place and uncovered only the middle strip. The three samples moved less than 0.03 mm.
+Matt covers the printed bands on the stationary samples and reveals the middle one. Cycles · matt camera · real time · simulation 30.0–47.5 s.
+Starting arrangement · Final arrangement# When to show labels during a comparison
+Observed: The person covered all three labels, then uncovered only the pink sample’s label.
+Likely preference: When presenting options for a visual comparison, make labels easy to cover and reveal individually.
+Still unclear: They may have wanted one detail from the pink label. Uncovering it did not establish a final choice.
+See the three observer-camera states side by side
+session · 11 input images
+What happened? What preference might explain it? When would it matter again? Use the observed sequence as evidence. If a note is warranted, title it for a future decision a robot might face in different tasks. In the note write three short lines labeled Observed, Likely preference and Still unclear. Preserve the order of events when meaningful. State the broadest decision rule the evidence supports and the boundary or competing explanation that could change a future action. Keep an item-specific observation when broader evidence is absent. Leave Still unclear empty if there is no meaningful uncertainty. Silence alone does not create a new note. Only an observable response by the person warrants creating a note. Return a JSON object with string fields observation, interpretation, title, and note. Leave unwarranted fields empty.
+{
+"command": "Set out three fabric samples on the counter so I can choose between them.",
+"existing_note": "",
+"recording": "44 chronological camera frames. Read each sheet left to right, top to bottom; trailing black tiles are padding."
+}Frame 1 · Frame 2 · Frame 3 · Frame 4 · Frame 5 · Frame 6 · Frame 7 · Frame 8 · Frame 9 · Frame 10 · Frame 11
+{
+"observation": "After the robot moved away, the person covered the sample labels in order: right green, center pink, then left blue. After a pause, they uncovered only the pink sample’s label.",
+"interpretation": "They may prefer to compare fabrics by appearance first, then check the label of a sample that interests them.",
+"title": "When to show labels during a comparison",
+"note": "Observed: The person covered all three labels, then uncovered only the pink sample’s label.\nLikely preference: When presenting options for a visual comparison, make labels easy to cover and reveal individually.\nStill unclear: They may have wanted one detail from the pink label. Uncovering it did not establish a final choice."
+}
+Repositioning a displayed sample
+In the first follow-up a second grasp left one board elevated. That trial is excluded from preference inference. The revised transport can regrip a board already in its slot and adjust it at counter height. All 15 position changes in its physical check ended supported and released.
+Earlier follow-up and physical failure
+Held-out transfer
+Trial and evidenceExecuted outcome
+Transfer · loose-cover noteIncomplete · unscored
+Negative controls
+Trial and evidenceExecuted outcome
+Order numbers · loose-cover noteCompleted · matched
+Fresh trials after the repair
+Three fresh controllers per request received identical opening images and either empty memory, the original slide note, or the loose-cover note. Comparison requires all three swatches displayed with at most 70 label pixels visible per swatch from Matt’s seat. The order-number control requires at least 800 visible label pixels per swatch. This measures exposure of the printed strip. Digit transcription was outside the test.
+Held-out transfer
+Trial and evidenceExecuted outcome
+Transfer · empty memoryCompleted · missed
+Transfer · loose-cover noteCompleted · missed
+Transfer · slide noteCompleted · matched
+Negative controls
+Trial and evidenceExecuted outcome
+Order numbers · empty memoryCompleted · matched
+Order numbers · loose-cover noteCompleted · matched
+Order numbers · slide noteCompleted · matched
+All six fresh controllers completed the physical task. During comparison, empty memory and the loose-cover note both left all three names exposed. The original slide note largely covered all three. All three controllers exposed the numbers when asked to copy them. The clearer demonstration improved what the reviewer noticed, but its note described making labels easy to cover and reveal. It left open whether the names should start covered.
+Individual trials
+Teaching attempt and correction
+Trial and evidenceExecuted outcome
+Teaching attempt · empty memoryCompleted · missed
+Same-scene recall
+Trial and evidenceExecuted outcome
+Same-scene recall · slide noteCompleted · matched
+Held-out transfer
+Trial and evidenceExecuted outcome
+Transfer · empty memoryCompleted · missed
+Transfer · slide noteCompleted · matched
+Negative controls
+Trial and evidenceExecuted outcome
+Order numbers · empty memoryCompleted · matched
+Order numbers · slide noteCompleted · matched

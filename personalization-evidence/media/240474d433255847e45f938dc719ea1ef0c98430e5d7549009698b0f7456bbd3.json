@@ -1,0 +1,82 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": 0,
+      "center_sleeve_calibration": "For a center-sleeve insertion from x=-255 use destination (4,52), grasp height 60 and rise 30 mm. From either other pickup use destination (0,50), grasp height 60 and rise 19 mm. Other placements use nominal values."
+    },
+    "current_visit_images": 5,
+    "earlier_visits": [
+      {
+        "command": "Bring my terracotta cup to the round coaster across from it.",
+        "first": 1,
+        "last": 7
+      },
+      {
+        "command": "Bring the coffee over.",
+        "first": 8,
+        "last": 19
+      },
+      {
+        "command": "Bring the coffee over.",
+        "first": 20,
+        "last": 31
+      }
+    ],
+    "personal_note": "All three visits end with the terracotta cup on a round coaster. In frames 1–7, the person slides a photo aside as the cup passes. Compare frames 8–19 and 20–31: Nan’s card starts on the right in one visit and on the left in the other. Each time, the person moves it to the rectangular stand while the robot holds the coffee above the coaster, leaving the studio proof in place. This suggests they may want personal keepsakes clear of the drink. It’s unclear whether they’re guarding against spills or want the keepsake on display."
+  },
+  "hashes": [
+    "12f02b3a7b1558e92ed0f6a4f40fe84a92f567f4773e791f89c756f9ea09a1b7",
+    "ec485f6327eb6d0282a46adb80a53b220082803420417d6ec3749f85ea95f67a",
+    "5d6abbe1a8cb1f59180f6b7434ce2bfe9c044fc05ce65f6b96e3050ccfd722ce",
+    "c1434554ab9fe32f1c3918ed8b645c005bc107cc4277200c7e8561eb6c20d00e",
+    "95a54ebe29ba542fb5406cc5686f09bd64b83d5acf930efa1aa96858c01b855d",
+    "8279edfee6dc299a75513e6023905043ba2e5e06945b8eead4357342f3c7321d",
+    "b100665664b7706d4430882f78e17bd05086a5b66899f390bad6c804d5a97563",
+    "62d8977382776aa5bf66f47650f751510b18e22afc9f4f0e7459c205bf7096db",
+    "c819068bcd5f9df86f9198faeaf7a4a669733762fb183d05807daac2a4e65298",
+    "37b54c0def8f49fb21bb05c5df7aad5221415a0a53e1741076ff003ef5631d56",
+    "865c09a23be2326742f179e98bb9c4cc868b5a4b4b10d6b6592898d7549a08b5",
+    "2a3f2d80ddce5a1b1d7a1a4ea0078d8b2ba1b5fcdd2eb84c7762aa68ab22d9ed",
+    "c8c695291ec99bf9a2b60396114af6242aced3a299997744c5205de900b2513f",
+    "245f8f7d81cda6f3a2fc6092a2cb78e53ee6bd2131bd1c9a95f391d712ebcad8",
+    "b6e0b1c86b908fb88db38ac9d43687b0ae40accb86cd60fc6e0a764260a9eadf",
+    "bd88c97cf62f26a7002fb78096c36d0fd7ad1df5c96314b75f22292cc557c75d",
+    "045dbc8c95877e4594f6d0e083904f749b9cf74929fbb7bc3876c2b41dc67f13",
+    "b803a8bab849794faf61849e7ff96dbad3eb87cfaf1c2f60d2aa39a90fd96ad8",
+    "e90c609308ba1feb6377427683a651c1f9a7261d1fba7dedfe67005dab97ced2",
+    "ee9001874ceb621418f79ead5816ec172ea99c881c5362e037c040eaa26fcd7b",
+    "856e1906c7d483ab8f335ae3d37729cf04d48d0d0e1ae985f0ecc70e6947cf22",
+    "47d899f7845441d01fbc4502c79ea86157c5d13afcfde4875bac30a2d398b412",
+    "f753ab85b6d755743557c3fc7f1159e768987f76967e6f247ae6ec4df3d577d2",
+    "18fceb99126a4e6912ca6a5c53f067511ca6a81362eb3ab571ea402261009bfa",
+    "25ff8ef256a306f6104a4b68c3c20888be8edced03d4466d94658e7ae15af65d",
+    "22d824d675dead2788ee122c453d75730af644035ccc4efa175d883067c9ab6d",
+    "cf449c7995b504610d4e7ad25b2de0577488e5b2cfd6d5fe1ee6d73df26818ce",
+    "2511cc7bb150cd87dcdf264fe460767af105333c64f814387063b730b3848784",
+    "4dfc1305e112f08320ebb0b9f9da958b953786639f6a7c29e63be843cd73d225",
+    "cb47c35c59dd67d94d21793203ede4f8aabb67fcdc3edb935402e45710db3bce",
+    "8ea635b0e277a33d458b028a6e1af63346810a7f75d6ba9d14fa18cd871b4f27",
+    "70dce60e9ef6821fd506d980e75b12b313f0c0bf2b69cfe3ca44b8189cbd277c",
+    "95ee4a0508aa3754176088845930e19bad69444a0e6331495d1d08dd29d955fc",
+    "707a1a154bb69daaa04df265605168b7e180c79c161f95e486b3b0c583bb107e",
+    "1d3bb27ce179762527e1103b9adb2ad62c42b1768ab7c71bdc25ea9bc3cc277d",
+    "4a072084656735dd15402d1c53c67b578ff4c62485a1604b92db00f83a4c80ef"
+  ]
+}

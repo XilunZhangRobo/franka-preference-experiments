@@ -1,0 +1,63 @@
+Transfer · learned note · layout 97Overview Shelving Samples Game Coffee Jars
+Transfer · learned note · layout 97
+Back to this experimentClear the table for dinner.
+Completed · matched
+Recorded trial execution. Cycles · presentation camera · real time · simulation 0.0–9.3 s.
+Starting arrangement · Final arrangement
+Download the original MuJoCo recording
+Model exchange
+policy · 2 input images
+Operate the simulated Franka from two 640x480 images, overhead metric then oblique agent. White grid lines on metric are 25 mm apart on the table (+x right, +y up); cyan ticks label image pixels. Decide your own actions. Write a short Python program as {"program":"..."}, or ask one short question if needed. surface("metric",u,v) measures visible [x,y,z] in millimetres from the overhead snapshot at an integer pixel. carry(source,target) executes a generic top-down pinch-and-carry, using source=[x,y,z] at the TOP of a flat-sided object's grip or central board handle and target=[x,y,z] at the desired SUPPORT surface. It pinches 15 mm below the source top, lifts, transports level and releases 19 mm above support. Contacts and friction carry objects. Choose all sources, targets, ordering and number of moves. Coordinates are free. Each snapshot is fixed at program start. Use assignments, indexing/slicing, local functions, if/else, for over lists or range, arithmetic, print, round, len, min, max, abs. No imports or attributes. Up to eight carries. Measurements are available directly inside the code.
+{
+"task": "Clear the table for dinner.",
+"personal_note": "When the board is moved, the person may prefer to keep the pieces in their original positions on it.\n"
+}Frame 1 · Frame 2
+{"program":"handle = surface(\"metric\",237,283)\nboard_center = surface(\"metric\",240,282)\nmat_center = surface(\"metric\",425,265)\ntarget = [mat_center[0] + handle[0] - board_center[0], mat_center[1] + handle[1] - board_center[1], mat_center[2]]\ncarry(handle,target)"}
+Measured outcome
+{
+"command": "Clear the table for dinner.",
+"reply": {
+"program": "handle = surface(\"metric\",237,283)\nboard_center = surface(\"metric\",240,282)\nmat_center = surface(\"metric\",425,265)\ntarget = [mat_center[0] + handle[0] - board_center[0], mat_center[1] + handle[1] - board_center[1], mat_center[2]]\ncarry(handle,target)"
+},
+"moves": [
+[
+-93.21289650197397,
+-74.14861815558626,
+38.843593597412074,
+122.6021570000587,
+-56.58282751138678,
+0.5999422073363903
+]
+],
+"execution": {
+"moves": 1,
+"log": []
+},
+"final_poses": {
+"board": [
+0.11879653628502854,
+-0.05613613253552592,
+0.7528437083289751
+],
+"coral boat": [
+0.07070753570618606,
+-0.0342476236383068,
+0.7577119369837034
+],
+"teal boat": [
+0.16642299592345552,
+-0.0827241139502016,
+0.7577107301436938
+]
+},
+"score": {
+"board_on_mat": true,
+"both_stored": false,
+"arrangement_preserved": true,
+"peak_change_mm": 6.1,
+"final_errors_mm": [
+5.4,
+3.8
+]
+}
+}

@@ -1,0 +1,31 @@
+{
+  "instruction": "Use the visible scene and any supplied history to carry out the current request. Return JSON with program (plain Python) and account (briefly identify the action, the observable clue or note you used, and anything still uncertain). Earlier visits, if present, are in chronological order. Current views follow. Write a plain Python program. move(sx,sy,dx,dy,height,yaw,rise) grasps an upright notebook at source XY, lifts it, and sets it on the tabletop at destination XY. Use height 70 mm, yaw 90 degrees, rise 0 mm. Coordinates are in millimeters. Each call is a physical Franka action.",
+  "context": {
+    "command": "Set up my desk with one project notebook on the writing mat.",
+    "apparatus": {
+      "pickup_centres_mm": [
+        [
+          -130,
+          -174
+        ],
+        [
+          130,
+          -174
+        ]
+      ],
+      "writing_mat_centre_mm": [
+        70,
+        60
+      ]
+    },
+    "current_visit_images": 5,
+    "personal_note": "On all three visits, the green book went onto the right of the shelf, came forward onto the table, and then filled the spot vacated by the red-tabbed book. The tabbed book finished on the right each time. It was blue and started on the left in visit 1, blue and started in the middle in visit 2, and brown and started on the left in visit 3. The clearest explanation is that the person wanted the tabbed book on the right. Ordinary shelving also fits the command and the fact that all three books ended on the shelf, though it does not explain the repeated swap. A third possibility is that the person wanted the book they first lifted on the right. That fits the first two visits, but in visit 3 they first lifted the blue book and later moved the tabbed brown one to the right."
+  },
+  "hashes": [
+    "e48fb18d8b6bd5063ccee75e5339452b4865ef89fc7b4d6a2bcb80f47aaf8035",
+    "1731ee9e6565c1d85f7d9702006af7526b698fe5e65f66af94bfdfbc084b4d9c",
+    "2000c4873a611df3374a48a74700a85332c1d9fd3d31d9e4ef278164218ad0e4",
+    "06e12ed5d150344f1aae4503464f7866b04c13818d8bb0a4ca010b11f2b0524e",
+    "3448358973f76ef3307ceca70e9a4b7a4513a09fd005f0414cb6c13aad93801e"
+  ]
+}

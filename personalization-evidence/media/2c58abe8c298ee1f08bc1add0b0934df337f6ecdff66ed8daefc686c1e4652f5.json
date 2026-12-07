@@ -1,0 +1,33 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": -255
+    },
+    "current_visit_images": 5,
+    "personal_note": "The robot placed the terracotta cup on the round coaster across from it in the first visit and brought the coffee to a round coaster in both later visits. During the first carry, the person slid a loose photo to the right. During the second, they moved Nan’s note to Matt from the left onto the rectangular pad at the far right, leaving the house-study proof in place. During the third, they moved the wedding photo from the right onto that pad, leaving the bus map in place. Protecting keepsakes from a possible spill fits all three moves: each happened as the cup approached, and the person selected personal items from different positions. Ordinary tidying or arranging a display also fits, especially because the note and wedding photo ended upright on the same pad. Simply clearing space for the cup is plausible in the first visit, but the round coaster was already clear in the later two. No spill or stated motive is shown."
+  },
+  "hashes": [
+    "c2ad42c22e5bb7e11d6d46f774df56cfd7d6525a37e7647727986006e7aa18a3",
+    "3823ca1bfb2e00e23782fd75a6e4eb46fd725458211512c416c2518946a8caf2",
+    "3c393fcc859caf1d7492472f90d8d5e2e66995be2eb1e2e819beee3a64e3d729",
+    "a60e2f0cb28631e687fadc460b0d70011a236929712018e49101d5fdf49c9f8e",
+    "62704571afe069d0235753cd5dd9124251ba88ecce3517cf87d32d832719ce1e"
+  ]
+}

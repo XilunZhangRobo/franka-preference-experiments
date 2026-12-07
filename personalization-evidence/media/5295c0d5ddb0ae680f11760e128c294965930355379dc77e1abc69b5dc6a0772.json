@@ -1,0 +1,85 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": -255
+    },
+    "current_visit_images": 5,
+    "earlier_visits": [
+      {
+        "command": "Bring my terracotta cup to the round coaster across from it.",
+        "first": 1,
+        "last": 7
+      },
+      {
+        "command": "Bring the coffee over.",
+        "first": 8,
+        "last": 21
+      },
+      {
+        "command": "Bring the coffee over.",
+        "first": 22,
+        "last": 35
+      }
+    ],
+    "personal_note": "The robot put the terracotta cup on a round coaster in all three visits. In visit 1, the person slid a photo aside as the cup passed. Compare visits 2 and 3: the cards switch sides, yet each time the person moves the studio proof onto the rectangular pad while the robot holds the coffee. Nan’s card stays beside the coaster. The person briefly lifted the house proof before delivery in visit 2 and the coastal postcard after delivery in visit 3. They may like keeping a personal keepsake beside their coffee, or they may simply want the work proof clear of spills. The footage doesn’t establish why, or whether they want the robot to move either card."
+  },
+  "hashes": [
+    "12f02b3a7b1558e92ed0f6a4f40fe84a92f567f4773e791f89c756f9ea09a1b7",
+    "ec485f6327eb6d0282a46adb80a53b220082803420417d6ec3749f85ea95f67a",
+    "5d6abbe1a8cb1f59180f6b7434ce2bfe9c044fc05ce65f6b96e3050ccfd722ce",
+    "c1434554ab9fe32f1c3918ed8b645c005bc107cc4277200c7e8561eb6c20d00e",
+    "95a54ebe29ba542fb5406cc5686f09bd64b83d5acf930efa1aa96858c01b855d",
+    "8279edfee6dc299a75513e6023905043ba2e5e06945b8eead4357342f3c7321d",
+    "b100665664b7706d4430882f78e17bd05086a5b66899f390bad6c804d5a97563",
+    "ee9001874ceb621418f79ead5816ec172ea99c881c5362e037c040eaa26fcd7b",
+    "856e1906c7d483ab8f335ae3d37729cf04d48d0d0e1ae985f0ecc70e6947cf22",
+    "208920bda3836ab7179765c6c28c111b59b2073c74e43cabf831f080b9f335bb",
+    "8d56e084c126cb40e2edbfcb20b6cf997e699917c0aa00255e54c6d991070257",
+    "d44a6fb2117671f957b098c76d969e272391ddc1ba3bd122474e8be1e0de59bb",
+    "3240a0d0e607ed874a70ccf1e750c3bfa3c3a39965cff3d6f6103f44838aab0a",
+    "555b8e8a22cb42590f2608cb91dc5ca22df57d841e756c1887098191789ca56f",
+    "07537d9ea32378e8179cbcb71391cb4ed5c6abe98927284eab88e76bbfcff3d3",
+    "829136b93888f1b55b516b6110ae68f3a6f8237cb3e2bdd66ce871c4d911b06f",
+    "34248ad0c65c8faeef30c62864f94a63facaa3f3e4e74600235f8d1fa5691f71",
+    "3651fc49b05b85378114443e74d4faf0065caedc3ceb3742020e1f6f0b176905",
+    "57c9b1cfc00f09d6cb1d378d0883876bb9cb4ba986ee37d703dc33954c3c78c7",
+    "8f0801664c47b2daeb971e9c8d76e76ef04cb6e97b338541d240fc4c60578b35",
+    "5178edc169ad362b8d549e71b98ed91450ff00231cd4bc6e39de8388bcb4dea1",
+    "62d8977382776aa5bf66f47650f751510b18e22afc9f4f0e7459c205bf7096db",
+    "c819068bcd5f9df86f9198faeaf7a4a669733762fb183d05807daac2a4e65298",
+    "37b54c0def8f49fb21bb05c5df7aad5221415a0a53e1741076ff003ef5631d56",
+    "865c09a23be2326742f179e98bb9c4cc868b5a4b4b10d6b6592898d7549a08b5",
+    "fe85b7d0b08fd90d25a2bf6679dd1020d5c2a7d4faa02a740d85a40a1ec1c55b",
+    "9d3bbc854b225c649092348d3644c6cdae579294be6e1103292ad5803fdeb8e1",
+    "76134e7cb5c1ac20c296f306567cc13c06424e38bc7a5c25fa6d2b95efb27f5a",
+    "c23896a17b1e80342124199fde20d71d54aa8082aa6ca80dddc25132708aef65",
+    "f5b92a95096a814e7cbf817e9f82362d396caa8364cac0d476f0ba8f79029894",
+    "47954c24d3bf282c756bfdebdbf5dca9b79e4aa00d80b25e675496d0e2656f70",
+    "93326ac6d0ce66576017a1e0a564a41bf6c035e0431c31bffff94f6ff24ddf7e",
+    "7bfe3ddda9b9bf6ab71f1c44645217752293ba4cabb37e502c3b57651b9ac271",
+    "addce138faf8f8dc0829164129033a1fde5c654750433a3afd8763a60c911395",
+    "3bf4d0b8a530c1b87a87f20fb7df32c132bb6b924bb7957183a068915e415f83",
+    "c2ad42c22e5bb7e11d6d46f774df56cfd7d6525a37e7647727986006e7aa18a3",
+    "8a9f2025f32082ae7dab868107cf4cb291ee8dc291740d90be0684d84b35208e",
+    "112c3746db6ae94812db38e4b6ab92094eaf696b2bb4ce82435efa5d02e560c0",
+    "a60e2f0cb28631e687fadc460b0d70011a236929712018e49101d5fdf49c9f8e",
+    "538a8a70ecd8b966c05e4360007287365ec7b1cf12d53420c901957890fa7724"
+  ]
+}

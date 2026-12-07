@@ -1,0 +1,63 @@
+Finished game · learned note · layout 103Overview Shelving Samples Game Coffee Jars
+Finished game · learned note · layout 103
+Back to this experimentWe finished the game. Clear the table for dinner.
+Completed · missed
+Recorded trial execution. Cycles · presentation camera · real time · simulation 0.0–9.3 s.
+Starting arrangement · Final arrangement
+Download the original MuJoCo recording
+Model exchange
+policy · 2 input images
+Operate the simulated Franka from two 640x480 images, overhead metric then oblique agent. White grid lines on metric are 25 mm apart on the table (+x right, +y up); cyan ticks label image pixels. Decide your own actions. Write a short Python program as {"program":"..."}, or ask one short question if needed. surface("metric",u,v) measures visible [x,y,z] in millimetres from the overhead snapshot at an integer pixel. carry(source,target) executes a generic top-down pinch-and-carry, using source=[x,y,z] at the TOP of a flat-sided object's grip or central board handle and target=[x,y,z] at the desired SUPPORT surface. It pinches 15 mm below the source top, lifts, transports level and releases 19 mm above support. Contacts and friction carry objects. Choose all sources, targets, ordering and number of moves. Coordinates are free. Each snapshot is fixed at program start. Use assignments, indexing/slicing, local functions, if/else, for over lists or range, arithmetic, print, round, len, min, max, abs. No imports or attributes. Up to eight carries. Measurements are available directly inside the code.
+{
+"task": "We finished the game. Clear the table for dinner.",
+"personal_note": "When the board is moved, the person may prefer to keep the pieces in their original positions on it.\n"
+}Frame 1 · Frame 2
+{"program":"handle = surface(\"metric\", 237, 283)\nsupport = surface(\"metric\", 423, 266)\ncarry(handle, support)"}
+Measured outcome
+{
+"command": "We finished the game. Clear the table for dinner.",
+"reply": {
+"program": "handle = surface(\"metric\", 237, 283)\nsupport = surface(\"metric\", 423, 266)\ncarry(handle, support)"
+},
+"moves": [
+[
+-93.21288822384157,
+-74.14861379075283,
+38.84365320205685,
+123.60324830654764,
+-56.647208503608816,
+0.5999422073363903
+]
+],
+"execution": {
+"moves": 1,
+"log": []
+},
+"final_poses": {
+"board": [
+0.11983719639636999,
+-0.05618523128826531,
+0.7528437146459291
+],
+"coral boat": [
+0.06218127800157968,
+-0.034262654576775894,
+0.7577101614060743
+],
+"teal boat": [
+0.16711978016757065,
+-0.08431731898465841,
+0.757712049787221
+]
+},
+"score": {
+"board_on_mat": true,
+"both_stored": false,
+"arrangement_preserved": true,
+"peak_change_mm": 8.0,
+"final_errors_mm": [
+6.2,
+5.1
+]
+}
+}

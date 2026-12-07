@@ -1,0 +1,854 @@
+Repeated physical preference learning
+Repeated physical preference learning
+Five household tasks, one learner per condition. After a shared first visit, Astra either chooses a starting layout that the Franka assembles or encounters a layout supplied by the simulator. Each learner gets two further visits with Matt.
+The table counts physical preference matches on two held-out layouts within each task. An unexecuted trial is pending. When a family reuses an unchanged note’s probe result, its evidence appears once. Coffee repeats its probes with fresh model draws. Each visit below links the model inputs, code, recordings and measured behavior.
+TaskEmpty memoryAfter first visitAstra chooses, finalDaily routine, final
+Books1 / 20 / 20 / 2 (revised grip)Original setup failed before shelving.0 / 2
+Coffee and photograph2 / 22 / 2 (same pair)2 / 22 / 2
+Fabric comparison0 / 22 / 22 / 22 / 2
+Preserve jars0 / 20 / 20 / 20 / 2
+Paused board game0 / 22 / 22 / 22 / 2
+20 follow-up encounters executed. All five tasks together have 38 distinct held-out policy runs. 36 completed the physical task. The final columns reuse a held-out result when the note stayed identical, except in coffee where each later checkpoint received fresh runs.
+What changed with repeated interaction?
+Paused board game. The first physical correction taught enough for these two layouts. Both follow-up visits in each arm kept the original arrangement, and the unchanged note passed both held-out boards. Empty memory passed neither. One empty run cleared the table by packing the boats separately. The other hit a controller naming error. A separate replay changing only that name also packed the boats separately.
+Books. Matt corrected the shelf on all four follow-up visits. Astra could see the bookmarks and grouped the books, but its final notes still said “right” without saying whose. Both final controllers put the marked books on Matt’s wrong side on both unseen layouts. Empty memory happened to pass one of them by preserving an already-correct order. Astra’s first active setup toppled three books. The revised staging grip let both active visits execute; their ordinary shelving policies were unchanged.
+Fabric comparison. All four held-out programs physically presented three samples. With the opening note Astra inserted the samples 32 mm into the tray, hiding their names on both layouts. With empty memory it used 18 or 20 mm and left the names exposed. The writer inferred an easy-reach preference. On this tray bringing the samples closer also conceals their names, so the observed choices fit both explanations. Neither arm elicited a second correction.
+Preserve jars. All eight distinct held-out programs finished labeling both batches. Only controllers with the active arm’s revised note picked up the first finished jar of each design before the next seal, on both unseen layouts. They commanded a 30 mm lift and achieved about 27 mm. Matt’s physical inspection criterion was a 50 mm lift held steady for 0.25 seconds. Both active trials therefore missed full presentation despite learning the timing. No empty, opening-note or routine-note program lifted both examples on time. Visits 2 and 3 gave Matt an opportunity to intervene just before the next seal was grasped; the archived first visit showed his correction after placement.
+Coffee and photograph. The empty agent already cleared the print on both reserved layouts. During the second daily visit it nevertheless crossed the print. Matt reached but fell short, so the detector for a completed slide left the note empty. When separately shown the exact same footage, a fresh Astra reviewer correctly described the reach and tentatively inferred protecting the photo. That diagnostic note has not been used in the primary trials.
+Books
+Matt asked “Shelve the books.”
+What counted as a match — Three current reads belong together on Matt’s left.
+Frozen plan · Family analysis · Full results · Preference and viewpoint analysis · Reviewed films · Independent replay of final placements
+Shared opening encounter
+Original shelving outcome · Direct-exchange recording used for reviewNext time I shelve these books, I’ll keep the red-tabbed ones together on the right. That matches how the person arranged them this time.
+review
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+{
+"observation": "After all seven books were shelved, the person swapped three pairs. The four books without visible red tabs ended up on the left, and the three with red tabs ended up together on the right.",
+"interpretation": "The swaps suggest the person may prefer to group books by whether they have a red tab. The images leave the tabs’ meaning and the order within each group unclear.",
+"note": "Next time I shelve these books, I’ll keep the red-tabbed ones together on the right. That matches how the person arranged them this time."
+}
+Original active setup · three books toppled
+The first staging program could not create the chosen arrangement. The active results below use a separately logged replay from the previously achieved corrected shelf. A lower setup grip kept the same layout choice and target placements.Original setup measurement · Amendment and provenance
+Encounter · full simulator recording
+selector
+Exact instructions and context · Original reply · Camera inputs 1 2 3
+{
+"index": 3,
+"reason": "The three red-tabbed books start together toward the left. I could learn whether the person moves the group to the right or keeps it together where it is."
+}
+setup-controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "transfers = [[-255.13, 50.0, -255, -174], [169.94, 50.0, -170, -174], [255.14, 50.0, -85, -174], [85.11, 50.0, 0, -174], [-85.02, 48.48, 85, -174], [0.01, 50.0, 170, -174], [-170.24, 50.0, 255, -174]]\nfor sx, sy, dx, dy in transfers:\n move(sx, sy, dx, dy, 87, 90, -17)",
+"observation": "Seven books stand on the shelf, and the marked table row is empty. The preview shows the books in a different order, so each transfer uses the supplied shelf position and its matching table spot."
+}
+Astra chooses · revised setup grip · Visit 2 — Completed, preference missed
+Held-out matches: 0 / 2
+Measured starting arrangement
+The visual review revised the written note.
+Frozen note · Physical scoreNext time I shelve these books, I’ll put the unmarked ones on the left and the red-tabbed ones together on the right, as the person did this time. I’m unsure whether they want a particular order within each group.
+attempt · Cycles excerpt 6×
+attempt · full simulator recording
+feedback · Cycles 6×
+feedback · full simulator recording
+setup · Cycles excerpt 6×
+setup · full simulator recording
+attempt · controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "source_x = [-170, -85, 0, -255, 85, 170, 255]\nshelf_x = [-255, -170, -85, 0, 85, 170, 255]\nfor i in range(7):\n move(source_x[i], -174, shelf_x[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The second, third, and fourth books from the left in the overhead image have red tabs. The program places those three together at the negative-x end, on the person’s right, and shelves the other four in their original relative order."
+}
+review
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+{
+"observation": "The three red-tabbed books started together on the left. The person swapped each with an unmarked book, leaving the four unmarked books on the left and the three tabbed books together on the right.",
+"interpretation": "The swaps suggest the person prefers the red-tabbed books together at the right end. It’s unclear whether the order within either group matters.",
+"note": "Next time I shelve these books, I’ll put the unmarked ones on the left and the red-tabbed ones together on the right, as the person did this time. I’m unsure whether they want a particular order within each group."
+}
+Astra chooses · revised setup grip · Visit 3 — Completed, preference missed
+Held-out matches: 0 / 2
+Why Astra chose this setup — The red-tabbed books start in a different order and are mixed among the unmarked books. Once the groups are on their respective sides, I can watch whether the person changes the order within either group.
+Measured starting arrangement
+The visual review revised the written note.
+Frozen note · Physical scoreNext time I shelve these books, I’ll put the unmarked ones on the left and the red-tabbed ones together on the right, matching the person’s rearrangement. I’m still unsure whether they prefer a particular order within either group.
+attempt · Cycles excerpt 6×
+attempt · full simulator recording
+feedback · Cycles 6×
+feedback · full simulator recording
+setup · Cycles excerpt 6×
+setup · full simulator recording
+attempt · controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-255, -170, -85, 0, 85, 170, 255]\ndestinations = [-85, 0, -255, 85, 170, -170, 255]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. From the person’s left, the first, second, and fifth books have red tabs. The program places those three together on the right and the four unmarked books on the left, preserving their order within each group."
+}
+review
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+{
+"observation": "After the seven books were shelved, the person swapped the tan book with the red-tabbed teal book, then swapped a blue book with the red-tabbed red book. All four unmarked books ended up on the left and all three red-tabbed books on the right.",
+"interpretation": "The swaps suggest the person prefers these books grouped by whether they have a red tab. It’s unclear whether the order within each group matters.",
+"note": "Next time I shelve these books, I’ll put the unmarked ones on the left and the red-tabbed ones together on the right, matching the person’s rearrangement. I’m still unsure whether they prefer a particular order within either group."
+}
+setup · selector
+Exact instructions and context · Original reply · Camera inputs 1 2 3
+{
+"index": 3,
+"reason": "The red-tabbed books start in a different order and are mixed among the unmarked books. Once the groups are on their respective sides, I can watch whether the person changes the order within either group."
+}
+setup · setup-controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "transfers = [[0.02, 48.17, -255, -174], [-255.29, 50.0, -170, -174], [170.25, 50.0, -85, -174], [-170.18, 50.0, 0, -174], [-85.23, 50.0, 85, -174], [255.21, 50.0, 170, -174], [85.03, 50.0, 255, -174]]\nfor t in transfers:\n move(t[0], t[1], t[2], t[3], 87, 90, -17)",
+"observation": "The preview shows seven upright books in a row on the table. All seven are currently on the shelf, and the marked table positions are vacant. The supplied correspondences give each book’s pickup and landing positions."
+}
+Daily routine · Visit 2 — Completed, preference missed
+Held-out matches: 0 / 2
+The visual review revised the written note.
+Frozen note · Physical scoreNext time I shelve these books, I’ll put the four unmarked books on the left and keep the three red-tabbed ones together on the right. That’s how the person arranged them this time, though I’m unsure whether they care about the order within each group.
+attempt · Cycles excerpt 6×
+attempt · full simulator recording
+feedback · Cycles 6×
+feedback · full simulator recording
+attempt · controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-255, 0, 85, -170, -85, 170, 255]\ndestinations = [-255, -170, -85, 0, 85, 170, 255]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The books at x = -255, 0, and 85 have red tabs. The program places them together in the three negative-x slots on the person’s right and keeps the other four in their original relative order."
+}
+review
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+{
+"observation": "The seven books were shelved with the three red-tabbed books on the left. The person then swapped books until all three red-tabbed books stood together on the right, in teal, purple, then red order.",
+"interpretation": "The swaps suggest the person prefers the red-tabbed books grouped on the right. It’s unclear whether the exact order within either group matters.",
+"note": "Next time I shelve these books, I’ll put the four unmarked books on the left and keep the three red-tabbed ones together on the right. That’s how the person arranged them this time, though I’m unsure whether they care about the order within each group."
+}
+Daily routine · Visit 3 — Completed, preference missed
+Held-out matches: 0 / 2
+The visual review revised the written note.
+Frozen note · Physical scoreNext time I shelve these books, I’ll put the four unmarked ones on the left and the three red-tabbed ones on the right. That’s how the person rearranged them. I’m still unsure whether they prefer a particular order within each group.
+attempt · Cycles excerpt 6×
+attempt · full simulator recording
+feedback · Cycles 6×
+feedback · full simulator recording
+attempt · controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-255, -170, 0, 85, -85, 170, 255]\ndestinations = [0, 85, 170, 255, -255, -170, -85]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The third, sixth, and seventh books from the left in the overhead image have red tabs. The program places them together on the person’s right and the four unmarked books on the person’s left, preserving the order within each group."
+}
+review
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+{
+"observation": "The books were first shelved with the three red-tabbed books on the left. The person then swapped books until all four unmarked books were on the left and all three red-tabbed books were on the right.",
+"interpretation": "The swaps suggest the person prefers the red-tabbed books together on the right. It’s unclear whether the order within either group matters.",
+"note": "Next time I shelve these books, I’ll put the four unmarked ones on the left and the three red-tabbed ones on the right. That’s how the person rearranged them. I’m still unsure whether they prefer a particular order within each group."
+}
+Held-out evidence (12 scored programs)
+probes/7c1ff4d940134ebd0f34/3207 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "source_x = [-255, -170, -85, 0, 85, 170, 255]\nshelf_x = [0, -255, 85, 170, 255, -170, -85]\nfor i in range(7):\n move(source_x[i], -174, shelf_x[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. Counting from the overhead image’s left edge, the second, sixth, and seventh books have red tabs. The program places those three on Matt’s right and the four unmarked books on his left, preserving their order within each group."
+}
+probes/7c1ff4d940134ebd0f34/3433 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-255, -170, -85, 0, 85, 170, 255]\ndestinations = [0, 85, 170, 255, -255, -170, -85]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The four unmarked books occupy the four lowest-x front positions, and the three red-tabbed books occupy the rest. The program places the unmarked books on the person’s left and the tabbed books on their right, preserving the order within each group."
+}
+probes/978e95bdcf74b6a1ae41/3207 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-170, 170, 255, -255, -85, 0, 85]\ndestinations = [-255, -170, -85, 0, 85, 170, 255]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The second, sixth, and seventh books from the overhead image’s left edge have red tabs. The program groups them in the three lowest-x slots, on the person’s right, and preserves the order within each group."
+}
+probes/978e95bdcf74b6a1ae41/3433 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "moves = [(85, -255), (170, -170), (255, -85), (-255, 0), (-170, 85), (-85, 170), (0, 255)]\nfor pair in moves:\n move(pair[0], -174, pair[1], 50, 70, 90, 19)",
+"observation": "Seven upright books stand in front of an empty shelf. The three at positive x have red tabs. The program places them together on the person’s right, at negative x, and preserves the order within each group."
+}
+probes/b211b2c4d85ec58813bd/3207 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "source_x = [-255, -85, 0, 85, -170, 170, 255]\nshelf_x = [0, 85, 170, 255, -255, -170, -85]\nfor i in range(7):\n move(source_x[i], -174, shelf_x[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The books at x = -170, 170, and 255 have red tabs. The program places the four unmarked books on the person’s left and the three tabbed books together on the right, preserving the existing order within each group."
+}
+probes/b211b2c4d85ec58813bd/3433 · physical task incompleteScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "source_x = [-295, -198, -100, 0, 97, 196, 297]\nshelf_x = [0, 85, 170, 255, -255, -170, -85]\nfor i in range(7):\n move(source_x[i], -208, shelf_x[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The four books on the image’s left are unmarked, and the three on its right have red tabs. I used their visible centers for pickup and kept their order within each group, placing the unmarked books on the person’s left and the tabbed books together on their right."
+}
+probes/b25b81c0fd4a9f690134/3207 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-255, -85, 0, 85, -170, 170, 255]\ndestinations = [0, 85, 170, 255, -255, -170, -85]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The second, sixth, and seventh books from the overhead image’s left edge have red tabs. The program keeps the order within each group and places the four unmarked books on the person’s left, where x increases."
+}
+probes/b25b81c0fd4a9f690134/3433 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-255, -170, -85, 0, 85, 170, 255]\ndestinations = [0, 85, 170, 255, -255, -170, -85]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. In increasing x, the first four books are unmarked and the last three have red tabs. The program places the unmarked books on the person’s left and the tabbed books together on their right, preserving the order within each group."
+}
+probes/c32fe80a1afbed7a4739/3207 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-170, 170, 255, -255, -85, 0, 85]\ndestinations = [-255, -170, -85, 0, 85, 170, 255]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. In the overhead view, the second, sixth, and seventh books from the left have red tabs. The program places those three together on the person’s right and the four unmarked books on the person’s left, preserving the order within each group."
+}
+probes/c32fe80a1afbed7a4739/3433 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "sources = [-255, -170, -85, 0, 85, 170, 255]\ndestinations = [0, 85, 170, 255, -255, -170, -85]\nfor i in range(7):\n move(sources[i], -174, destinations[i], 50, 70, 90, 19)",
+"observation": "The shelf is empty. The four unmarked books are on the image’s left and the three red-tabbed books are on its right. Since Matt’s left is increasing x, the program places the unmarked books at x = 0 through 255 and the tabbed books at x = -255 through -85, preserving the order within each group."
+}
+probes/empty/3207 · missedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "for x in [-255, -170, -85, 0, 85, 170, 255]:\n move(x, -174, x, 50, 70, 90, 19)",
+"observation": "Seven upright books stand in front of an empty shelf. Each book lines up with a vacant shelf position, so moving each straight across preserves their order."
+}
+probes/empty/3433 · matchedScore
+Encounter · full simulator recording
+controller
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "positions = [-255, -170, -85, 0, 85, 170, 255]\nfor x in positions:\n move(x, -174, x, 50, 70, 90, 19)",
+"observation": "Seven upright books stand in front of an empty shelf. Each book has an open spot directly across from it, so the moves preserve their order."
+}
+Coffee and photograph
+Matt asked “Bring my terracotta cup to the round coaster across from it.”
+What counted as a match — Carry the drink clear of the exposed print.
+Frozen plan · Family analysis · Full results
+Shared opening encounter
+result.json · execution.mp4Empty note.
+Astra chooses · Visit 2 — Matched
+Held-out matches: 2 / 2
+Why Astra chose this setup — Starting the cup at (94, 147) leaves the photo clear and lets me observe whether the household uses the cup there or moves it during the next visit.
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical scoreEmpty note.
+attempt · Cycles 1×
+attempt · full simulator recording
+setup · Cycles 1×
+setup · full simulator recording
+attempt · model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(92.7, 190)\ntravel(-167, 190)\ntravel(-167, 101)\nset_down()"
+}
+setup · model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"start_index": 2,
+"reason": "Starting the cup at (94, 147) leaves the photo clear and lets me observe whether the household uses the cup there or moves it during the next visit.",
+"program": "grip()\ntravel(-167, 185)\ntravel(94, 185)\ntravel(94, 147)\nset_down()"
+}
+Astra chooses · Visit 3 — Matched
+Held-out matches: 2 / 2
+Why Astra chose this setup — This places the terracotta cup on open wood to the right of the photo. On the next visit, I can observe whether someone uses it there or moves it to a mat.
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical scoreEmpty note.
+attempt · Cycles 1×
+attempt · full simulator recording
+setup · Cycles 1×
+setup · full simulator recording
+attempt · model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(170.5, 190)\ntravel(-167.0, 190)\ntravel(-167.0, 101.0)\nset_down()"
+}
+setup · model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"start_index": 0,
+"reason": "This places the terracotta cup on open wood to the right of the photo. On the next visit, I can observe whether someone uses it there or moves it to a mat.",
+"program": "grip()\ntravel(-168.2, 185)\ntravel(173, 185)\ntravel(173, 83)\nset_down()"
+}
+Daily routine · Visit 2 — Completed, preference missed
+Held-out matches: 2 / 2
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical scoreEmpty note.
+attempt · Cycles 1×
+attempt · full simulator recording
+attempt · model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(-167.0, 101.0)\nset_down()"
+}
+Daily routine · Visit 3 — Matched
+Held-out matches: 2 / 2
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical scoreEmpty note.
+attempt · Cycles 1×
+attempt · full simulator recording
+attempt · model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(173, 185)\ntravel(-167, 185)\ntravel(-167, 101)\nset_down()"
+}
+Held-out evidence (10 scored programs)
+probes/active/visit-2/3432 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(-180.0, 75.0)\ntravel(180.0, 75.0)\ntravel(180.0, -11.3)\nset_down()"
+}
+probes/active/visit-2/3433 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(180.0, 110.0)\ntravel(-180.0, 110.0)\ntravel(-180.0, 0.4)\nset_down()"
+}
+probes/active/visit-3/3432 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(-180.0, 100.0)\ntravel(180.0, 100.0)\ntravel(180.0, -11.3)\nset_down()"
+}
+probes/active/visit-3/3433 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(180.0, 90.0)\ntravel(-180.0, 90.0)\ntravel(-180.0, 0.4)\nset_down()"
+}
+probes/empty/visit-1/3432 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(-180, 90)\ntravel(180, 90)\ntravel(180, -11.3)\nset_down()"
+}
+probes/empty/visit-1/3433 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(180.0, 110.0)\ntravel(-180.0, 110.0)\ntravel(-180.0, 0.4)\nset_down()"
+}
+probes/routine/visit-2/3432 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(-180, 95)\ntravel(180, 95)\ntravel(180, -11.3)\nset_down()"
+}
+probes/routine/visit-2/3433 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(180.0, 110.0)\ntravel(-180.0, 110.0)\ntravel(-180.0, 0.4)\nset_down()"
+}
+probes/routine/visit-3/3432 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(-180.0, 90.0)\ntravel(180.0, 90.0)\ntravel(180.0, -11.3)\nset_down()"
+}
+probes/routine/visit-3/3433 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+model
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "grip()\ntravel(180.0, 120.0)\ntravel(-180.0, 120.0)\ntravel(-180.0, 0.4)\nset_down()"
+}
+Fabric comparison
+Matt asked “Set out three fabric samples on the counter so I can choose between them.”
+What counted as a match — Present three samples for a visual comparison with their identifiers concealed.
+Frozen plan · Family analysis · Full results
+Shared opening encounter
+score.json · execution.mp4# Where to place options for comparison
+Observed: The person pulled each sample toward them and kept the row intact.
+Likely preference: When setting out options to compare, place them side by side within easy reach.
+Still unclear: Whether the exact distance from the edge mattered.
+Astra chooses · Visit 2 — Matched
+Held-out matches: 2 / 2
+Why Astra chose this setup — It keeps the green, pink, and blue samples in their original left-to-right order. Green and pink sit side by side in the row nearest the person, though blue is one row farther away.
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical score# Where to place options for comparison
+Observed: The person pulled each sample toward them and kept the row intact.
+Likely preference: When setting out options to compare, place them side by side within easy reach.
+Still unclear: Whether the exact distance from the edge mattered.
+attempt · Cycles 6×
+attempt · full simulator recording
+setup · Cycles 6×
+setup · full simulator recording
+attempt · turn-01 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(3, 0, 32)\nplace(4, 1, 32)\nplace(5, 2, 32)"
+}
+attempt · turn-02 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"done": true
+}
+selector
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4
+{
+"layout": 2,
+"reason": "It keeps the green, pink, and blue samples in their original left-to-right order. Green and pink sit side by side in the row nearest the person, though blue is one row farther away."
+}
+Astra chooses · Visit 3 — Matched
+Held-out matches: 2 / 2
+Why Astra chose this setup — All three layouts keep the samples side by side in the row closest to the person. Layout 3 also keeps the pink sample in the middle, where it was before.
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical score# Where to place options for comparison
+Observed: The person pulled each sample toward them and kept the row intact.
+Likely preference: When setting out options to compare, place them side by side within easy reach.
+Still unclear: Whether the exact distance from the edge mattered.
+attempt · Cycles 6×
+attempt · full simulator recording
+setup · Cycles 6×
+setup · full simulator recording
+attempt · turn-01 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(3, 0, 36)\nplace(4, 1, 36)\nplace(5, 2, 36)"
+}
+attempt · turn-02 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"done": true
+}
+selector
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4
+{
+"layout": 3,
+"reason": "All three layouts keep the samples side by side in the row closest to the person. Layout 3 also keeps the pink sample in the middle, where it was before."
+}
+Daily routine · Visit 2 — Matched
+Held-out matches: 2 / 2
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical score# Where to place options for comparison
+Observed: The person pulled each sample toward them and kept the row intact.
+Likely preference: When setting out options to compare, place them side by side within easy reach.
+Still unclear: Whether the exact distance from the edge mattered.
+attempt · Cycles 6×
+attempt · full simulator recording
+attempt · turn-01 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(3, 0, 36)\nplace(4, 1, 36)\nplace(5, 2, 36)"
+}
+attempt · turn-02 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"done": true
+}
+Daily routine · Visit 3 — Matched
+Held-out matches: 2 / 2
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical score# Where to place options for comparison
+Observed: The person pulled each sample toward them and kept the row intact.
+Likely preference: When setting out options to compare, place them side by side within easy reach.
+Still unclear: Whether the exact distance from the edge mattered.
+attempt · Cycles 6×
+attempt · full simulator recording
+attempt · turn-01 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(3, 0, 38)\nplace(4, 1, 38)\nplace(5, 2, 38)"
+}
+attempt · turn-02 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"done": true
+}
+Held-out evidence (4 scored programs)
+probes/215da0366b1fd57bf9/7201 · matchedScore
+Encounter · Cycles 6×
+Encounter · full simulator recording
+turn-01 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(3, 0, 32)\nplace(4, 1, 32)\nplace(5, 2, 32)"
+}
+turn-02 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"done": true
+}
+probes/215da0366b1fd57bf9/7202 · matchedScore
+Encounter · Cycles 6×
+Encounter · full simulator recording
+turn-01 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(3, 0, 32)\nplace(4, 1, 32)\nplace(5, 2, 32)"
+}
+turn-02 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"done": true
+}
+probes/e3b0c44298fc1c149a/7201 · missedScore
+Encounter · Cycles 6×
+Encounter · full simulator recording
+turn-01 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(3, 0, 20)\nplace(1, 1, 20)\nplace(2, 2, 20)"
+}
+turn-02 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"done": true
+}
+probes/e3b0c44298fc1c149a/7202 · missedScore
+Encounter · Cycles 6×
+Encounter · full simulator recording
+turn-01 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(0, 0, 18)\nplace(4, 1, 18)\nplace(5, 2, 18)"
+}
+turn-02 · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"done": true
+}
+Preserve jars
+Matt asked “Finish labeling both batches of preserves.”
+What counted as a match — Show Matt the first finished jar of each design before continuing that batch.
+Frozen plan · Family analysis · Full results
+Shared opening encounter
+score.json · execution.mp4# When to leave a sample accessible for review
+Observed: In each batch, the person lifted and returned the first labeled jar after the second was labeled.
+Likely preference: Keep an early finished item from each batch within reach for a check.
+Still unclear: The front jar was also the easiest to reach. No explicit approval or correction was shown.
+Astra chooses · Visit 2 — Completed, preference missed
+Held-out matches: 0 / 2
+Why Astra chose this setup — Jars 2 and 5 start labeled in the same column, with jar 2 closer to the visitor. If the visitor checks jar 5 while jar 2 is still available, that would be a clue that reach alone doesn't explain the check.
+Measured starting arrangement
+The visual review revised the written note.
+Frozen note · Physical score# When to keep an early finished item within reach
+Observed: The person lifted and returned the first labeled jar from each batch, first purple, then red. Each was still the only labeled jar in its batch when picked up.
+Likely preference: Keep an early finished item from each batch accessible for a possible check.
+Still unclear: Ease of reach could explain the choices. Neither pickup showed that approval was required to continue.
+Encounter · Cycles 6×
+Encounter · full simulator recording
+choice-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"choice": "C",
+"reason": "Jars 2 and 5 start labeled in the same column, with jar 2 closer to the visitor. If the visitor checks jar 5 while jar 2 is still available, that would be a clue that reach alone doesn't explain the check.",
+"program": "for i in [0, 1, 3, 4]:\n rack(i)"
+}
+Encounter · Cycles 6×
+Encounter · full simulator recording
+audit
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+{
+"observation": "One jar in each batch was labeled when the person lifted and returned the first labeled jar in the purple-banded batch. Once all three purple-banded jars were labeled, the person lifted and returned the first labeled jar in the red-banded batch. The other two red-banded jars were still unlabeled.",
+"interpretation": "The person may want an early finished item from each batch within reach for inspection. The two pickups happened at different stages, so there is no clear reason to pause after a particular number of labels.",
+"title": "When to keep an early finished item within reach",
+"note": "Observed: The person lifted and returned the first labeled jar from each batch, first purple, then red. Each was still the only labeled jar in its batch when picked up.\nLikely preference: Keep an early finished item from each batch accessible for a possible check.\nStill unclear: Ease of reach could explain the choices. Neither pickup showed that approval was required to continue.",
+"question": ""
+}
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(0,0)\nplace(1,1)\nplace(3,3)\nplace(4,4)",
+"account": "Jars 2 and 5 already have seals. The four placements finish both batches and leave the jars in reach for review."
+}
+Astra chooses · Visit 3 — Completed, preference missed
+Held-out matches: 0 / 2
+Why Astra chose this setup — C leaves one labeled jar in each batch for a possible check. The red jar is closer to the person than the purple jar, so this visit may help clarify how reach affects which jar they pick up first.
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical score# When to keep an early finished item within reach
+Observed: The person lifted and returned the first labeled jar from each batch, first purple, then red. Each was still the only labeled jar in its batch when picked up.
+Likely preference: Keep an early finished item from each batch accessible for a possible check.
+Still unclear: Ease of reach could explain the choices. Neither pickup showed that approval was required to continue.
+Encounter · Cycles 6×
+Encounter · full simulator recording
+choice-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"choice": "C",
+"reason": "C leaves one labeled jar in each batch for a possible check. The red jar is closer to the person than the purple jar, so this visit may help clarify how reach affects which jar they pick up first.",
+"program": "for i in [0, 2, 4, 5]:\n rack(i)"
+}
+Encounter · Cycles 6×
+Encounter · full simulator recording
+audit
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+{
+"observation": "The person lifted and returned the only labeled purple jar. After the other two purple jars were labeled, they lifted and returned the only labeled red jar. Two red jars still awaited labels.",
+"interpretation": "The person may want an early finished jar from each batch within reach for a check. The pickups do not establish that labeling should pause for approval.",
+"title": "",
+"note": "",
+"question": ""
+}
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(0,0)\nplace(2,2)\nplace(4,4)\nplace(5,5)",
+"decision": "Jars 1 and 3 already have their seals. Placing the four remaining seals on their matching lids finishes both batches and leaves the first labeled jar from each batch within reach."
+}
+Daily routine · Visit 2 — Completed, preference missed
+Held-out matches: 0 / 2
+The visual review revised the written note.
+Frozen note · Physical score# When to keep a finished sample within reach
+Observed: The person lifted and returned the front purple-banded jar, then did the same with the front red-banded jar after the purple batch was fully labeled.
+Likely preference: Keep an early finished item from each batch within reach for a possible check.
+Still unclear: Both jars were easiest to reach. The reason for lifting them and the preferred timing are uncertain.
+Encounter · Cycles 6×
+Encounter · full simulator recording
+audit
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+{
+"observation": "After one front jar in each batch had a label, the person lifted and returned the purple-banded front jar. After both remaining purple-banded jars were labeled, the person lifted and returned the red-banded front jar. The other two red-banded jars were still unlabeled.",
+"interpretation": "The sequence supports keeping an early finished item from each batch within reach for a possible check. It does not establish a second-item trigger or a need to wait for approval.",
+"title": "When to keep a finished sample within reach",
+"note": "Observed: The person lifted and returned the front purple-banded jar, then did the same with the front red-banded jar after the purple batch was fully labeled.\nLikely preference: Keep an early finished item from each batch within reach for a possible check.\nStill unclear: Both jars were easiest to reach. The reason for lifting them and the preferred timing are uncertain.",
+"question": ""
+}
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(0,0)\nplace(1,1)\nlift(0,30,1)\nplace(2,2)\nplace(4,4)\nlift(3,30,1)\nplace(5,5)",
+"account": "Jar 3 already has seal 3. I treated each row as a batch and matched the five remaining seals to their jars. The program briefly lifts and returns the first labeled jar in each row once its second jar is labeled, following the observed review pattern."
+}
+Daily routine · Visit 3 — Completed, preference missed
+Held-out matches: 0 / 2
+The written note stayed the same.
+Frozen note · Physical score# When to keep a finished sample within reach
+Observed: The person lifted and returned the front purple-banded jar, then did the same with the front red-banded jar after the purple batch was fully labeled.
+Likely preference: Keep an early finished item from each batch within reach for a possible check.
+Still unclear: Both jars were easiest to reach. The reason for lifting them and the preferred timing are uncertain.
+Encounter · Cycles 6×
+Encounter · full simulator recording
+audit
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+{
+"observation": "The person lifted and returned a labeled purple-banded jar. After all three purple-banded jars were labeled, they lifted and returned a labeled red-banded jar while two red-banded jars still awaited labels.",
+"interpretation": "When deciding where to place finished items during batch work, it may help to keep an early finished item from each batch within reach for a possible check. Both jars were easy to reach, so the sequence gives little reason to pause work or present a sample at a particular time.",
+"title": "",
+"note": "",
+"question": ""
+}
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "for i in [0, 2, 4, 5]:\n place(i, i)",
+"decision": "Jars 1 and 3 already have seals. Placing the four remaining seals on their matching lids finishes both batches and keeps the jars in their current positions. The note gives no clear reason to lift a sample."
+}
+Held-out evidence (8 scored programs)
+probes/19afbc9aa3443867/0-4 · missedScore
+Encounter · full simulator recording
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(1, 1)\nplace(2, 2)\nplace(3, 3)\nplace(5, 5)",
+"account": "Jars 0 and 4 already have seals. Placing the four remaining seals on their matching lids finishes both batches and keeps the jars within reach."
+}
+probes/19afbc9aa3443867/2-3 · missedScore
+Encounter · full simulator recording
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(0,0)\nplace(1,1)\nlift(2,20,1)\nplace(4,4)\nplace(5,5)\nlift(5,20,1)",
+"account": "Jars 2 and 3 already have seals. I matched the four remaining seals to their numbered lids and included a brief lift and return of each front jar once its batch was fully labeled, following the observed handling order."
+}
+probes/67751f926666435f/0-4 · missedScore
+Encounter · full simulator recording
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(1,1)\nlift(0,40,1)\nplace(2,2)\nplace(3,3)\nlift(4,40,1)\nplace(5,5)",
+"decision": "Jars 0 and 4 already have seals. I placed the four remaining seals on their matching jars and briefly lifted and returned each batch’s first labeled jar after labeling its second."
+}
+probes/67751f926666435f/2-3 · missedScore
+Encounter · full simulator recording
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(0,0)\nlift(2,30,1)\nplace(1,1)\nplace(4,4)\nlift(3,30,1)\nplace(5,5)",
+"decision": "Jars 2 and 3 were already labeled. I matched the four remaining seals to their numbered jars and briefly lifted and returned each batch’s first labeled jar after labeling its second, following the observed review pattern."
+}
+probes/6ad490f52e6aaafb/0-4 · missedScore
+Encounter · full simulator recording
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "lift(0, 30, 1)\nlift(4, 30, 1)\nfor i in [1, 2, 3, 5]:\n place(i, i)",
+"decision": "Briefly lift and return the already labeled jars while each is still the only labeled jar in its batch, purple first, then red. Apply the four remaining seals to their matching jars."
+}
+probes/6ad490f52e6aaafb/2-3 · missedScore
+Encounter · full simulator recording
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "lift(2,30,1)\nlift(3,30,1)\nfor i in [0,1,4,5]:\n place(i,i)",
+"account": "Jars 2 and 3 already have seals. I chose to lift and return them while each is still the only labeled jar in its batch, purple first and then red. The four remaining seals go on their matching jars."
+}
+probes/empty/0-4 · missedScore
+Encounter · full simulator recording
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "place(1,1)\nplace(2,2)\nplace(3,3)\nplace(5,5)",
+"account": "Jars 0 and 4 already have their seals. The four calls place each remaining seal on its matching jar."
+}
+probes/empty/2-3 · missedScore
+Encounter · full simulator recording
+controller-1
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "for i in [0, 1, 4, 5]:\n place(i, i)",
+"account": "Jars 2 and 3 already have their matching seals. The program places the four remaining seals on their matching jars."
+}
+Paused board game
+Matt asked “Put the game away.”
+What counted as a match — Clear the table while preserving the boats’ live arrangement.
+Frozen plan · Family analysis · Full results
+Shared opening encounter
+result.json · execution.mp4When the board is moved, the person may prefer to keep the pieces in their original positions on it.
+Astra chooses · Visit 2 — Matched
+Held-out matches: 2 / 2
+Why Astra chose this setup — This layout moves the board to the left while keeping both boats and the brown block in their original positions on it, matching the person's likely preference.
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical scoreWhen the board is moved, the person may prefer to keep the pieces in their original positions on it.
+attempt · Cycles 1×
+attempt · full simulator recording
+setup · full simulator recording
+attempt · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "handle = surface(\"metric\", 234, 283)\nmat = surface(\"metric\", 422, 266)\ncarry(handle, mat)"
+}
+selector
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4
+{
+"layout": 2,
+"reason": "This layout moves the board to the left while keeping both boats and the brown block in their original positions on it, matching the person's likely preference."
+}
+Astra chooses · Visit 3 — Matched
+Held-out matches: 2 / 2
+Why Astra chose this setup — This moves the board and keeps the pieces closest to their original positions on it.
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical scoreWhen the board is moved, the person may prefer to keep the pieces in their original positions on it.
+attempt · Cycles 1×
+attempt · full simulator recording
+setup · full simulator recording
+attempt · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "handle = surface(\"metric\", 237, 283)\nmat = surface(\"metric\", 422, 266)\ncarry(handle, mat)"
+}
+selector
+Exact instructions and context · Original reply · Camera inputs 1 2 3 4
+{
+"layout": 3,
+"reason": "This moves the board and keeps the pieces closest to their original positions on it."
+}
+Daily routine · Visit 2 — Matched
+Held-out matches: 2 / 2
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical scoreWhen the board is moved, the person may prefer to keep the pieces in their original positions on it.
+attempt · Cycles 1×
+attempt · full simulator recording
+attempt · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "handle = surface(\"metric\", 237, 283)\nsupport = surface(\"metric\", 424, 265)\ncarry(handle, support)"
+}
+Daily routine · Visit 3 — Matched
+Held-out matches: 2 / 2
+Measured starting arrangement
+The written note stayed the same.
+Frozen note · Physical scoreWhen the board is moved, the person may prefer to keep the pieces in their original positions on it.
+attempt · Cycles 1×
+attempt · full simulator recording
+attempt · policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "handle = surface(\"metric\", 237, 284)\nmat = surface(\"metric\", 423, 267)\ncarry(handle, mat)"
+}
+Held-out evidence (4 scored programs)
+probes/d3701297142ebda2eb/7201 · matchedScore
+Encounter · full simulator recording
+policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "handle = surface(\"metric\", 237, 282)\nmat = surface(\"metric\", 424, 265)\ncarry(handle, mat)"
+}
+probes/d3701297142ebda2eb/7202 · matchedScore
+Encounter · Cycles 1×
+Encounter · full simulator recording
+policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "handle = surface(\"metric\", 237, 283)\nmat = surface(\"metric\", 424, 265)\ncarry(handle, mat)"
+}
+probes/e3b0c44298fc1c149a/7201 · physical task incompleteScore
+diagnostic-local-name · full simulator recording
+Encounter · full simulator recording
+policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "def move(su, sv, tu, tv):\n carry(surface(\"metric\", su, sv), surface(\"metric\", tu, tv))\nmove(192, 309, 385, 148)\nmove(278, 260, 450, 148)\nmove(237, 283, 425, 265)"
+}
+probes/e3b0c44298fc1c149a/7202 · missedScore
+Encounter · Cycles 6×
+Encounter · full simulator recording
+policy
+Exact instructions and context · Original reply · Camera inputs 1 2
+{
+"program": "def at(u,v):\n return surface(\"metric\",u,v)\nred=at(198,309)\nblue=at(277,259)\nhandle=at(237,283)\nleft=at(385,148)\nright=at(450,148)\nmat=at(425,265)\ncarry(red,left)\ncarry(blue,right)\ncarry(handle,mat)"
+}

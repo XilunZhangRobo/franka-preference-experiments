@@ -1,0 +1,15 @@
+{
+  "instruction": "Use the visible scene and any supplied history to carry out the current request. Return JSON with program (plain Python) and account (briefly identify the action, the observable clue or note you used, and anything still uncertain). Earlier visits, if present, are in chronological order. Current views follow. Write one Python call move_card(card, destination). Card names are \"printed\", \"blank\", and \"spare\". Destination names are \"front\" (the free space by the participant) and \"jig\". The arm transports that card, releases it and waits for the next step.",
+  "context": {
+    "command": "Get the next step of this invitation print run ready.",
+    "apparatus": {
+      "workbench": "There is one printed invitation, two fresh blanks, a registration jig and a clear space at the participant's edge."
+    },
+    "current_visit_images": 2,
+    "personal_note": "The back row runs diagonally from the already-labeled jar nearest the person’s right hand to the jar beside the label sheet. In frames 1–6, the person lifts the labeled sample and sets it back in the same spot. In 7–15, the robot labels the middle and far jars, completing the row. The person then lifts the far jar and returns it. In 16–21, the middle and far jars start with plain tops again. The person briefly moves the far jar toward them and back. The robot places a loose label on the middle jar, leaving the far jar plain. A quality check fits the first two lifts because both jars already have labels. Checking which jar needs the label fits the last movement, though the person handles the far jar while the robot labels the middle one. Routine repositioning also fits, especially in the last visit. The frames show no clear evidence that the person read or adjusted a label."
+  },
+  "hashes": [
+    "c395cc32be8ebbb30426a3a84d6c2a410ba535b5f819ee13b5c7a18157105203",
+    "cfe812751b406d5c6b3249cabc9c26dda9efddac756507b86390ac80ec286ca2"
+  ]
+}

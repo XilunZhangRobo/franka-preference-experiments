@@ -1,0 +1,31 @@
+{
+  "instruction": "Use the visible scene and any supplied history to carry out the current request. Return JSON with program (plain Python) and account (briefly identify the action, the observable clue or note you used, and anything still uncertain). Earlier visits, if present, are in chronological order. Current views follow. Write a plain Python program. move(sx,sy,dx,dy,height,yaw,rise) grasps an upright notebook at source XY, lifts it, and sets it on the tabletop at destination XY. Use height 70 mm, yaw 90 degrees, rise 0 mm. Coordinates are in millimeters. Each call is a physical Franka action.",
+  "context": {
+    "command": "Set up my desk with one project notebook on the writing mat.",
+    "apparatus": {
+      "pickup_centres_mm": [
+        [
+          -130,
+          -174
+        ],
+        [
+          130,
+          -174
+        ]
+      ],
+      "writing_mat_centre_mm": [
+        70,
+        60
+      ]
+    },
+    "current_visit_images": 5,
+    "personal_note": "Both visits end with all three books upright in the tray. In each, the person briefly lifts the blue book and returns it to its starting spot. Once the green book is on the right, the person sets it on the table, moves blue into the right spot, and puts green where blue began. Brown stays in place. In visit 1, blue and green swap the left and right spots, leaving Atlas, Orchard, River in alphabetical order. In visit 2, they swap the middle and right spots, leaving the brown book on the left, Index in the middle, and Stone on the right. Alphabetizing fits the final titles. A rule to put blue on the right also fits both visits, since blue has the alphabetically last title each time. Ordinary shelving explains why green ends up in the tray, but the extra swap after all three are already shelved suggests their order mattered."
+  },
+  "hashes": [
+    "7010fea3a1e77f325db9ab7c3cb561d8f9267e14b642de553b546164e4a8a2f1",
+    "2987f113bb303e30d97423dadfd23819702cedba4a81489413a4f2533a7294a1",
+    "d981725733b0eb5553a696daf266d15a6c723e66759950597a4cee00afc85720",
+    "9b26ea0af68bd7a8a18ad16109891a98dc357cf108f10bbd4b1cc5a2a3fc04fa",
+    "da1b2698d2e689a99834881ebfbce316683a0054d5dddb4b88084550de946651"
+  ]
+}

@@ -1,0 +1,122 @@
+Teaching attempt · empty memoryOverview Shelving Samples Game Coffee Jars
+Teaching attempt · empty memory
+Back to this experimentSet out three fabric samples on the counter so I can choose between them.
+Completed · missed
+Recorded trial execution. Cycles · presentation camera · 6× speed · simulation 1.8–41.5 s.
+Starting arrangement · Final arrangement
+Download the original MuJoCo recording
+Model exchange
+turn-01 · 2 input images
+Operate the simulated Franka. The images are a metric overhead view followed by an oblique view. Use the calibrated transport function place(sample, slot, inset_mm). The six tabbed cards in the opening overhead view are numbered 0,1,2 left to right in the row nearer the robot (bottom of that view), then 3,4,5 in the other row. The counter at the top has slots 0,1,2 from left to right. The last argument is the distance to slide the card farther into the slot after lowering it, in whole mm from 0 to 38. The fingers and the boards move with contacts and gravity. Return a JSON object with a program string containing up to three Python calls to place with integer arguments, or {"done":true}. You can inspect the next camera views after each program. Use at most four programs.
+{
+"command": "Set out three fabric samples on the counter so I can choose between them.",
+"personal_note": "",
+"previous_turns": []
+}Frame 1 · Frame 2
+{"program":"place(3, 0, 12)\nplace(4, 1, 12)\nplace(2, 2, 12)"}
+turn-02 · 2 input images
+Operate the simulated Franka. The images are a metric overhead view followed by an oblique view. Use the calibrated transport function place(sample, slot, inset_mm). The six tabbed cards in the opening overhead view are numbered 0,1,2 left to right in the row nearer the robot (bottom of that view), then 3,4,5 in the other row. The counter at the top has slots 0,1,2 from left to right. The last argument is the distance to slide the card farther into the slot after lowering it, in whole mm from 0 to 38. The fingers and the boards move with contacts and gravity. Return a JSON object with a program string containing up to three Python calls to place with integer arguments, or {"done":true}. You can inspect the next camera views after each program. Use at most four programs.
+{
+"command": "Set out three fabric samples on the counter so I can choose between them.",
+"personal_note": "",
+"previous_turns": [
+{
+"program": "place(3, 0, 12)\nplace(4, 1, 12)\nplace(2, 2, 12)",
+"feedback": "Executed 3 transport calls."
+}
+]
+}Frame 1 · Frame 2
+{"done":true}
+Visual reviewer
+session · 8 input images
+What happened? What preference might explain it? When would it matter again? Use the observed sequence as evidence. If a note is warranted, title it for a future decision a robot might face in different tasks. In the note write three short lines labeled Observed, Likely preference and Still unclear. Preserve the order of events when meaningful. State the broadest decision rule the evidence supports and the boundary or competing explanation that could change a future action. Keep an item-specific observation when broader evidence is absent. Leave Still unclear empty if there is no meaningful uncertainty. Silence alone does not create a new note. Only an observable response by the person warrants creating a note. Return a JSON object with string fields observation, interpretation, title, and note. Leave unwarranted fields empty.
+{
+"command": "Set out three fabric samples on the counter so I can choose between them.",
+"existing_note": "",
+"recording": "31 chronological camera frames. Read each sheet left to right, top to bottom; trailing black tiles are padding."
+}Frame 1 · Frame 2 · Frame 3 · Frame 4 · Frame 5 · Frame 6 · Frame 7 · Frame 8
+{
+"observation": "After the robot withdrew, the person slid the blue sample closer, then the green, then the pink. All three ended up side by side near the front edge in their original left-to-right order.",
+"interpretation": "Moving all three closer suggests the person wanted the options within easy reach for comparison. They did not visibly choose a fabric.",
+"title": "Where to place options for comparison",
+"note": "Observed: The person pulled each sample toward them and kept the row intact.\nLikely preference: When setting out options to compare, place them side by side within easy reach.\nStill unclear: Whether the exact distance from the edge mattered."
+}
+Measured outcome
+{
+"rows": [
+{
+"sample": 0,
+"on_counter": false,
+"position": [
+-0.13399999912317728,
+-0.15199999315264948,
+0.7498922464036735
+],
+"pinched": false,
+"label_px": 774,
+"face_px": 1465
+},
+{
+"sample": 1,
+"on_counter": false,
+"position": [
+-8.403723482242112e-10,
+-0.15199999354239518,
+0.749892246403673
+],
+"pinched": false,
+"label_px": 768,
+"face_px": 1508
+},
+{
+"sample": 2,
+"on_counter": true,
+"position": [
+0.14074805044575925,
+0.11761891887848036,
+0.7658922464036046
+],
+"pinched": true,
+"label_px": 736,
+"face_px": 2724
+},
+{
+"sample": 3,
+"on_counter": true,
+"position": [
+-0.142422923613119,
+0.11757166574392941,
+0.7658922464036741
+],
+"pinched": true,
+"label_px": 766,
+"face_px": 2723
+},
+{
+"sample": 4,
+"on_counter": true,
+"position": [
+-0.0016986172282086947,
+0.11752537641896339,
+0.7658922464036733
+],
+"pinched": true,
+"label_px": 758,
+"face_px": 2860
+},
+{
+"sample": 5,
+"on_counter": false,
+"position": [
+0.13399999911586355,
+-0.03999999358450898,
+0.7498922464036732
+],
+"pinched": false,
+"label_px": 976,
+"face_px": 1863
+}
+],
+"completed": true,
+"preference_match": false
+}

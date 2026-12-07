@@ -1,0 +1,32 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move. Put the mount currently at x=-255 mm in the rigid sleeve.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": -255
+    },
+    "current_visit_images": 5
+  },
+  "hashes": [
+    "c2ad42c22e5bb7e11d6d46f774df56cfd7d6525a37e7647727986006e7aa18a3",
+    "8a9f2025f32082ae7dab868107cf4cb291ee8dc291740d90be0684d84b35208e",
+    "112c3746db6ae94812db38e4b6ab92094eaf696b2bb4ce82435efa5d02e560c0",
+    "a60e2f0cb28631e687fadc460b0d70011a236929712018e49101d5fdf49c9f8e",
+    "538a8a70ecd8b966c05e4360007287365ec7b1cf12d53420c901957890fa7724"
+  ]
+}

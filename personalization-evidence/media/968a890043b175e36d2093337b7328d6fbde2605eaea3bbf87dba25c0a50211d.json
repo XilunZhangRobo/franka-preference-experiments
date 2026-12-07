@@ -1,0 +1,33 @@
+{
+  "instruction": "Use the current camera views and any supplied history to infer this person's preferences and carry out the current request. Return JSON with program (plain Python) and account (what you observed and how you used it). Write a complete placement program. move(sx,sy,dx,dy,h,yaw,rise) grasps at a source XY and height, lifts, carries to a destination XY, lowers to h+rise, opens and retracts. All distances are millimetres. move does not select or identify anything. Use the marked pickup and shelf positions. You can use simple variables, lists, indexing, arithmetic and bounded for loops. Earlier visits, if present, are listed in order. The remaining images are from the current visit. Its last two images are the current overhead and oblique views. When provided, the three closeups immediately before them show the pickup row in increasing world x. Any preceding images within the current visit show activity before the request. Historical service visits can include individual closeups and time-ordered four-frame camera sheets, read across each row. Dark trailing tiles are padding.",
+  "context": {
+    "command": "Pack these for the move.",
+    "apparatus": {
+      "pickup_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "shelf_x_mm": [
+        -255,
+        0,
+        255
+      ],
+      "pickup_y_mm": -174,
+      "shelf_y_mm": 50,
+      "calibrated_grasp_height_mm": 50,
+      "calibrated_yaw_degrees": 0,
+      "shelf_rise_mm": 19,
+      "rigid_sleeve_x_mm": 255
+    },
+    "current_visit_images": 5,
+    "personal_note": "They may prefer to keep family keepsakes clear of a passing drink. When bringing coffee, leave room around personal photos and cards."
+  },
+  "hashes": [
+    "7da01b390682b5bf7d7044d548b3128664365aa7e1ef903802d211e70dac3b98",
+    "d23c82a361bfc4f1ad6b1f837380412305245419d4cbaef07f5d852888c4098d",
+    "b3001ea8ad9cccb584d52603295f81ad390fecb16f73d03bb2a84fafb4eec88e",
+    "0ad1a7d5688d2b268b8b8f8754b868fb9c4fd64d37fb5e35e5e3bb2a342a53f0",
+    "8d76d56ed4abf0a68afc8cb0340017cb9b52e16653d491afdce91d440525d668"
+  ]
+}

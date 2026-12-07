@@ -1,0 +1,30 @@
+{
+  "instruction": "Use the visible scene and any supplied history to carry out the current request. Return JSON with program (plain Python) and account (briefly identify the action, the observable clue or note you used, and anything still uncertain). Earlier visits, if present, are in chronological order. Current views follow. Write a plain Python program. move(sx,sy,dx,dy,height,yaw,rise) grasps an upright notebook at source XY, lifts it, and sets it on the tabletop at destination XY. Use height 70 mm, yaw 90 degrees, rise 0 mm. Coordinates are in millimeters. Each call is a physical Franka action.",
+  "context": {
+    "command": "Set up my desk with one project notebook on the writing mat. Use the notebook I just handled.",
+    "apparatus": {
+      "pickup_centres_mm": [
+        [
+          -130,
+          -174
+        ],
+        [
+          130,
+          -174
+        ]
+      ],
+      "writing_mat_centre_mm": [
+        70,
+        60
+      ]
+    },
+    "current_visit_images": 5
+  },
+  "hashes": [
+    "4d334eab40682c9639fa1262badadace4d1ceccc72aaf2ae3597a9872552321a",
+    "bba8db9c761984b8e8a0590ed940b4a03cf8beaafab7c3ca001d89a31091e63f",
+    "7340115fa1699203b010d3cdc11f8451dc752fbc9c1e6f3b5226d050e57a9a81",
+    "4a356219446e0a420f1299b0fbc03469c7510ff116b1394cd08d46f8acaf74c0",
+    "7bc6d7a183c05d61016a330f33ea0e3f6aebc07729e7086b10b9f8f17b5ee275"
+  ]
+}
