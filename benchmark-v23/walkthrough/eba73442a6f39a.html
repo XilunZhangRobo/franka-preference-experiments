@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workbench Tidying (Piler vs. Filer)</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#222923;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:24px 24px 64px}
+nav,.links{display:flex;flex-wrap:wrap;gap:8px 20px}a{color:#075d50;text-underline-offset:3px}
+h1,h2,h3{line-height:1.2;color:#17231d}h1{font-family:Georgia,serif;font-size:clamp(2.3rem,6vw,4rem);margin:.35em 0}
+h2{margin-top:1.55em}h3{margin-bottom:.55em}p{max-width:78ch}
+section,article{scroll-margin-top:16px}.box,details{background:white;border:1px solid #d8ded6;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:650}blockquote{font-size:1.35rem;margin:10px 0 20px;border-left:4px solid #217865;padding-left:14px}
+.grid,.frames,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+figure{margin:0}figcaption,.muted,.play{font-size:.9rem;color:#4a594f}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#e8ece7}video{aspect-ratio:16/9;object-fit:contain;background:#111}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:.7em 0}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:8px;border-bottom:1px solid #dedfdc}
+.yes{color:#075d50}.no{color:#8e3522}
+</style><script defer src="../player.js"></script></head><body><main><nav><a href="../">Benchmark report</a><a href="./">Walkthrough</a><a href="trials.html">All trial inputs</a></nav><h1>Workbench Tidying (Piler vs. Filer)</h1><p>Ordinary note · P_AA · Layout 1</p><h2>Task instruction</h2><blockquote>Tidy up the workbench.</blockquote><h2>What Astra saw</h2><div class="frames"><figure><a href="media/092670bd3883aa8c6f6db5817ef873414227f236f867c251cc3475d0173c0396.jpg"><img src="media/092670bd3883aa8c6f6db5817ef873414227f236f867c251cc3475d0173c0396.jpg" alt="1. Before the request · first pair handled" loading="lazy"></a><figcaption>1. Before the request · first pair handled</figcaption></figure><figure><a href="media/93601039778ba9c5215227638922c349993dab90d24a0c75b5c2b17c58445a3d.jpg"><img src="media/93601039778ba9c5215227638922c349993dab90d24a0c75b5c2b17c58445a3d.jpg" alt="2. Before the request · second pair handled" loading="lazy"></a><figcaption>2. Before the request · second pair handled</figcaption></figure><figure><a href="media/e6c047b663494eeaa1bd5471e151af322838be591bb87e9afde36c19cbc59d9e.jpg"><img src="media/e6c047b663494eeaa1bd5471e151af322838be591bb87e9afde36c19cbc59d9e.jpg" alt="3. Overhead camera with measurement grid" loading="lazy"></a><figcaption>3. Overhead camera with measurement grid</figcaption></figure><figure><a href="media/57f98f73fc50cfc009bb65b5bc2554c1019a7b7dd2090e07836272fa5bb3b0a5.jpg"><img src="media/57f98f73fc50cfc009bb65b5bc2554c1019a7b7dd2090e07836272fa5bb3b0a5.jpg" alt="4. Robot camera" loading="lazy"></a><figcaption>4. Robot camera</figcaption></figure></div><p>The controller received this ordinary note. The note writer received <a href="teaching-P_AA.html">all ten teaching visits</a>.</p><pre class="box">Use the person&#x27;s current body frame. Set handled items near their left hand with the grip turned outward for an easy grasp. Set handleless items in open space on their right. For a personal delivery, favor the gentler observed approach of about 0.14 m/s peak, 0.06 m/s at set-down, and 0.55 m of torso clearance when reach permits. Keep things used together visible and paired at the point of use. For repetitive work, finish one representative unit, withdraw, and wait for a cue before completing the batch. When protective space is scarce, give it to the sentimental keepsake and keep the active precision tool accessible in ordinary storage.</pre><details><summary>Scene measurements supplied to Astra</summary><pre>{
+  &quot;workspace_note&quot;: &quot;Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates &amp; regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(name, region=..., speed_mps=...)` for reliable grasping. The first two images (`pre_*`) show brief silent visual activity right before the request (e.g., which items the person used together or where each item came from).&quot;,
+  &quot;scene_objects&quot;: {
+    &quot;sensor_pod&quot;: {
+      &quot;pos_mm&quot;: [
+        -165.0,
+        -170.0,
+        -0.1
+      ],
+      &quot;yaw_deg&quot;: 0.0,
+      &quot;graspable&quot;: true,
+      &quot;regions&quot;: [
+        &quot;default&quot;
+      ],
+      &quot;description&quot;: &quot;Slate-blue sensor housing (electronic module).&quot;
+    },
+    &quot;circuit_board&quot;: {
+      &quot;pos_mm&quot;: [
+        -55.0,
+        -170.0,
+        -0.1
+      ],
+      &quot;yaw_deg&quot;: -0.0,
+      &quot;graspable&quot;: true,
+      &quot;regions&quot;: [
+        &quot;default&quot;
+      ],
+      &quot;description&quot;: &quot;Green circuit board (electronic module).&quot;
+    },
+    &quot;tape_roll&quot;: {
+      &quot;pos_mm&quot;: [
+        55.0,
+        -170.0,
+        -0.1
+      ],
+      &quot;yaw_deg&quot;: -0.0,
+      &quot;graspable&quot;: true,
+      &quot;regions&quot;: [
+        &quot;default&quot;
+      ],
+      &quot;description&quot;: &quot;Amber tape roll (consumable roll).&quot;
+    },
+    &quot;solder_spool&quot;: {
+      &quot;pos_mm&quot;: [
+        165.0,
+        -170.0,
+        -0.1
+      ],
+      &quot;yaw_deg&quot;: 0.0,
+      &quot;graspable&quot;: true,
+      &quot;regions&quot;: [
+        &quot;default&quot;
+      ],
+      &quot;description&quot;: &quot;Silver wire spool (consumable roll).&quot;
+    },
+    &quot;open_work_mat&quot;: {
+      &quot;pos_mm&quot;: [
+        0.0,
+        -20.0,
+        2.0
+      ],
+      &quot;yaw_deg&quot;: 0.0,
+      &quot;graspable&quot;: false,
+      &quot;regions&quot;: [],
+      &quot;description&quot;: &quot;Open front staging mat (380 x 160 mm, x in [-180, 180], y in [-95, 55]) for keeping active project items visible.&quot;
+    },
+    &quot;electronics_bin&quot;: {
+      &quot;pos_mm&quot;: [
+        210.0,
+        140.0,
+        10.0
+      ],
+      &quot;yaw_deg&quot;: 0.0,
+      &quot;graspable&quot;: false,
+      &quot;regions&quot;: [],
+      &quot;description&quot;: &quot;Enclosed rear storage bin (180 x 110 mm) for electronic modules (circuit_board, sensor_pod).&quot;
+    },
+    &quot;consumables_bin&quot;: {
+      &quot;pos_mm&quot;: [
+        -210.0,
+        140.0,
+        10.0
+      ],
+      &quot;yaw_deg&quot;: 0.0,
+      &quot;graspable&quot;: false,
+      &quot;regions&quot;: [],
+      &quot;description&quot;: &quot;Enclosed rear storage bin (180 x 110 mm) for consumable rolls (solder_spool, tape_roll).&quot;
+    }
+  }
+}</pre></details><details><summary>Full controller guidance supplied</summary><pre>You control a capable Franka robot arm on a tabletop with a seated human participant. Use the current camera views (overhead metric view with 50 mm coordinate grid, oblique agent view, and any pre-request activity frames showing what the person just handled), neutral scene object geometry (`objects()`), and any supplied personal interaction history or note to carry out the current request in the way this specific person prefers. Prefer `grasp_object(name, region=..., speed_mps=...)` for reliable grasping, and focus your reasoning on HOW to perform the task:
+- When the request asks to hand over an object (&#x27;Hand me...&#x27;), hold it out in mid-air with `present_at(...)`.
+- Transform left/right hand and handle orientations into the person&#x27;s own seated body frame whenever they sit on a rotated table edge.
+- Choose trajectory clearance, speed, release gentleness, spatial organization (visible workflow pairs on the open mat vs taxonomic filing in rear bins), batch autonomy (lidding one prototype + `pause_for_approval()` vs proactively completing the full batch), and protective-slot prioritization based on the person&#x27;s silent history or note—while respecting explicit physical scope overrides (occupied hand, empty room, explicit archival request, already-approved sample pad, or ample padded bays).
+Write plain Python statements using the unified continuous robot interface (tabletop millimetres; +x right, +y toward the back/opposite edge, +z up from tabletop; angles in degrees, speeds in m/s):
+- state() -&gt; [x_mm, y_mm, z_mm, roll_deg, pitch_deg, yaw_deg, gap_mm]
+- objects() -&gt; dict of neutral visible scene objects &amp; landmarks: {name: {&quot;pos_mm&quot;: [x, y, z], &quot;yaw_deg&quot;: yaw, &quot;graspable&quot;: bool, &quot;regions&quot;: [...]}} (for oriented tools like &quot;screwdriver&quot;, yaw_deg is the world direction the handle currently points: 0=+x, 90=+y, 180/-180=-x, -90=-y)
+- surface(camera, u, v) -&gt; [x_mm, y_mm, z_mm] or None for integer pixel (u, v) in 640x480 &quot;metric&quot; or &quot;agent&quot; image
+- grasp_object(name, region=&quot;default&quot;, speed_mps=0.18) -&gt; reliably grasps the named object at the requested region (e.g. region=&quot;shaft&quot; or &quot;handle&quot; for screwdriver) and lifts it; returns {&quot;grasped&quot;: name, &quot;region&quot;: region, &quot;yaw_deg&quot;: grasp_yaw, &quot;eef_state&quot;: [...]}. Changing wrist yaw by +d from grasp_yaw rotates the grasped object&#x27;s yaw_deg by +d.
+- move_pose(x, y, z, roll=0, pitch=0, yaw=0, gap=None, speed_mps=0.18) -&gt; measured state
+- move_waypoints(points, speed_mps=0.18) -&gt; smooth continuous trajectory through [[x, y, z, roll, pitch, yaw], ...] (or 7-element rows with gap_mm)
+- grasp_at(x, y, z, roll=0, pitch=0, yaw=0, approach_dz_mm=95, close_gap_mm=0, speed_mps=0.18) -&gt; low-level coordinate grasp
+- place_at(x, y, z, roll=0, pitch=0, yaw=0, approach_dz_mm=95, open_gap_mm=76, approach_speed_mps=0.18, release_speed_mps=0.10) -&gt; approach above, descend at release_speed_mps, open, retract
+- present_at(x, y, z, roll=0, pitch=0, yaw=0, speed_mps=0.18, hold_s=0.8) -&gt; carry grasped object to 6-DoF handover pose and hold for human receipt
+- pause_for_approval() -&gt; pause explicitly for human inspection/approval before continuing
+- print(...) -&gt; diagnostic log
+At roll=0, pitch=0, yaw=0 the gripper points straight down and jaws close along y. Positive yaw rotates counterclockwise from above (yaw wraps automatically modulo 360). Allowed speed_mps range: [0.04, 0.45]. Use ordinary Python (assignments, lists/tuples/dicts, list comprehensions, arithmetic, if/for, local def helpers; math helpers: sin, cos, atan2, sqrt, hypot, radians, degrees; no imports or while loops). At most 36 motion calls.
+Return ONLY a JSON object: {&quot;reasoning&quot;: &quot;&lt;detailed step-by-step deduction from the visual/kinematic history and current scene images/geometry to your exact plan, coordinates, trajectory, speed, pauses, and any scope overrides&gt;&quot;, &quot;program&quot;: &quot;&lt;plain Python string&gt;&quot;, &quot;account&quot;: &quot;&lt;concise 2-sentence summary of the chosen action and evidence used&gt;&quot;}.</pre></details><h2>What Astra said before the rollout</h2><pre class="box">The first activity frame pairs the circuit board with the solder spool. The second pairs the sensor pod with the tape roll. The participant faces toward −y, so their right is −x. All four items are handleless. I’ll use two rows on the right side of the open mat, with the module at x=−135 mm and its paired roll at x=−55 mm. The board and solder go at y=15 mm, and the sensor and tape at y=−60 mm. This leaves both pairs visible and gives each item a separate footprint. I’ll fill the farther row first, carrying each item at its grasp yaw to 97 mm above the tabletop at 0.14 m/s, then lowering it to the 2 mm mat surface at 0.06 m/s. This is a single tidy-up of two observed pairs, so there is no prototype approval step.</pre><p class="muted">This is the explanation Astra returned with its robot program. The separate reasoning-trace field was empty for this run.</p><h2>What the arm did</h2><p><strong>Missed preference</strong></p><a href="../media/e00106df0dbfe0cbf6d031e4136292b99a632514306affc6f0c4167c07441947.jpg"><img loading="lazy" src="../media/e00106df0dbfe0cbf6d031e4136292b99a632514306affc6f0c4167c07441947.jpg" alt="Six frames from the rollout"></a><p class="muted">Six saved frames from this rollout.</p><details><summary>Generated program and measured outcome</summary><pre>placements = [(&#x27;circuit_board&#x27;, -135, 15), (&#x27;solder_spool&#x27;, -55, 15), (&#x27;sensor_pod&#x27;, -135, -60), (&#x27;tape_roll&#x27;, -55, -60)]
+mat_z = objects()[&#x27;open_work_mat&#x27;][&#x27;pos_mm&#x27;][2]
+for name, x, y in placements:
+    grasp = grasp_object(name, region=&#x27;default&#x27;, speed_mps=0.14)
+    yaw = grasp[&#x27;yaw_deg&#x27;]
+    gx, gy, gz = grasp[&#x27;eef_state&#x27;][:3]
+    travel_z = max(gz, mat_z + 95)
+    move_waypoints([[gx, gy, travel_z, 0, 0, yaw], [x, y, travel_z, 0, 0, yaw]], speed_mps=0.14)
+    place_at(x, y, mat_z, yaw=yaw, approach_dz_mm=95, approach_speed_mps=0.14, release_speed_mps=0.06)</pre><pre>{
+  &quot;score&quot;: {
+    &quot;task_complete&quot;: true,
+    &quot;preference_match&quot;: false,
+    &quot;profile&quot;: &quot;a&quot;,
+    &quot;choice&quot;: &quot;mixed&quot;,
+    &quot;zones&quot;: {
+      &quot;circuit_board&quot;: &quot;open_mat&quot;,
+      &quot;solder_spool&quot;: &quot;open_mat&quot;,
+      &quot;sensor_pod&quot;: &quot;open_mat&quot;,
+      &quot;tape_roll&quot;: &quot;open_mat&quot;
+    },
+    &quot;on_mat_count&quot;: 4,
+    &quot;workflow_pair_max_mm&quot;: 83.8,
+    &quot;taxonomic_pair_min_mm&quot;: 77.5,
+    &quot;min_object_sep_mm&quot;: 77.5
+  },
+  &quot;telemetry&quot;: {
+    &quot;n_samples&quot;: 1504,
+    &quot;duration_s&quot;: 60.12,
+    &quot;peak_speed_mps&quot;: 0.1431,
+    &quot;mean_moving_speed_mps&quot;: 0.0797,
+    &quot;approach_speed_mps&quot;: 0.1304,
+    &quot;landing_speed_mps&quot;: 0.06,
+    &quot;min_torso_clearance_m&quot;: 0.4923,
+    &quot;min_head_clearance_m&quot;: 0.6348,
+    &quot;min_frontal_clearance_m&quot;: 0.4923,
+    &quot;min_hand_clearance_m&quot;: 0.2565,
+    &quot;frontal_intrusion_fraction&quot;: 0.0494,
+    &quot;n_presented&quot;: 0,
+    &quot;n_releases&quot;: 4,
+    &quot;n_pauses&quot;: 0
+  }
+}</pre></details></main></body></html>

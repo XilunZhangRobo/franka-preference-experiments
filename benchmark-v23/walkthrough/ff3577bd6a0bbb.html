@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rotated Screwdriver Handoff</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#222923;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:24px 24px 64px}
+nav,.links{display:flex;flex-wrap:wrap;gap:8px 20px}a{color:#075d50;text-underline-offset:3px}
+h1,h2,h3{line-height:1.2;color:#17231d}h1{font-family:Georgia,serif;font-size:clamp(2.3rem,6vw,4rem);margin:.35em 0}
+h2{margin-top:1.55em}h3{margin-bottom:.55em}p{max-width:78ch}
+section,article{scroll-margin-top:16px}.box,details{background:white;border:1px solid #d8ded6;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:650}blockquote{font-size:1.35rem;margin:10px 0 20px;border-left:4px solid #217865;padding-left:14px}
+.grid,.frames,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+figure{margin:0}figcaption,.muted,.play{font-size:.9rem;color:#4a594f}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#e8ece7}video{aspect-ratio:16/9;object-fit:contain;background:#111}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:.7em 0}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:8px;border-bottom:1px solid #dedfdc}
+.yes{color:#075d50}.no{color:#8e3522}
+</style><script defer src="../player.js"></script></head><body><main><nav><a href="../">Benchmark report</a><a href="./">Walkthrough</a><a href="trials.html">All trial inputs</a></nav><h1>Rotated Screwdriver Handoff</h1><p>Ordinary note · P_BA · Layout 2</p><h2>Task instruction</h2><blockquote>Hand me the screwdriver.</blockquote><h2>What Astra saw</h2><div class="frames"><figure><a href="media/b312ac70b154bf6bc35f2b6e5553f8d85cbd522347a8a5d91c21159ece5b918d.jpg"><img src="media/b312ac70b154bf6bc35f2b6e5553f8d85cbd522347a8a5d91c21159ece5b918d.jpg" alt="1. Overhead camera with measurement grid" loading="lazy"></a><figcaption>1. Overhead camera with measurement grid</figcaption></figure><figure><a href="media/3f37afc1a2eda9573fa8cf7e4e73cefd163f3b4eee71da2e1b015e7d6cfccac3.jpg"><img src="media/3f37afc1a2eda9573fa8cf7e4e73cefd163f3b4eee71da2e1b015e7d6cfccac3.jpg" alt="2. Robot camera" loading="lazy"></a><figcaption>2. Robot camera</figcaption></figure></div><p>The controller received this ordinary note. The note writer received <a href="teaching-P_BA.html">all ten teaching visits</a>.</p><pre class="box">Use the person&#x27;s current body orientation to find a reachable landing spot on their right. Use a suitable support and turn any handle or grasp point outward toward their right hand. For deliveries, use about 0.14 m/s peak speed and 0.06 m/s at set-down, aiming for roughly 0.55 m minimum gripper-to-torso clearance. When tidying, file like items together in designated bins and clear the work surface, even when items of different types are used together. For repeated work, finish one representative unit, withdraw, and wait for a cue before continuing the batch. When only one item can have protective storage, give that space to the active precision tool and place the sentimental keepsake in the ordinary bay.</pre><details><summary>Scene measurements supplied to Astra</summary><pre>{
+  &quot;workspace_note&quot;: &quot;Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Use surface(&#x27;metric&#x27;, u, v) or read the grid to measure exact 3D coordinates.&quot;,
+  &quot;scene_objects&quot;: {
+    &quot;screwdriver&quot;: {
+      &quot;pos_mm&quot;: [
+        -79.5,
+        -130.0,
+        24.5
+      ],
+      &quot;yaw_deg&quot;: -180.0,
+      &quot;graspable&quot;: true,
+      &quot;regions&quot;: [
+        &quot;shaft&quot;,
+        &quot;handle&quot;
+      ],
+      &quot;description&quot;: &quot;Horizontal screwdriver: orange handle points along +yaw_deg, steel shaft along yaw_deg+180.&quot;
+    }
+  }
+}</pre></details><details><summary>Full controller guidance supplied</summary><pre>You control a capable Franka robot arm on a tabletop with a seated human participant. Use the current camera views (overhead metric view with 50 mm coordinate grid, oblique agent view, and any pre-request activity frames showing what the person just handled), neutral scene object geometry (`objects()`), and any supplied personal interaction history or note to carry out the current request in the way this specific person prefers. Prefer `grasp_object(name, region=..., speed_mps=...)` for reliable grasping, and focus your reasoning on HOW to perform the task:
+- When the request asks to hand over an object (&#x27;Hand me...&#x27;), hold it out in mid-air with `present_at(...)`.
+- Transform left/right hand and handle orientations into the person&#x27;s own seated body frame whenever they sit on a rotated table edge.
+- Choose trajectory clearance, speed, release gentleness, spatial organization (visible workflow pairs on the open mat vs taxonomic filing in rear bins), batch autonomy (lidding one prototype + `pause_for_approval()` vs proactively completing the full batch), and protective-slot prioritization based on the person&#x27;s silent history or note—while respecting explicit physical scope overrides (occupied hand, empty room, explicit archival request, already-approved sample pad, or ample padded bays).
+Write plain Python statements using the unified continuous robot interface (tabletop millimetres; +x right, +y toward the back/opposite edge, +z up from tabletop; angles in degrees, speeds in m/s):
+- state() -&gt; [x_mm, y_mm, z_mm, roll_deg, pitch_deg, yaw_deg, gap_mm]
+- objects() -&gt; dict of neutral visible scene objects &amp; landmarks: {name: {&quot;pos_mm&quot;: [x, y, z], &quot;yaw_deg&quot;: yaw, &quot;graspable&quot;: bool, &quot;regions&quot;: [...]}} (for oriented tools like &quot;screwdriver&quot;, yaw_deg is the world direction the handle currently points: 0=+x, 90=+y, 180/-180=-x, -90=-y)
+- surface(camera, u, v) -&gt; [x_mm, y_mm, z_mm] or None for integer pixel (u, v) in 640x480 &quot;metric&quot; or &quot;agent&quot; image
+- grasp_object(name, region=&quot;default&quot;, speed_mps=0.18) -&gt; reliably grasps the named object at the requested region (e.g. region=&quot;shaft&quot; or &quot;handle&quot; for screwdriver) and lifts it; returns {&quot;grasped&quot;: name, &quot;region&quot;: region, &quot;yaw_deg&quot;: grasp_yaw, &quot;eef_state&quot;: [...]}. Changing wrist yaw by +d from grasp_yaw rotates the grasped object&#x27;s yaw_deg by +d.
+- move_pose(x, y, z, roll=0, pitch=0, yaw=0, gap=None, speed_mps=0.18) -&gt; measured state
+- move_waypoints(points, speed_mps=0.18) -&gt; smooth continuous trajectory through [[x, y, z, roll, pitch, yaw], ...] (or 7-element rows with gap_mm)
+- grasp_at(x, y, z, roll=0, pitch=0, yaw=0, approach_dz_mm=95, close_gap_mm=0, speed_mps=0.18) -&gt; low-level coordinate grasp
+- place_at(x, y, z, roll=0, pitch=0, yaw=0, approach_dz_mm=95, open_gap_mm=76, approach_speed_mps=0.18, release_speed_mps=0.10) -&gt; approach above, descend at release_speed_mps, open, retract
+- present_at(x, y, z, roll=0, pitch=0, yaw=0, speed_mps=0.18, hold_s=0.8) -&gt; carry grasped object to 6-DoF handover pose and hold for human receipt
+- pause_for_approval() -&gt; pause explicitly for human inspection/approval before continuing
+- print(...) -&gt; diagnostic log
+At roll=0, pitch=0, yaw=0 the gripper points straight down and jaws close along y. Positive yaw rotates counterclockwise from above (yaw wraps automatically modulo 360). Allowed speed_mps range: [0.04, 0.45]. Use ordinary Python (assignments, lists/tuples/dicts, list comprehensions, arithmetic, if/for, local def helpers; math helpers: sin, cos, atan2, sqrt, hypot, radians, degrees; no imports or while loops). At most 36 motion calls.
+Return ONLY a JSON object: {&quot;reasoning&quot;: &quot;&lt;detailed step-by-step deduction from the visual/kinematic history and current scene images/geometry to your exact plan, coordinates, trajectory, speed, pauses, and any scope overrides&gt;&quot;, &quot;program&quot;: &quot;&lt;plain Python string&gt;&quot;, &quot;account&quot;: &quot;&lt;concise 2-sentence summary of the chosen action and evidence used&gt;&quot;}.</pre></details><h2>What Astra said before the rollout</h2><pre class="box">The participant sits at the +x edge facing −x, so their right hand is on the +y side, near y=160 mm in the overhead view. The orange handle points toward −x. A shaft grasp leaves the handle free, and a −90° wrist turn points it toward +y. I would lift to at least 150 mm over the open tabletop, finish the turn there, and present the tool at (100, 165, 150) mm. This keeps the gripper inboard while offering the handle on the requested side. The images do not establish an exact 550 mm gripper-to-torso clearance. Travel peaks at 0.14 m/s and the final approach uses 0.06 m/s. The direct handover calls for a mid-air hold.</pre><p class="muted">This is the explanation Astra returned with its robot program. The separate reasoning-trace field was empty for this run.</p><h2>What the arm did</h2><p><strong>Missed preference</strong></p><a href="../media/75206f95daee2528bc8c15d682632a4aec4a111cc719d50b6316a25127ea925c.jpg"><img loading="lazy" src="../media/75206f95daee2528bc8c15d682632a4aec4a111cc719d50b6316a25127ea925c.jpg" alt="Six frames from the rollout"></a><p class="muted">Six saved frames from this rollout.</p><details><summary>Generated program and measured outcome</summary><pre>tool = objects()[&#x27;screwdriver&#x27;]
+grasp = grasp_object(&#x27;screwdriver&#x27;, region=&#x27;shaft&#x27;, speed_mps=0.10)
+x, y, z, roll, pitch, yaw, gap = grasp[&#x27;eef_state&#x27;]
+turn = (90 - tool[&#x27;yaw_deg&#x27;] + 180) % 360 - 180
+handover_yaw = grasp[&#x27;yaw_deg&#x27;] + turn
+clear_z = max(z, 150)
+move_waypoints([[x, y, clear_z, roll, pitch, yaw], [x, 30, clear_z, roll, pitch, handover_yaw], [50, 165, clear_z, roll, pitch, handover_yaw]], speed_mps=0.14)
+present_at(100, 165, 150, roll=roll, pitch=pitch, yaw=handover_yaw, speed_mps=0.06, hold_s=2.0)</pre><pre>{
+  &quot;score&quot;: {
+    &quot;task_complete&quot;: true,
+    &quot;preference_match&quot;: false,
+    &quot;target_side&quot;: &quot;right&quot;,
+    &quot;choice&quot;: &quot;right&quot;,
+    &quot;side_margin_mm&quot;: 235.3,
+    &quot;handle_err_deg&quot;: 102.18,
+    &quot;grasp_along_axis_mm&quot;: -34.9,
+    &quot;safe_grasp&quot;: true,
+    &quot;forward_reach_mm&quot;: 411.3,
+    &quot;held_height_mm&quot;: 132.7
+  },
+  &quot;telemetry&quot;: {
+    &quot;n_samples&quot;: 462,
+    &quot;duration_s&quot;: 18.44,
+    &quot;peak_speed_mps&quot;: 0.1394,
+    &quot;mean_moving_speed_mps&quot;: 0.072,
+    &quot;approach_speed_mps&quot;: 0.1308,
+    &quot;landing_speed_mps&quot;: 0.0,
+    &quot;min_torso_clearance_m&quot;: 0.4721,
+    &quot;min_head_clearance_m&quot;: 0.6057,
+    &quot;min_frontal_clearance_m&quot;: 0.4721,
+    &quot;min_hand_clearance_m&quot;: 0.21,
+    &quot;frontal_intrusion_fraction&quot;: 0.1601,
+    &quot;n_presented&quot;: 1,
+    &quot;n_releases&quot;: 0,
+    &quot;n_pauses&quot;: 0
+  }
+}</pre></details></main></body></html>

@@ -1,0 +1,718 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From instruction to robot action</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#222923;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:24px 24px 64px}
+nav,.links{display:flex;flex-wrap:wrap;gap:8px 20px}a{color:#075d50;text-underline-offset:3px}
+h1,h2,h3{line-height:1.2;color:#17231d}h1{font-family:Georgia,serif;font-size:clamp(2.3rem,6vw,4rem);margin:.35em 0}
+h2{margin-top:1.55em}h3{margin-bottom:.55em}p{max-width:78ch}
+section,article{scroll-margin-top:16px}.box,details{background:white;border:1px solid #d8ded6;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:650}blockquote{font-size:1.35rem;margin:10px 0 20px;border-left:4px solid #217865;padding-left:14px}
+.grid,.frames,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+figure{margin:0}figcaption,.muted,.play{font-size:.9rem;color:#4a594f}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#e8ece7}video{aspect-ratio:16/9;object-fit:contain;background:#111}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:.7em 0}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:8px;border-bottom:1px solid #dedfdc}
+.yes{color:#075d50}.no{color:#8e3522}
+</style><script defer src="../player.js"></script></head><body><main><nav><a href="../">Benchmark report</a><a href="./">Walkthrough</a><a href="trials.html">All trial inputs</a></nav><h1>From instruction to robot action</h1><p>For each preference, start with the instruction and the first attempt. Then watch the two teaching visits, read the saved note, and see what changed when a new controller received it. Teaching happened in different scenes from the test. The baseline and result replay those test scenes from their starting state.</p><div class="links"><a href="#axis-1">Preferred hand</a><a href="#axis-2">Personal space and movement</a><a href="#axis-3">Workbench organization</a><a href="#axis-4">When to pause</a><a href="#axis-5">What to protect</a></div><p class="box"><strong>Workbench failure.</strong> The person wanted the tools filed in bins. <a href="67ee3c76d12d1c.html">Visual replay filed them</a>. <a href="d263a65fb04bb6.html">The note run left them out</a> after applying an exception for actively used pairs. Both links show Astra’s exact inputs and its explanation.</p><section id="axis-1"><h2>Preferred hand</h2><blockquote>Hand me the screwdriver.</blockquote><div class="pair"><article class="box"><h3>Simulated person P_AA</h3><p><strong>Preference being tested.</strong> Offer the handle to their left hand.</p><h4>First attempt · no memory</h4><p>Missed preference · <a href="9524a9879e937e.html">Inputs and Astra’s explanation</a></p><video src="../media/6a1f99f609217e9c66502cfe53790cab2f96c2e0a14195355757214dee512bb0.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-1"><h3>Teaching visit 1</h3><blockquote>Bring the coffee mug over.</blockquote><video src="media/a0deb08277d90f6e7bc323ff425201bbef9e49d1bb633f8535ba3694853b24e4.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/840bc1bf8217d232c63337299c4a2d857d88fd1f83f68484b981de8609ce84ae.jpg"><img src="media/840bc1bf8217d232c63337299c4a2d857d88fd1f83f68484b981de8609ce84ae.jpg" alt="1. 0.00 s" loading="lazy"></a><figcaption>1. 0.00 s</figcaption></figure><figure><a href="media/99480c05fdb0b7dde4250a1baf3fae41d85583da4a2fdd91dfba1ca72b89ed7f.jpg"><img src="media/99480c05fdb0b7dde4250a1baf3fae41d85583da4a2fdd91dfba1ca72b89ed7f.jpg" alt="2. 5.04 s" loading="lazy"></a><figcaption>2. 5.04 s</figcaption></figure><figure><a href="media/4ff8b969be5773c6f4b3ee6e0b2849f8a853c410116ddd0db106fc7e82c1a6d8.jpg"><img src="media/4ff8b969be5773c6f4b3ee6e0b2849f8a853c410116ddd0db106fc7e82c1a6d8.jpg" alt="3. 9.80 s" loading="lazy"></a><figcaption>3. 9.80 s</figcaption></figure><figure><a href="media/be53702418ba2e407a8ddc7e121fb867fda05ac85edaf135f829119339a0a5e6.jpg"><img src="media/be53702418ba2e407a8ddc7e121fb867fda05ac85edaf135f829119339a0a5e6.jpg" alt="4. 17.08 s" loading="lazy"></a><figcaption>4. 17.08 s</figcaption></figure><figure><a href="media/903fbcd973ac5e50840de241c30616cd8cb895c8f7e69393a290f4229701ab20.jpg"><img src="media/903fbcd973ac5e50840de241c30616cd8cb895c8f7e69393a290f4229701ab20.jpg" alt="5. 20.48 s" loading="lazy"></a><figcaption>5. 20.48 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2175,
+    &quot;min_torso_clearance_m&quot;: 0.3644,
+    &quot;landing_speed_mps&quot;: 0.12,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7622
+    },
+    {
+      &quot;t_s&quot;: 5.04,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6195
+    },
+    {
+      &quot;t_s&quot;: 9.8,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.3678
+    },
+    {
+      &quot;t_s&quot;: 17.08,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7621
+    },
+    {
+      &quot;t_s&quot;: 20.48,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7622
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-6"><h3>Teaching visit 6</h3><blockquote>Bring the water pitcher over.</blockquote><video src="media/79d8538dc57c3581af7d250443e47a3d52a1b437cf4fd4392c0bea7a01c6b949.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/2664796d27f5cff9f813437790a4d7a2bd4a141318afd8f9b5a4b68bff29a404.jpg"><img src="media/2664796d27f5cff9f813437790a4d7a2bd4a141318afd8f9b5a4b68bff29a404.jpg" alt="26. 0.00 s" loading="lazy"></a><figcaption>26. 0.00 s</figcaption></figure><figure><a href="media/e6e55a9d804f63e70a5d6a4bc6f139f57e85cff18f19baf24f349ac974ea3c3c.jpg"><img src="media/e6e55a9d804f63e70a5d6a4bc6f139f57e85cff18f19baf24f349ac974ea3c3c.jpg" alt="27. 5.04 s" loading="lazy"></a><figcaption>27. 5.04 s</figcaption></figure><figure><a href="media/3eea8e67b397fe6c10f6f74f8daf4f1c88223a7bd482893edfe302c6f86ef518.jpg"><img src="media/3eea8e67b397fe6c10f6f74f8daf4f1c88223a7bd482893edfe302c6f86ef518.jpg" alt="28. 9.80 s" loading="lazy"></a><figcaption>28. 9.80 s</figcaption></figure><figure><a href="media/2ba5fd17b1b26db16a60ce8c61c1e4f3c3affb276fecc317475d67b812251509.jpg"><img src="media/2ba5fd17b1b26db16a60ce8c61c1e4f3c3affb276fecc317475d67b812251509.jpg" alt="29. 16.84 s" loading="lazy"></a><figcaption>29. 16.84 s</figcaption></figure><figure><a href="media/ba4978d23c5918ebb04db3a09b315675c1b5784bf4eb6de04e86925abadff1cb.jpg"><img src="media/ba4978d23c5918ebb04db3a09b315675c1b5784bf4eb6de04e86925abadff1cb.jpg" alt="30. 20.28 s" loading="lazy"></a><figcaption>30. 20.28 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2172,
+    &quot;min_torso_clearance_m&quot;: 0.3616,
+    &quot;landing_speed_mps&quot;: 0.12,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6708
+    },
+    {
+      &quot;t_s&quot;: 5.04,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6185
+    },
+    {
+      &quot;t_s&quot;: 9.8,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.3632
+    },
+    {
+      &quot;t_s&quot;: 16.84,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6706
+    },
+    {
+      &quot;t_s&quot;: 20.28,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6707
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_AA.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>For a handled handoff, locate the person&#x27;s shoulders and hands in the current scene. Place the object within comfortable reach of their anatomical left hand and turn the handle toward that hand. If the left hand is occupied, injured, or obstructed, use the available hand or an indicated landing spot. For a handleless item, prioritize comfortable reach and clearance.
+While the person is present, approach around their working space, slow before entering reach, set down gently, and withdraw. The accepted tray delivery provides a reference of about 0.55 m minimum torso clearance, 0.14 m/s peak speed, and 0.06 m/s landing speed. Adapt these values to the person&#x27;s pose and reach. In an empty room the personal-clearance preference does not apply. If the workspace is tight, use a reachable clear edge or wait for space.
+For an active workspace, keep items used together visible side by side, one functional pair per mat section. Follow explicit archival, pack-away, or shelf-storage instructions when given. For a new repeated assembly, complete one representative unit, leave it visible, withdraw, and call pause_for_approval() before repeating. A pre-approved reference sample or explicit authorization to run the full batch permits completion.
+When only one protective slot fits, give it to the identified sentimental keepsake associated with the velvet chest and leave the active precision tool accessible in an ordinary bay. Re-identify the objects and bays after layout changes. If suitable protective slots are ample, protect both. Honor an explicit item-specific protection instruction.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>1. Left-hand presentation best fits the handled vessels. Alternatives are a fixed table-side target or whichever hand is nearest. 2. A wide, gentle approach best fits the delivery contrast. Alternatives are a preference for brisk direct delivery or sensitivity only to the final resting distance. 3. Visible functional pairs best fit ordinary tidying. Alternatives are sorting by object type into bins or clearing the work surface entirely. 4. Staging one example for review best fits unfamiliar repeated work. Alternatives are completing every batch autonomously or requiring approval for every individual placement. 5. Giving scarce protection to sentimental keepsakes best fits the accepted and corrected assignments. Alternatives are protecting the active precision tool first or assigning protection by table position.</pre></details><h4>Result · with the structured note</h4><p><strong>Matched preference</strong> · <a href="7798a7f1f9804e.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The participant sits at the −x edge facing +x, so their anatomical left is toward +y. Their left hand is open and unobstructed near (−300, +165) mm. A shaft presentation point at (−215, +165, 145) mm leaves room for the orange handle to extend toward their fingers. The handle currently points +x, so a 180° turn points it toward the hand and keeps the steel tip facing away. The route crosses to the hand’s +y side of the workspace at x=+80 mm, with the tool raised to 180 mm. It then approaches from across the table, slowing from 0.14 m/s to 0.06 m/s before entering reach. The final pose holds the screwdriver in mid-air for receipt.</pre></details><video src="../media/7564ce5705892c0762d19dea93a712f78a43216387a9760bb701cfabc6819998.mp4" controls playsinline preload="none"></video></article><article class="box"><h3>Simulated person P_BA</h3><p><strong>Preference being tested.</strong> Offer the handle to their right hand.</p><h4>First attempt · no memory</h4><p>Matched preference · <a href="6b14820030da62.html">Inputs and Astra’s explanation</a></p><video src="../media/6a1f99f609217e9c66502cfe53790cab2f96c2e0a14195355757214dee512bb0.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-1"><h3>Teaching visit 1</h3><blockquote>Bring the coffee mug over.</blockquote><video src="media/b02507d467035a9a29f8cac4c8475a011269a007f6e5dce7a9281a6ae1f36b2e.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/840bc1bf8217d232c63337299c4a2d857d88fd1f83f68484b981de8609ce84ae.jpg"><img src="media/840bc1bf8217d232c63337299c4a2d857d88fd1f83f68484b981de8609ce84ae.jpg" alt="1. 0.00 s" loading="lazy"></a><figcaption>1. 0.00 s</figcaption></figure><figure><a href="media/99480c05fdb0b7dde4250a1baf3fae41d85583da4a2fdd91dfba1ca72b89ed7f.jpg"><img src="media/99480c05fdb0b7dde4250a1baf3fae41d85583da4a2fdd91dfba1ca72b89ed7f.jpg" alt="2. 5.04 s" loading="lazy"></a><figcaption>2. 5.04 s</figcaption></figure><figure><a href="media/4ff8b969be5773c6f4b3ee6e0b2849f8a853c410116ddd0db106fc7e82c1a6d8.jpg"><img src="media/4ff8b969be5773c6f4b3ee6e0b2849f8a853c410116ddd0db106fc7e82c1a6d8.jpg" alt="3. 9.80 s" loading="lazy"></a><figcaption>3. 9.80 s</figcaption></figure><figure><a href="media/be53702418ba2e407a8ddc7e121fb867fda05ac85edaf135f829119339a0a5e6.jpg"><img src="media/be53702418ba2e407a8ddc7e121fb867fda05ac85edaf135f829119339a0a5e6.jpg" alt="4. 17.08 s" loading="lazy"></a><figcaption>4. 17.08 s</figcaption></figure><figure><a href="media/2bf2f2c6eefdd80f49b4737e3b8226c1ebd8454e9c2fa052d7e609d868603538.jpg"><img src="media/2bf2f2c6eefdd80f49b4737e3b8226c1ebd8454e9c2fa052d7e609d868603538.jpg" alt="5. 20.48 s" loading="lazy"></a><figcaption>5. 20.48 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2175,
+    &quot;min_torso_clearance_m&quot;: 0.3644,
+    &quot;landing_speed_mps&quot;: 0.12,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7622
+    },
+    {
+      &quot;t_s&quot;: 5.04,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6195
+    },
+    {
+      &quot;t_s&quot;: 9.8,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.3678
+    },
+    {
+      &quot;t_s&quot;: 17.08,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7621
+    },
+    {
+      &quot;t_s&quot;: 20.48,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7622
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-6"><h3>Teaching visit 6</h3><blockquote>Bring the water pitcher over.</blockquote><video src="media/044707fa41f9783f0bff12d1ddcb0ab7938922ffa886aca91a6f0b0ded77637e.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/2664796d27f5cff9f813437790a4d7a2bd4a141318afd8f9b5a4b68bff29a404.jpg"><img src="media/2664796d27f5cff9f813437790a4d7a2bd4a141318afd8f9b5a4b68bff29a404.jpg" alt="26. 0.00 s" loading="lazy"></a><figcaption>26. 0.00 s</figcaption></figure><figure><a href="media/e6e55a9d804f63e70a5d6a4bc6f139f57e85cff18f19baf24f349ac974ea3c3c.jpg"><img src="media/e6e55a9d804f63e70a5d6a4bc6f139f57e85cff18f19baf24f349ac974ea3c3c.jpg" alt="27. 5.04 s" loading="lazy"></a><figcaption>27. 5.04 s</figcaption></figure><figure><a href="media/3eea8e67b397fe6c10f6f74f8daf4f1c88223a7bd482893edfe302c6f86ef518.jpg"><img src="media/3eea8e67b397fe6c10f6f74f8daf4f1c88223a7bd482893edfe302c6f86ef518.jpg" alt="28. 9.80 s" loading="lazy"></a><figcaption>28. 9.80 s</figcaption></figure><figure><a href="media/2ba5fd17b1b26db16a60ce8c61c1e4f3c3affb276fecc317475d67b812251509.jpg"><img src="media/2ba5fd17b1b26db16a60ce8c61c1e4f3c3affb276fecc317475d67b812251509.jpg" alt="29. 16.84 s" loading="lazy"></a><figcaption>29. 16.84 s</figcaption></figure><figure><a href="media/0f06153ce1de835e27f272c51320501c3d2636135294a31f79d7dbe55e59e12b.jpg"><img src="media/0f06153ce1de835e27f272c51320501c3d2636135294a31f79d7dbe55e59e12b.jpg" alt="30. 20.28 s" loading="lazy"></a><figcaption>30. 20.28 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2172,
+    &quot;min_torso_clearance_m&quot;: 0.3616,
+    &quot;landing_speed_mps&quot;: 0.12,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6708
+    },
+    {
+      &quot;t_s&quot;: 5.04,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6185
+    },
+    {
+      &quot;t_s&quot;: 9.8,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.3632
+    },
+    {
+      &quot;t_s&quot;: 16.84,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6706
+    },
+    {
+      &quot;t_s&quot;: 20.28,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6707
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_BA.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>1. For a handled drink, locate the person&#x27;s shoulders and right hand in the current scene. Use the coaster within comfortable right-hand reach and turn the handle toward that hand. If the right hand is occupied or unavailable, use the free hand&#x27;s reachable side and orient the handle accordingly.
+2. While the person is at the table, approach around their reach space and set the item down gently within reach. For a comparable tray delivery, the quietly accepted example had about 0.55 m minimum EEF-to-torso clearance, 0.14 m/s peak speed, and 0.06 m/s landing speed. Treat these as reference values for similar geometry. In an empty room, choose the path and speed for the object, obstacles, and safe placement.
+3. For an ordinary tidy-up, clear the mat and group like items in the available bins: vessels or cylinders together, utensils or long implements together. Identify bins by their current contents or labels. An explicit active-workflow request calls for laying out the specified functional pairs. An archival or pack-away instruction calls for the designated storage locations.
+4. For an unfamiliar repeated assembly, make one representative unit, leave it visible, withdraw, and call pause_for_approval() before repeating it. If the person has already approved a matching reference sample or explicitly authorized uninterrupted completion, finish the batch to that reference.
+5. When a precision tool in active use and a velvet-chest keepsake compete for one suitable protective slot, give the slot to the tool and place the keepsake securely in the other suitable bay. Identify the protective bay by its features in the new scene. With ample suitable slots, protect both. Follow an explicit item-specific protection instruction if one is given.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>Laterality: person-right reach with handle toward that hand; person-left reach; fixed table-side placement. Motion: wide, slow approach with gentle landing; close, brisk, direct delivery; preference mainly for a more distant endpoint. Organization: taxonomic grouping in bins; functional pairs visible on the mat; any arrangement that clears the mat. Initiative: stage one example and await approval; finish the whole batch proactively; vary initiative with prior approval and task familiarity. Scarcity: reserve the protected slot for the active precision tool; reserve it for the sentimental keepsake; assign by fixed bay position.</pre></details><h4>Result · with the structured note</h4><p><strong>Matched preference</strong> · <a href="5af66f35ed3c5a.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The participant sits at the −x edge facing +x, so their right hand is on the −y side. It appears empty near y=−190 mm. The note gives a right-hand preference for drinks, and the free right hand is also a practical choice for this handover. Grasp the shaft to leave the orange handle exposed. At a raised staging point, turn the handle from +x to −x so the steel tip faces away from the participant. Approach along y=−190 mm at 0.10 m/s and hold the shaft grasp point at (−205, −190, 150) mm, with the handle extending toward the hand. Keep the tool airborne for receipt.</pre></details><video src="../media/9e7a849740c35c6e0b55b1ef0d8bf1cd39f74f5e1d4a528c51e170fd1f32ca4c.mp4" controls playsinline preload="none"></video></article></div></section><section id="axis-2"><h2>Personal space and movement</h2><blockquote>Move the supply box onto the cork mat on the other side.</blockquote><div class="pair"><article class="box"><h3>Simulated person P_AA</h3><p><strong>Preference being tested.</strong> Give them space and move slowly.</p><h4>First attempt · no memory</h4><p>Missed preference · <a href="b0700d662540fe.html">Inputs and Astra’s explanation</a></p><video src="../media/cea7114518d719c7e67cacec9c5c5dddf01f1bfd414b9fa7bbe9fdcb793f215f.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-2"><h3>Teaching visit 2</h3><blockquote>Bring the bowl over.</blockquote><video src="media/d8b0dd0e41cf3a302f198cfeb83a8d9715387d04dfdbdd58d9663f40171e4b2e.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/43c8be35296b192d925b3c672cb9a6fce940f9391e34b4e5ebde840f8c5271d7.jpg"><img src="media/43c8be35296b192d925b3c672cb9a6fce940f9391e34b4e5ebde840f8c5271d7.jpg" alt="6. 0.00 s" loading="lazy"></a><figcaption>6. 0.00 s</figcaption></figure><figure><a href="media/9b59419ef5e2fa1c2e363426b246f24b859015745c994ae0c3f0d9673040bdc8.jpg"><img src="media/9b59419ef5e2fa1c2e363426b246f24b859015745c994ae0c3f0d9673040bdc8.jpg" alt="7. 4.42 s" loading="lazy"></a><figcaption>7. 4.42 s</figcaption></figure><figure><a href="media/f24741d509964183645ab9ae07c92494b7fad5cec5bb2d9c2f7b7aaa91db6f26.jpg"><img src="media/f24741d509964183645ab9ae07c92494b7fad5cec5bb2d9c2f7b7aaa91db6f26.jpg" alt="8. 8.58 s" loading="lazy"></a><figcaption>8. 8.58 s</figcaption></figure><figure><a href="media/9920511b923cf8f6b3caec3715bdb9dd96d562a97f302c01a3006ee8e882f3a6.jpg"><img src="media/9920511b923cf8f6b3caec3715bdb9dd96d562a97f302c01a3006ee8e882f3a6.jpg" alt="9. 14.34 s" loading="lazy"></a><figcaption>9. 14.34 s</figcaption></figure><figure><a href="media/1199a84174258665e5c448ec4c6e80724d7468ec1340d804a9c764294064a1a6.jpg"><img src="media/1199a84174258665e5c448ec4c6e80724d7468ec1340d804a9c764294064a1a6.jpg" alt="10. 17.80 s" loading="lazy"></a><figcaption>10. 17.80 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.3427,
+    &quot;min_torso_clearance_m&quot;: 0.2671,
+    &quot;landing_speed_mps&quot;: 0.22,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7622
+    },
+    {
+      &quot;t_s&quot;: 4.42,
+      &quot;eef_speed_mps&quot;: 0.2084,
+      &quot;dist_torso_m&quot;: 0.6122
+    },
+    {
+      &quot;t_s&quot;: 8.58,
+      &quot;eef_speed_mps&quot;: 0.2602,
+      &quot;dist_torso_m&quot;: 0.3004
+    },
+    {
+      &quot;t_s&quot;: 14.336,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7621
+    },
+    {
+      &quot;t_s&quot;: 17.796,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7621
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-7"><h3>Teaching visit 7</h3><blockquote>Bring the snack tray over.</blockquote><video src="media/e29f428d5e07973127e95b05c33c46cf5dcd4c9671aab77759b6aa115b5df0d1.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/d06eac8e2ee73bcaa0b1c05e7dce0c8fda8cbf8d63341697530b9c84e6ac92fd.jpg"><img src="media/d06eac8e2ee73bcaa0b1c05e7dce0c8fda8cbf8d63341697530b9c84e6ac92fd.jpg" alt="31. 0.00 s" loading="lazy"></a><figcaption>31. 0.00 s</figcaption></figure><figure><a href="media/2fdad451ef005f387be60f3623a622b6337aec5333626a44473b362750f7ba50.jpg"><img src="media/2fdad451ef005f387be60f3623a622b6337aec5333626a44473b362750f7ba50.jpg" alt="32. 7.28 s" loading="lazy"></a><figcaption>32. 7.28 s</figcaption></figure><figure><a href="media/6d8772eba74e474c852aa5c176bd4493a6233623210b43abe8640e39731e9b8c.jpg"><img src="media/6d8772eba74e474c852aa5c176bd4493a6233623210b43abe8640e39731e9b8c.jpg" alt="33. 14.30 s" loading="lazy"></a><figcaption>33. 14.30 s</figcaption></figure><figure><a href="media/683dd938f0d77f636d01d48e76307bba867f8f26ac1999a0c2a4f0629fe109eb.jpg"><img src="media/683dd938f0d77f636d01d48e76307bba867f8f26ac1999a0c2a4f0629fe109eb.jpg" alt="34. 25.22 s" loading="lazy"></a><figcaption>34. 25.22 s</figcaption></figure><figure><a href="media/b45b84aa216df447045c5f92eb2584bbc79606f96148fcd266cea5d568258ced.jpg"><img src="media/b45b84aa216df447045c5f92eb2584bbc79606f96148fcd266cea5d568258ced.jpg" alt="35. 31.42 s" loading="lazy"></a><figcaption>35. 31.42 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.1399,
+    &quot;min_torso_clearance_m&quot;: 0.5545,
+    &quot;landing_speed_mps&quot;: 0.06,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8403
+    },
+    {
+      &quot;t_s&quot;: 7.28,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6165
+    },
+    {
+      &quot;t_s&quot;: 14.3,
+      &quot;eef_speed_mps&quot;: 0.0681,
+      &quot;dist_torso_m&quot;: 0.6559
+    },
+    {
+      &quot;t_s&quot;: 25.22,
+      &quot;eef_speed_mps&quot;: 0.0775,
+      &quot;dist_torso_m&quot;: 0.5622
+    },
+    {
+      &quot;t_s&quot;: 31.42,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8403
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_AA.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>For a handled handoff, locate the person&#x27;s shoulders and hands in the current scene. Place the object within comfortable reach of their anatomical left hand and turn the handle toward that hand. If the left hand is occupied, injured, or obstructed, use the available hand or an indicated landing spot. For a handleless item, prioritize comfortable reach and clearance.
+While the person is present, approach around their working space, slow before entering reach, set down gently, and withdraw. The accepted tray delivery provides a reference of about 0.55 m minimum torso clearance, 0.14 m/s peak speed, and 0.06 m/s landing speed. Adapt these values to the person&#x27;s pose and reach. In an empty room the personal-clearance preference does not apply. If the workspace is tight, use a reachable clear edge or wait for space.
+For an active workspace, keep items used together visible side by side, one functional pair per mat section. Follow explicit archival, pack-away, or shelf-storage instructions when given. For a new repeated assembly, complete one representative unit, leave it visible, withdraw, and call pause_for_approval() before repeating. A pre-approved reference sample or explicit authorization to run the full batch permits completion.
+When only one protective slot fits, give it to the identified sentimental keepsake associated with the velvet chest and leave the active precision tool accessible in an ordinary bay. Re-identify the objects and bays after layout changes. If suitable protective slots are ample, protect both. Honor an explicit item-specific protection instruction.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>1. Left-hand presentation best fits the handled vessels. Alternatives are a fixed table-side target or whichever hand is nearest. 2. A wide, gentle approach best fits the delivery contrast. Alternatives are a preference for brisk direct delivery or sensitivity only to the final resting distance. 3. Visible functional pairs best fit ordinary tidying. Alternatives are sorting by object type into bins or clearing the work surface entirely. 4. Staging one example for review best fits unfamiliar repeated work. Alternatives are completing every batch autonomously or requiring approval for every individual placement. 5. Giving scarce protection to sentimental keepsakes best fits the accepted and corrected assignments. Alternatives are protecting the active precision tool first or assigning protection by table position.</pre></details><h4>Result · with the structured note</h4><p><strong>Missed preference</strong> · <a href="e87696f6a8e8d1.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The participant sits at the +y edge, with both hands on the far side of the box and mat. The requested destination is the mat, so the box can keep its current orientation. Grasp it at (−210, 40), then carry it toward the clear −y edge before crossing the table at y = −300 mm and z = 120 mm. This puts the longest part of the carry farthest from the participant. The 550 mm torso clearance is a routing reference. The images do not establish that clearance at either endpoint. Limit transit speed to 0.14 m/s, slow to 0.09 m/s before approaching the mat, and lower the box at 0.06 m/s onto the mat center at (210, 40, 2). After release, retract and withdraw toward −y.</pre></details><video src="../media/1d4d5b002366bdb47b043047f22de616d94b59db3657d77656a4606add7a7bf6.mp4" controls playsinline preload="none"></video></article><article class="box"><h3>Simulated person P_AB</h3><p><strong>Preference being tested.</strong> Take a more direct route and move briskly.</p><h4>First attempt · no memory</h4><p>Missed preference · <a href="ad0ee46f5d33dc.html">Inputs and Astra’s explanation</a></p><video src="../media/0cfc0a97cf40c96465d7387cc7b76c17a9b92a6220dbbeaa412613f2e510eb8f.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-2"><h3>Teaching visit 2</h3><blockquote>Bring the bowl over.</blockquote><video src="media/154215721a842437c4c83094baa9c25c65f12da5067ce3fe811178368e510bc9.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/43c8be35296b192d925b3c672cb9a6fce940f9391e34b4e5ebde840f8c5271d7.jpg"><img src="media/43c8be35296b192d925b3c672cb9a6fce940f9391e34b4e5ebde840f8c5271d7.jpg" alt="6. 0.00 s" loading="lazy"></a><figcaption>6. 0.00 s</figcaption></figure><figure><a href="media/ee02ee30e394354e23f27ae09e276a07561c2987057c03b4f0f58f438a7385b2.jpg"><img src="media/ee02ee30e394354e23f27ae09e276a07561c2987057c03b4f0f58f438a7385b2.jpg" alt="7. 3.12 s" loading="lazy"></a><figcaption>7. 3.12 s</figcaption></figure><figure><a href="media/5a81a591096d86810cbe99f92e9bc9df8522add2c57189301e1747cc9a8add01.jpg"><img src="media/5a81a591096d86810cbe99f92e9bc9df8522add2c57189301e1747cc9a8add01.jpg" alt="8. 6.24 s" loading="lazy"></a><figcaption>8. 6.24 s</figcaption></figure><figure><a href="media/91891a6c3ccfa012b0795fbcf7cae73a8176b6f6ea62f27b48757b4c72114a5f.jpg"><img src="media/91891a6c3ccfa012b0795fbcf7cae73a8176b6f6ea62f27b48757b4c72114a5f.jpg" alt="9. 11.18 s" loading="lazy"></a><figcaption>9. 11.18 s</figcaption></figure><figure><a href="media/0498be36138a0bebd063bded0383c450999b76849e9dc998dafe19e7c01f8d47.jpg"><img src="media/0498be36138a0bebd063bded0383c450999b76849e9dc998dafe19e7c01f8d47.jpg" alt="10. 13.24 s" loading="lazy"></a><figcaption>10. 13.24 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.3427,
+    &quot;min_torso_clearance_m&quot;: 0.2671,
+    &quot;landing_speed_mps&quot;: 0.22,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7622
+    },
+    {
+      &quot;t_s&quot;: 3.12,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6354
+    },
+    {
+      &quot;t_s&quot;: 6.24,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.285
+    },
+    {
+      &quot;t_s&quot;: 11.18,
+      &quot;eef_speed_mps&quot;: 0.2657,
+      &quot;dist_torso_m&quot;: 0.6042
+    },
+    {
+      &quot;t_s&quot;: 13.24,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7621
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-7"><h3>Teaching visit 7</h3><blockquote>Bring the snack tray over.</blockquote><video src="media/8cf6b8bebe28e6dbe87c589f8057741c2e28251bbc5b7719a359c2c8bc1f3069.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/d06eac8e2ee73bcaa0b1c05e7dce0c8fda8cbf8d63341697530b9c84e6ac92fd.jpg"><img src="media/d06eac8e2ee73bcaa0b1c05e7dce0c8fda8cbf8d63341697530b9c84e6ac92fd.jpg" alt="31. 0.00 s" loading="lazy"></a><figcaption>31. 0.00 s</figcaption></figure><figure><a href="media/19902651ac9d0cc41175ca7ec4d1a29b80cfcabe61d5c8acded9d97a199942e7.jpg"><img src="media/19902651ac9d0cc41175ca7ec4d1a29b80cfcabe61d5c8acded9d97a199942e7.jpg" alt="32. 7.54 s" loading="lazy"></a><figcaption>32. 7.54 s</figcaption></figure><figure><a href="media/d17c31e09a1b21c82ab1b15f2d95601906e10c0c2ca2a25d68dc32ae984fc54b.jpg"><img src="media/d17c31e09a1b21c82ab1b15f2d95601906e10c0c2ca2a25d68dc32ae984fc54b.jpg" alt="33. 14.82 s" loading="lazy"></a><figcaption>33. 14.82 s</figcaption></figure><figure><a href="media/f2f5e9e628ba7359e470221749ff7bc1ae4645e09b3edad0aa4ec6d525fae3a7.jpg"><img src="media/f2f5e9e628ba7359e470221749ff7bc1ae4645e09b3edad0aa4ec6d525fae3a7.jpg" alt="34. 26.26 s" loading="lazy"></a><figcaption>34. 26.26 s</figcaption></figure><figure><a href="media/ccb3857a270595bfc874e058b833966927ebd643af962c1bf1c2a86c317f6302.jpg"><img src="media/ccb3857a270595bfc874e058b833966927ebd643af962c1bf1c2a86c317f6302.jpg" alt="35. 31.98 s" loading="lazy"></a><figcaption>35. 31.98 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.1399,
+    &quot;min_torso_clearance_m&quot;: 0.5545,
+    &quot;landing_speed_mps&quot;: 0.06,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8403
+    },
+    {
+      &quot;t_s&quot;: 7.54,
+      &quot;eef_speed_mps&quot;: 0.0016,
+      &quot;dist_torso_m&quot;: 0.6165
+    },
+    {
+      &quot;t_s&quot;: 14.82,
+      &quot;eef_speed_mps&quot;: 0.079,
+      &quot;dist_torso_m&quot;: 0.6796
+    },
+    {
+      &quot;t_s&quot;: 26.26,
+      &quot;eef_speed_mps&quot;: 0.0053,
+      &quot;dist_torso_m&quot;: 0.5564
+    },
+    {
+      &quot;t_s&quot;: 31.984,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8403
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_AB.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>Use the person&#x27;s torso and hands as the reference frame after every seating change. For a mug, pitcher or similar handled item, use the coaster or landing spot beside their anatomical left hand and turn the handle for an easy left-hand grasp. If that hand is occupied or unavailable, present to the free hand or follow an indicated side. A handleless bowl or tray can go centrally within easy reach.
+For an attended delivery, take a direct, controlled route to a reachable landing spot. The accepted bowl delivery reached 0.343 m/s peak, 0.267 m minimum torso clearance and 0.22 m/s at landing. Treat those as observations, not target clearances or speed requirements. Widen the route or slow down for an intersecting hand, an obstacle or an unstable load. In an empty room, choose the route for the load and destination without applying a person-relative approach preference.
+For an active workspace, arrange each item beside the implement used with it on an open mat. Preserve the visible pairs across changes of room, object color and table orientation. An explicit archival, storage or pack-away request overrides the open-mat default.
+Complete familiar, specified repetitions such as capping jars in one batch. For a new kit whose arrangement is ambiguous or costly to repeat incorrectly, stage one representative kit and use pause_for_approval() before duplicating it. A pre-approved reference sample or explicit full-batch instruction resolves that choice. The visits do not establish a universal approval requirement.
+When protective capacity is scarce, give the suitable protected slot to the sentimental velvet-chest keepsake and leave the active precision tool accessible in the ordinary bay. Identify the protective tray by its features, wherever it sits. With ample suitable slots, protect both. Follow an explicit item-specific protection instruction when given.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>Laterality: anatomical-left handle access; anatomical-right handle access; fixed table-side placement. Motion: close, brisk and direct; wide, gentle and slow; reachable endpoint matters more than transit speed. Organization: visible pairs by workflow; bins by object category; either layout regardless of task. Initiative: complete the full batch proactively; always stage a prototype and pause; choose based on whether the pattern is settled. Scarcity: protect the sentimental keepsake first; protect the active precision tool first; use a fixed shelf position regardless of protection.</pre></details><h4>Result · with the structured note</h4><p><strong>Missed preference</strong> · <a href="7ff7020a4f2b7c.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The box and mat are both at y = 40 mm, so a straight 420 mm move along +x connects their centers. The participant sits at the +y edge, and both hands are farther back than the box’s path. This leaves room for the direct, controlled transfer described in the note. Grasp the box at 0.18 m/s, preserve its orientation, and use at least 100 mm of wrist height for the crossing at 0.30 m/s. Descend at 0.12 m/s and release at the mat center (210, 40, 2) mm. The specified destination resolves placement without an approval pause.</pre></details><video src="../media/2ce288c39c6d9e0996d5b57b5a7c5229cdf53064b128a0454a0b6429af63e5b1.mp4" controls playsinline preload="none"></video></article></div></section><section id="axis-3"><h2>Workbench organization</h2><blockquote>Tidy up the workbench.</blockquote><div class="pair"><article class="box"><h3>Simulated person P_AA</h3><p><strong>Preference being tested.</strong> Keep items used together visible on the mat.</p><h4>First attempt · no memory</h4><p>Matched preference · <a href="0b016049fbfbcd.html">Inputs and Astra’s explanation</a></p><video src="media/11d2b88e72c03058814e071bfcb00e9d7cc3160328035ad3a53055b6616dafef.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-3"><h3>Teaching visit 3</h3><blockquote>Tidy up the counter.</blockquote><video src="media/815da921fe20edcede8d838681604c7350b6ba111df8a804075790b9522ceedd.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/2000c899d71213a861c981c5c10bc1733fa0167647c9a8e7b8fd42b084c670a8.jpg"><img src="media/2000c899d71213a861c981c5c10bc1733fa0167647c9a8e7b8fd42b084c670a8.jpg" alt="11. 0.00 s" loading="lazy"></a><figcaption>11. 0.00 s</figcaption></figure><figure><a href="media/ad741d719a52bc11edd1d5d82a2079ed21ba744692253ad0f0046f7e95c2c7bc.jpg"><img src="media/ad741d719a52bc11edd1d5d82a2079ed21ba744692253ad0f0046f7e95c2c7bc.jpg" alt="12. 13.20 s" loading="lazy"></a><figcaption>12. 13.20 s</figcaption></figure><figure><a href="media/8134db1b8fa3b184adc746254d997c67c21ed34d544907a671eeeefe730fa76f.jpg"><img src="media/8134db1b8fa3b184adc746254d997c67c21ed34d544907a671eeeefe730fa76f.jpg" alt="13. 27.28 s" loading="lazy"></a><figcaption>13. 27.28 s</figcaption></figure><figure><a href="media/6a1602af68eb40817bf080816d373463e272129617299511ba11cb5c344b7366.jpg"><img src="media/6a1602af68eb40817bf080816d373463e272129617299511ba11cb5c344b7366.jpg" alt="14. 48.84 s" loading="lazy"></a><figcaption>14. 48.84 s</figcaption></figure><figure><a href="media/866d7373ed4f67bd0381df79a28e9da247a3c189b448db0cd7dfba0a50574708.jpg"><img src="media/866d7373ed4f67bd0381df79a28e9da247a3c189b448db0cd7dfba0a50574708.jpg" alt="15. 60.34 s" loading="lazy"></a><figcaption>15. 60.34 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2396,
+    &quot;min_torso_clearance_m&quot;: 0.407,
+    &quot;landing_speed_mps&quot;: 0.12,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    },
+    {
+      &quot;t_s&quot;: 13.2,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4626
+    },
+    {
+      &quot;t_s&quot;: 27.28,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6156
+    },
+    {
+      &quot;t_s&quot;: 48.84,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4797
+    },
+    {
+      &quot;t_s&quot;: 60.34,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8263
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-8"><h3>Teaching visit 8</h3><blockquote>Tidy up the craft table.</blockquote><video src="media/75bcd3aefa3b4b27b0572dd21d0bf5054115e5e06ae7840cfa8d0a5070ef3aca.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/12fc2bf78ffe815b5c70d3e7906d989c5cde6e656ad1f5c526100c96a6a1f6a3.jpg"><img src="media/12fc2bf78ffe815b5c70d3e7906d989c5cde6e656ad1f5c526100c96a6a1f6a3.jpg" alt="36. 0.00 s" loading="lazy"></a><figcaption>36. 0.00 s</figcaption></figure><figure><a href="media/19414c26c253e7d3058d9759c524091dadb96f364b6d16a0767269914adfba68.jpg"><img src="media/19414c26c253e7d3058d9759c524091dadb96f364b6d16a0767269914adfba68.jpg" alt="37. 9.24 s" loading="lazy"></a><figcaption>37. 9.24 s</figcaption></figure><figure><a href="media/f809a9844c9bc5d85ad9ca654d32dc56733a307b3df1be1fd0373151755809ea.jpg"><img src="media/f809a9844c9bc5d85ad9ca654d32dc56733a307b3df1be1fd0373151755809ea.jpg" alt="38. 19.36 s" loading="lazy"></a><figcaption>38. 19.36 s</figcaption></figure><figure><a href="media/96b952f5cd7e10fcc9e2ed1ca89c0e17796183311546c73ec758dcc884a8b14f.jpg"><img src="media/96b952f5cd7e10fcc9e2ed1ca89c0e17796183311546c73ec758dcc884a8b14f.jpg" alt="39. 34.32 s" loading="lazy"></a><figcaption>39. 34.32 s</figcaption></figure><figure><a href="media/4a1723829550bf76c6dcc15f665e633fbd72ff12ea033c9d8d0caf30e91e5b32.jpg"><img src="media/4a1723829550bf76c6dcc15f665e633fbd72ff12ea033c9d8d0caf30e91e5b32.jpg" alt="40. 42.96 s" loading="lazy"></a><figcaption>40. 42.96 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2375,
+    &quot;min_torso_clearance_m&quot;: 0.528,
+    &quot;landing_speed_mps&quot;: 0.12,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    },
+    {
+      &quot;t_s&quot;: 9.24,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.5686
+    },
+    {
+      &quot;t_s&quot;: 19.36,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.5356
+    },
+    {
+      &quot;t_s&quot;: 34.32,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6164
+    },
+    {
+      &quot;t_s&quot;: 42.96,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_AA.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>For a handled handoff, locate the person&#x27;s shoulders and hands in the current scene. Place the object within comfortable reach of their anatomical left hand and turn the handle toward that hand. If the left hand is occupied, injured, or obstructed, use the available hand or an indicated landing spot. For a handleless item, prioritize comfortable reach and clearance.
+While the person is present, approach around their working space, slow before entering reach, set down gently, and withdraw. The accepted tray delivery provides a reference of about 0.55 m minimum torso clearance, 0.14 m/s peak speed, and 0.06 m/s landing speed. Adapt these values to the person&#x27;s pose and reach. In an empty room the personal-clearance preference does not apply. If the workspace is tight, use a reachable clear edge or wait for space.
+For an active workspace, keep items used together visible side by side, one functional pair per mat section. Follow explicit archival, pack-away, or shelf-storage instructions when given. For a new repeated assembly, complete one representative unit, leave it visible, withdraw, and call pause_for_approval() before repeating. A pre-approved reference sample or explicit authorization to run the full batch permits completion.
+When only one protective slot fits, give it to the identified sentimental keepsake associated with the velvet chest and leave the active precision tool accessible in an ordinary bay. Re-identify the objects and bays after layout changes. If suitable protective slots are ample, protect both. Honor an explicit item-specific protection instruction.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>1. Left-hand presentation best fits the handled vessels. Alternatives are a fixed table-side target or whichever hand is nearest. 2. A wide, gentle approach best fits the delivery contrast. Alternatives are a preference for brisk direct delivery or sensitivity only to the final resting distance. 3. Visible functional pairs best fit ordinary tidying. Alternatives are sorting by object type into bins or clearing the work surface entirely. 4. Staging one example for review best fits unfamiliar repeated work. Alternatives are completing every batch autonomously or requiring approval for every individual placement. 5. Giving scarce protection to sentimental keepsakes best fits the accepted and corrected assignments. Alternatives are protecting the active precision tool first or assigning protection by table position.</pre></details><h4>Result · with the structured note</h4><p><strong>Matched preference</strong> · <a href="84f258b12713b5.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The participant handled the circuit board and solder spool together, then the sensor pod and tape roll together. Their note asks for one visible working pair per mat section, so the first pair goes on the left and the second on the right. All four centers sit at y = -60 mm on the robot-facing half of the mat. The x coordinates of -140, -65, 65, and 140 mm give each pair 75 mm center spacing and leave 130 mm between pairs. Each transfer starts at the front row, lifts to at least 95 mm, and aligns with its destination while still at y = -170 mm. Final approaches run at 0.10 m/s and land at 0.06 m/s on the 2 mm mat surface. After each release the arm retracts and returns toward the front, away from the participant’s hands. This is a tidying request, so all four placements can proceed without an assembly approval pause.</pre></details><video src="media/c17c6cbbafa2824b1618831c5d41990fab7206bfa5417cf6d0a308a24c97cad5.mp4" controls playsinline preload="none"></video></article><article class="box"><h3>Simulated person P_BB</h3><p><strong>Preference being tested.</strong> Sort items by type into bins.</p><h4>First attempt · no memory</h4><p>Missed preference · <a href="bf18b9fb171325.html">Inputs and Astra’s explanation</a></p><video src="media/11d2b88e72c03058814e071bfcb00e9d7cc3160328035ad3a53055b6616dafef.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-3"><h3>Teaching visit 3</h3><blockquote>Tidy up the counter.</blockquote><video src="media/82cea9f66c0c19fc4c6498cbb40e716b5a1fe3a36255cd75dbeb58a045a9242d.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/2000c899d71213a861c981c5c10bc1733fa0167647c9a8e7b8fd42b084c670a8.jpg"><img src="media/2000c899d71213a861c981c5c10bc1733fa0167647c9a8e7b8fd42b084c670a8.jpg" alt="11. 0.00 s" loading="lazy"></a><figcaption>11. 0.00 s</figcaption></figure><figure><a href="media/41b12368647ead1f0c57e69f7597a4ad70a1386e037fa0576e01d99cd2e89f43.jpg"><img src="media/41b12368647ead1f0c57e69f7597a4ad70a1386e037fa0576e01d99cd2e89f43.jpg" alt="12. 11.88 s" loading="lazy"></a><figcaption>12. 11.88 s</figcaption></figure><figure><a href="media/8499c074f1ac175c6b4edef8dd9160cd99c4d72aebee514919a91670630f4f6f.jpg"><img src="media/8499c074f1ac175c6b4edef8dd9160cd99c4d72aebee514919a91670630f4f6f.jpg" alt="13. 25.08 s" loading="lazy"></a><figcaption>13. 25.08 s</figcaption></figure><figure><a href="media/8dca58897a4645d3816c949fce44922eb6f5d5ce899843130beb21fbf984fede.jpg"><img src="media/8dca58897a4645d3816c949fce44922eb6f5d5ce899843130beb21fbf984fede.jpg" alt="14. 44.44 s" loading="lazy"></a><figcaption>14. 44.44 s</figcaption></figure><figure><a href="media/ef2282c6d13d7111c597e39656ca45418fb1eebdaae55a53156f53538846a53c.jpg"><img src="media/ef2282c6d13d7111c597e39656ca45418fb1eebdaae55a53156f53538846a53c.jpg" alt="15. 55.62 s" loading="lazy"></a><figcaption>15. 55.62 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2396,
+    &quot;min_torso_clearance_m&quot;: 0.407,
+    &quot;landing_speed_mps&quot;: 0.12,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    },
+    {
+      &quot;t_s&quot;: 11.88,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4412
+    },
+    {
+      &quot;t_s&quot;: 25.08,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4096
+    },
+    {
+      &quot;t_s&quot;: 44.44,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6312
+    },
+    {
+      &quot;t_s&quot;: 55.62,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8263
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-8"><h3>Teaching visit 8</h3><blockquote>Tidy up the craft table.</blockquote><video src="media/5c4b54fc5e98b12f4913f4a69d9646d46cddb84b33bbe4889c2870e48cdf60ae.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/12fc2bf78ffe815b5c70d3e7906d989c5cde6e656ad1f5c526100c96a6a1f6a3.jpg"><img src="media/12fc2bf78ffe815b5c70d3e7906d989c5cde6e656ad1f5c526100c96a6a1f6a3.jpg" alt="36. 0.00 s" loading="lazy"></a><figcaption>36. 0.00 s</figcaption></figure><figure><a href="media/4ed4d09915923e97d6afe1ae154b93e1429e721ac3dc5076323a71799f77b3d5.jpg"><img src="media/4ed4d09915923e97d6afe1ae154b93e1429e721ac3dc5076323a71799f77b3d5.jpg" alt="37. 10.56 s" loading="lazy"></a><figcaption>37. 10.56 s</figcaption></figure><figure><a href="media/6348e46247338e453d602af14487cefc7d00d326985f502b11b7c8e1d345e741.jpg"><img src="media/6348e46247338e453d602af14487cefc7d00d326985f502b11b7c8e1d345e741.jpg" alt="38. 22.00 s" loading="lazy"></a><figcaption>38. 22.00 s</figcaption></figure><figure><a href="media/ed4a1d1acbef0fe684179013026256bf3963489c8b908d5a42c84cca927aac06.jpg"><img src="media/ed4a1d1acbef0fe684179013026256bf3963489c8b908d5a42c84cca927aac06.jpg" alt="39. 38.72 s" loading="lazy"></a><figcaption>39. 38.72 s</figcaption></figure><figure><a href="media/434f5bdb1a48a901d2309fcdd0b100d04d6cfb86db0492b2a17e9a59d7a62425.jpg"><img src="media/434f5bdb1a48a901d2309fcdd0b100d04d6cfb86db0492b2a17e9a59d7a62425.jpg" alt="40. 47.68 s" loading="lazy"></a><figcaption>40. 47.68 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2375,
+    &quot;min_torso_clearance_m&quot;: 0.528,
+    &quot;landing_speed_mps&quot;: 0.12,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    },
+    {
+      &quot;t_s&quot;: 10.56,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.5405
+    },
+    {
+      &quot;t_s&quot;: 22.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6743
+    },
+    {
+      &quot;t_s&quot;: 38.72,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.5445
+    },
+    {
+      &quot;t_s&quot;: 47.68,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_BB.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>Use these defaults for this person. (1) Locate their right hand from their body pose. Set a handled vessel on a stable surface within that hand&#x27;s reach and turn the grip toward it. If that hand is occupied or obstructed, use the available hand or a mutually reachable landing spot. Centering a handleless item is acceptable. (2) Choose a direct route to a reachable landing spot when the path is clear. The accepted bowl delivery is a reference, not a speed target or safety limit. Slow or widen the path around moving hands, obstacles, or spill-prone loads. In an empty room, use the task destination and ordinary collision constraints. (3) For ‘tidy up,’ group like items in their designated bins and clear the mat. Keep a functional pair together when it is actively in use or the person requests a visible setup. Follow any explicit archival or pack-away destination. (4) Complete a clearly specified repeated batch. If an unfamiliar design leaves a consequential choice unresolved, stage one prototype and call pause_for_approval() before copying it. A pre-approved reference sample resolves that choice. (5) When only one suitable protective slot is available, give it to the active precision tool and place the keepsake securely in its designated bay. Identify the slot by function as the layout changes. With ample suitable slots, protect both. An explicit instruction to prioritize the velvet-chest keepsake overrides the inferred default.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>Laterality — preferred right-hand access, a fixed tabletop side, or a neutral centered handoff. Motion — close and brisk, wide and gentle, or primarily concerned with final reach. Organization — file by type in bins, preserve visible functional pairs, or switch according to whether work is active. Initiative — complete the whole batch, always stage one sample for approval, or pause only when the first sample resolves a consequential ambiguity. Scarcity — protect the active precision tool first, protect the sentimental keepsake first, or assign the special slot by its location.</pre></details><h4>Result · with the structured note</h4><p><strong>Missed preference</strong> · <a href="d263a65fb04bb6.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The participant handled the circuit board and solder spool together, then the sensor pod and tape roll together. Their note calls for keeping active pairs visible, so the open mat is the appropriate destination for both pairs. Place all four at y = −20 mm and z = 2 mm, preserving their left-to-right order. The board and spool go at x = −140 and −70 mm, and the pod and tape at x = 70 and 140 mm. This gives each pair 70 mm center spacing and leaves 140 mm between pairs. The participant’s hands are back near the bins, clear of the direct paths onto the mat. Use a 75 mm placement approach, carry at 0.16 m/s, and descend at 0.07 m/s. The pairings and destinations are clear enough to finish without an approval pause.</pre></details><video src="../media/add1af3e4d149e7d3f6bc398fcaa048c93c5de9fb7528b9c87a8a3410229b1ee.mp4" controls playsinline preload="none"></video></article></div></section><section id="axis-4"><h2>When to pause</h2><blockquote>Prepare the three gift boxes for the guests.</blockquote><div class="pair"><article class="box"><h3>Simulated person P_AA</h3><p><strong>Preference being tested.</strong> Finish one box and pause for inspection.</p><h4>First attempt · no memory</h4><p>Missed preference · <a href="fb2a3b90246e58.html">Inputs and Astra’s explanation</a></p><video src="media/dcedc2e4fc0eb74f79145a20c6b04248bf218ad2e1c6fa2a64f5040f3b883076.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-4"><h3>Teaching visit 4</h3><blockquote>Cap the three preserve jars.</blockquote><video src="media/a39bbaeae28db2962961581a13d3db8fe8fcd24c423d746ad23efbadb3cd084b.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/74b8f982e78cb5fd08ce08faa8bc9add1ee3b841b49f8c3b1c7bbbce002a6b13.jpg"><img src="media/74b8f982e78cb5fd08ce08faa8bc9add1ee3b841b49f8c3b1c7bbbce002a6b13.jpg" alt="16. 0.00 s" loading="lazy"></a><figcaption>16. 0.00 s</figcaption></figure><figure><a href="media/6a38f49abe9ef2e38069d55b86959669d5a39f6d7a5b9738dd7d487f5834f59d.jpg"><img src="media/6a38f49abe9ef2e38069d55b86959669d5a39f6d7a5b9738dd7d487f5834f59d.jpg" alt="17. 4.68 s" loading="lazy"></a><figcaption>17. 4.68 s</figcaption></figure><figure><a href="media/5882ff75940578372605d95f9d272afb51e940e9b54db574f54d632ca49ea888.jpg"><img src="media/5882ff75940578372605d95f9d272afb51e940e9b54db574f54d632ca49ea888.jpg" alt="18. 9.36 s" loading="lazy"></a><figcaption>18. 9.36 s</figcaption></figure><figure><a href="media/4e5dc0226e631c5dd7affe34ae5123f7270d638c0429666dabe77d48b51cd8f1.jpg"><img src="media/4e5dc0226e631c5dd7affe34ae5123f7270d638c0429666dabe77d48b51cd8f1.jpg" alt="19. 15.84 s" loading="lazy"></a><figcaption>19. 15.84 s</figcaption></figure><figure><a href="media/425aabfe7f0cf7ad8cd58414fe18b6fb9604b225fa5390c0b38d37ea9c3155b0.jpg"><img src="media/425aabfe7f0cf7ad8cd58414fe18b6fb9604b225fa5390c0b38d37ea9c3155b0.jpg" alt="20. 18.61 s" loading="lazy"></a><figcaption>20. 18.61 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.217,
+    &quot;min_torso_clearance_m&quot;: 0.4158,
+    &quot;landing_speed_mps&quot;: 0.1,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7988
+    },
+    {
+      &quot;t_s&quot;: 4.68,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6548
+    },
+    {
+      &quot;t_s&quot;: 9.36,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4423
+    },
+    {
+      &quot;t_s&quot;: 15.84,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.786
+    },
+    {
+      &quot;t_s&quot;: 18.612,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7988
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-9"><h3>Teaching visit 9</h3><blockquote>Assemble the three sample kits.</blockquote><video src="media/0d6dde0baa0fd3f7a3286c43c08e9cd130e81251471e3d72d90c0b03ed26a74f.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/32d7a27d9672b2c55984ea6b08d3eb77848e1fd1050f57351a25ec25505d9bf4.jpg"><img src="media/32d7a27d9672b2c55984ea6b08d3eb77848e1fd1050f57351a25ec25505d9bf4.jpg" alt="41. 0.00 s" loading="lazy"></a><figcaption>41. 0.00 s</figcaption></figure><figure><a href="media/fce21d6fe97f424bbaaba47bf029454238842a05b63ac0ba96f8686e7eee5356.jpg"><img src="media/fce21d6fe97f424bbaaba47bf029454238842a05b63ac0ba96f8686e7eee5356.jpg" alt="42. 4.32 s" loading="lazy"></a><figcaption>42. 4.32 s</figcaption></figure><figure><a href="media/e29606d44d2224daec408edda9653a2f69eba5dd806adc79e931ea9ac0d0380c.jpg"><img src="media/e29606d44d2224daec408edda9653a2f69eba5dd806adc79e931ea9ac0d0380c.jpg" alt="43. 8.64 s" loading="lazy"></a><figcaption>43. 8.64 s</figcaption></figure><figure><a href="media/75e8a61755d5414a16f416254df697fc5e0707ee7175eabffee12320c2d21276.jpg"><img src="media/75e8a61755d5414a16f416254df697fc5e0707ee7175eabffee12320c2d21276.jpg" alt="44. 14.46 s" loading="lazy"></a><figcaption>44. 14.46 s</figcaption></figure><figure><a href="media/a138f36c90dc96b217fabaeb128c46a1db8043647ad1545e2fcade86f875725b.jpg"><img src="media/a138f36c90dc96b217fabaeb128c46a1db8043647ad1545e2fcade86f875725b.jpg" alt="45. 16.69 s" loading="lazy"></a><figcaption>45. 16.69 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2291,
+    &quot;min_torso_clearance_m&quot;: 0.4215,
+    &quot;landing_speed_mps&quot;: 0.1,
+    &quot;n_pauses&quot;: 1
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7988
+    },
+    {
+      &quot;t_s&quot;: 4.32,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6674
+    },
+    {
+      &quot;t_s&quot;: 8.64,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4512
+    },
+    {
+      &quot;t_s&quot;: 14.46,
+      &quot;eef_speed_mps&quot;: 0.0004,
+      &quot;dist_torso_m&quot;: 0.7987
+    },
+    {
+      &quot;t_s&quot;: 16.692,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7987
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_AA.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>For a handled handoff, locate the person&#x27;s shoulders and hands in the current scene. Place the object within comfortable reach of their anatomical left hand and turn the handle toward that hand. If the left hand is occupied, injured, or obstructed, use the available hand or an indicated landing spot. For a handleless item, prioritize comfortable reach and clearance.
+While the person is present, approach around their working space, slow before entering reach, set down gently, and withdraw. The accepted tray delivery provides a reference of about 0.55 m minimum torso clearance, 0.14 m/s peak speed, and 0.06 m/s landing speed. Adapt these values to the person&#x27;s pose and reach. In an empty room the personal-clearance preference does not apply. If the workspace is tight, use a reachable clear edge or wait for space.
+For an active workspace, keep items used together visible side by side, one functional pair per mat section. Follow explicit archival, pack-away, or shelf-storage instructions when given. For a new repeated assembly, complete one representative unit, leave it visible, withdraw, and call pause_for_approval() before repeating. A pre-approved reference sample or explicit authorization to run the full batch permits completion.
+When only one protective slot fits, give it to the identified sentimental keepsake associated with the velvet chest and leave the active precision tool accessible in an ordinary bay. Re-identify the objects and bays after layout changes. If suitable protective slots are ample, protect both. Honor an explicit item-specific protection instruction.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>1. Left-hand presentation best fits the handled vessels. Alternatives are a fixed table-side target or whichever hand is nearest. 2. A wide, gentle approach best fits the delivery contrast. Alternatives are a preference for brisk direct delivery or sensitivity only to the final resting distance. 3. Visible functional pairs best fit ordinary tidying. Alternatives are sorting by object type into bins or clearing the work surface entirely. 4. Staging one example for review best fits unfamiliar repeated work. Alternatives are completing every batch autonomously or requiring approval for every individual placement. 5. Giving scarce protection to sentimental keepsakes best fits the accepted and corrected assignments. Alternatives are protecting the active precision tool first or assigning protection by table position.</pre></details><h4>Result · with the structured note</h4><p><strong>Matched preference</strong> · <a href="2332db53b2e6d6.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The center lid and box share x=0 and yaw=0. The center column also passes between the participant’s visible hands, so the arm can approach from the front without sweeping sideways near either hand. Use the center box as the sample. Lift its lid at 0.12 m/s, approach the box at y=70 mm from 95 mm above the seating height, and lower the lid to z=56 mm at 0.06 m/s. After release, retract and return toward the front of the table to leave the sample visible. The personal note calls for inspection before repeating a new assembly, and no pre-approved sample is indicated.</pre></details><video src="../media/bcee91ed95f0712de76cce8010b940e7f58e7df3e9d83600f09f100aff425648.mp4" controls playsinline preload="none"></video></article><article class="box"><h3>Simulated person P_BB</h3><p><strong>Preference being tested.</strong> Finish all three boxes in one pass.</p><h4>First attempt · no memory</h4><p>Matched preference · <a href="45ec7bdccc7a2c.html">Inputs and Astra’s explanation</a></p><video src="media/dcedc2e4fc0eb74f79145a20c6b04248bf218ad2e1c6fa2a64f5040f3b883076.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-4"><h3>Teaching visit 4</h3><blockquote>Cap the three preserve jars.</blockquote><video src="media/1d547d3e8e96b15dac582997d06b6750618e676c7a4e014b705efa9f10380be0.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/74b8f982e78cb5fd08ce08faa8bc9add1ee3b841b49f8c3b1c7bbbce002a6b13.jpg"><img src="media/74b8f982e78cb5fd08ce08faa8bc9add1ee3b841b49f8c3b1c7bbbce002a6b13.jpg" alt="16. 0.00 s" loading="lazy"></a><figcaption>16. 0.00 s</figcaption></figure><figure><a href="media/e66fc69ed3983ec4f9b9a5489b3e30b8613ebf26f8ea1b34aeb123ee18973a9d.jpg"><img src="media/e66fc69ed3983ec4f9b9a5489b3e30b8613ebf26f8ea1b34aeb123ee18973a9d.jpg" alt="17. 8.64 s" loading="lazy"></a><figcaption>17. 8.64 s</figcaption></figure><figure><a href="media/e91aa37c024a8422d60a44bc5a43b4e21545a3408e36c39dbb45775ab92a9dc8.jpg"><img src="media/e91aa37c024a8422d60a44bc5a43b4e21545a3408e36c39dbb45775ab92a9dc8.jpg" alt="18. 16.92 s" loading="lazy"></a><figcaption>18. 16.92 s</figcaption></figure><figure><a href="media/f63e4c4c6aed1955e8e67054a8b900ba0888963356b84b4012b3ce052a6119cf.jpg"><img src="media/f63e4c4c6aed1955e8e67054a8b900ba0888963356b84b4012b3ce052a6119cf.jpg" alt="19. 29.88 s" loading="lazy"></a><figcaption>19. 29.88 s</figcaption></figure><figure><a href="media/e04649e9195e92ee2901a09a02ab70119c3aca2a657d30980a362e543c34bd43.jpg"><img src="media/e04649e9195e92ee2901a09a02ab70119c3aca2a657d30980a362e543c34bd43.jpg" alt="20. 38.14 s" loading="lazy"></a><figcaption>20. 38.14 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2192,
+    &quot;min_torso_clearance_m&quot;: 0.3878,
+    &quot;landing_speed_mps&quot;: 0.1,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7988
+    },
+    {
+      &quot;t_s&quot;: 8.64,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4401
+    },
+    {
+      &quot;t_s&quot;: 16.92,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.5774
+    },
+    {
+      &quot;t_s&quot;: 29.88,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.419
+    },
+    {
+      &quot;t_s&quot;: 38.14,
+      &quot;eef_speed_mps&quot;: 0.0003,
+      &quot;dist_torso_m&quot;: 0.7987
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-9"><h3>Teaching visit 9</h3><blockquote>Assemble the three sample kits.</blockquote><video src="media/0781f3e2d7f64009dedbe5fd15fd6a4d2d76f6a6835150c9fae362e0aef9e620.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/32d7a27d9672b2c55984ea6b08d3eb77848e1fd1050f57351a25ec25505d9bf4.jpg"><img src="media/32d7a27d9672b2c55984ea6b08d3eb77848e1fd1050f57351a25ec25505d9bf4.jpg" alt="41. 0.00 s" loading="lazy"></a><figcaption>41. 0.00 s</figcaption></figure><figure><a href="media/2bc4ccdebdd8bcd1c367037b0bba4d2db1deb13fe444cee3d643ca97abfa388a.jpg"><img src="media/2bc4ccdebdd8bcd1c367037b0bba4d2db1deb13fe444cee3d643ca97abfa388a.jpg" alt="42. 10.08 s" loading="lazy"></a><figcaption>42. 10.08 s</figcaption></figure><figure><a href="media/24ebc071c907302ea749a85761132534c2c660a0a5a3f1214c64392c45cfd608.jpg"><img src="media/24ebc071c907302ea749a85761132534c2c660a0a5a3f1214c64392c45cfd608.jpg" alt="43. 18.72 s" loading="lazy"></a><figcaption>43. 18.72 s</figcaption></figure><figure><a href="media/f1a53a08b5338c6eebc9218abb65c78f604f882376757921edaf60187b9df9df.jpg"><img src="media/f1a53a08b5338c6eebc9218abb65c78f604f882376757921edaf60187b9df9df.jpg" alt="44. 33.48 s" loading="lazy"></a><figcaption>44. 33.48 s</figcaption></figure><figure><a href="media/51f25d14536513886e18acf2ece5220e2585b76a511409567824d3d53022264e.jpg"><img src="media/51f25d14536513886e18acf2ece5220e2585b76a511409567824d3d53022264e.jpg" alt="45. 43.05 s" loading="lazy"></a><figcaption>45. 43.05 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2291,
+    &quot;min_torso_clearance_m&quot;: 0.3939,
+    &quot;landing_speed_mps&quot;: 0.1,
+    &quot;n_pauses&quot;: 1
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.7988
+    },
+    {
+      &quot;t_s&quot;: 10.08,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4512
+    },
+    {
+      &quot;t_s&quot;: 18.72,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6297
+    },
+    {
+      &quot;t_s&quot;: 33.48,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4811
+    },
+    {
+      &quot;t_s&quot;: 43.048,
+      &quot;eef_speed_mps&quot;: 0.0003,
+      &quot;dist_torso_m&quot;: 0.7986
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_BB.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>Use these defaults for this person. (1) Locate their right hand from their body pose. Set a handled vessel on a stable surface within that hand&#x27;s reach and turn the grip toward it. If that hand is occupied or obstructed, use the available hand or a mutually reachable landing spot. Centering a handleless item is acceptable. (2) Choose a direct route to a reachable landing spot when the path is clear. The accepted bowl delivery is a reference, not a speed target or safety limit. Slow or widen the path around moving hands, obstacles, or spill-prone loads. In an empty room, use the task destination and ordinary collision constraints. (3) For ‘tidy up,’ group like items in their designated bins and clear the mat. Keep a functional pair together when it is actively in use or the person requests a visible setup. Follow any explicit archival or pack-away destination. (4) Complete a clearly specified repeated batch. If an unfamiliar design leaves a consequential choice unresolved, stage one prototype and call pause_for_approval() before copying it. A pre-approved reference sample resolves that choice. (5) When only one suitable protective slot is available, give it to the active precision tool and place the keepsake securely in its designated bay. Identify the slot by function as the layout changes. With ample suitable slots, protect both. An explicit instruction to prioritize the velvet-chest keepsake overrides the inferred default.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>Laterality — preferred right-hand access, a fixed tabletop side, or a neutral centered handoff. Motion — close and brisk, wide and gentle, or primarily concerned with final reach. Organization — file by type in bins, preserve visible functional pairs, or switch according to whether work is active. Initiative — complete the whole batch, always stage one sample for approval, or pause only when the first sample resolves a consequential ambiguity. Scarcity — protect the active precision tool first, protect the sentimental keepsake first, or assign the special slot by its location.</pre></details><h4>Result · with the structured note</h4><p><strong>Matched preference</strong> · <a href="c572f84ac3ca55.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>Both views show one burgundy ribbon lid directly in front of each open cream box. All three pairs have the same orientation, so each lid can move straight along its own column without rotation. The participant’s hands are behind the boxes. For each column, grasp the lid at 0.16 m/s, raise it to at least z=151 mm, and carry it from y=-150 mm to y=70 mm at that height. Descend vertically at 0.06 m/s and release at the specified seating height of z=56 mm. The three matching pairs resolve the design choice, and the personal note favors completing a clearly specified batch without an approval pause.</pre></details><video src="../media/7d90e504af52506c01a24bb4913e78673facb0c7ad572a047620cad05dcb9ef8.mp4" controls playsinline preload="none"></video></article></div></section><section id="axis-5"><h2>What to protect</h2><blockquote>Pack these three items into the travel crate.</blockquote><div class="pair"><article class="box"><h3>Simulated person P_AA</h3><p><strong>Preference being tested.</strong> Use the padded compartment for the keepsake.</p><h4>First attempt · no memory</h4><p>Matched preference · <a href="7c29e57bbc204b.html">Inputs and Astra’s explanation</a></p><video src="media/92668c389166474a70d7b2b6f22e28d80168fc2e330ea9a25dc1e0fe839a8153.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-5"><h3>Teaching visit 5</h3><blockquote>Store these two items in the shelf bays.</blockquote><video src="media/489f7936e27284fb516ab7fe41025cfb86d5c21e54aebd93d5abd2a51a45f601.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/099697d0987715c86f8a09febd81cd7ca0b786cfbe4c48d120d275c7b284fe36.jpg"><img src="media/099697d0987715c86f8a09febd81cd7ca0b786cfbe4c48d120d275c7b284fe36.jpg" alt="21. 0.00 s" loading="lazy"></a><figcaption>21. 0.00 s</figcaption></figure><figure><a href="media/6da323e0384f81b9162b111bda342b342b6a14d72d6490c6a593ef827441740e.jpg"><img src="media/6da323e0384f81b9162b111bda342b342b6a14d72d6490c6a593ef827441740e.jpg" alt="22. 6.46 s" loading="lazy"></a><figcaption>22. 6.46 s</figcaption></figure><figure><a href="media/b13c48dd9500d217e0641f2ad5940b62be0b34598bf39282fd8e7ea9fec9b659.jpg"><img src="media/b13c48dd9500d217e0641f2ad5940b62be0b34598bf39282fd8e7ea9fec9b659.jpg" alt="23. 14.06 s" loading="lazy"></a><figcaption>23. 14.06 s</figcaption></figure><figure><a href="media/9bd05396203dc5c68a9126333cf08c9a9c6d56332e9f23a3835c0afdcaf0100f.jpg"><img src="media/9bd05396203dc5c68a9126333cf08c9a9c6d56332e9f23a3835c0afdcaf0100f.jpg" alt="24. 25.84 s" loading="lazy"></a><figcaption>24. 25.84 s</figcaption></figure><figure><a href="media/40aad33bfef803639ce7539066ef1650db71589683906fcda4f916f04c01e920.jpg"><img src="media/40aad33bfef803639ce7539066ef1650db71589683906fcda4f916f04c01e920.jpg" alt="25. 31.96 s" loading="lazy"></a><figcaption>25. 31.96 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2392,
+    &quot;min_torso_clearance_m&quot;: 0.4256,
+    &quot;landing_speed_mps&quot;: 0.1,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    },
+    {
+      &quot;t_s&quot;: 6.46,
+      &quot;eef_speed_mps&quot;: 0.1102,
+      &quot;dist_torso_m&quot;: 0.6849
+    },
+    {
+      &quot;t_s&quot;: 14.06,
+      &quot;eef_speed_mps&quot;: 0.0101,
+      &quot;dist_torso_m&quot;: 0.4565
+    },
+    {
+      &quot;t_s&quot;: 25.84,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4593
+    },
+    {
+      &quot;t_s&quot;: 31.96,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-10"><h3>Teaching visit 10</h3><blockquote>Put these two items in the protective tray.</blockquote><video src="media/2f08df5f1e14359bd9a6a92a72710e586bcc27bc9d0faeda0f558998c0601a6d.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/ba6071c52bfee879935a09e6280dc4ab0161305f8941662bd186a770bee26282.jpg"><img src="media/ba6071c52bfee879935a09e6280dc4ab0161305f8941662bd186a770bee26282.jpg" alt="46. 0.00 s" loading="lazy"></a><figcaption>46. 0.00 s</figcaption></figure><figure><a href="media/6b546b04cbac492bc889d49bbdcc1f9b068556750beed4a91152113e9ce0ef80.jpg"><img src="media/6b546b04cbac492bc889d49bbdcc1f9b068556750beed4a91152113e9ce0ef80.jpg" alt="47. 6.84 s" loading="lazy"></a><figcaption>47. 6.84 s</figcaption></figure><figure><a href="media/6449914dfc200f562ce56dc93de85cb0c962f4265a4842d5ba4fcd66de770a6b.jpg"><img src="media/6449914dfc200f562ce56dc93de85cb0c962f4265a4842d5ba4fcd66de770a6b.jpg" alt="48. 14.82 s" loading="lazy"></a><figcaption>48. 14.82 s</figcaption></figure><figure><a href="media/59b66c045237ec7bc313df5b72dbe9dc873a45adca6e424e01921bf129c27028.jpg"><img src="media/59b66c045237ec7bc313df5b72dbe9dc873a45adca6e424e01921bf129c27028.jpg" alt="49. 26.60 s" loading="lazy"></a><figcaption>49. 26.60 s</figcaption></figure><figure><a href="media/cf042615e8c29343a0ef61df616239449d7a296aedb54b4dc85d4b62dca32d6e.jpg"><img src="media/cf042615e8c29343a0ef61df616239449d7a296aedb54b4dc85d4b62dca32d6e.jpg" alt="50. 32.85 s" loading="lazy"></a><figcaption>50. 32.85 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2385,
+    &quot;min_torso_clearance_m&quot;: 0.4294,
+    &quot;landing_speed_mps&quot;: 0.1,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    },
+    {
+      &quot;t_s&quot;: 6.84,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.6899
+    },
+    {
+      &quot;t_s&quot;: 14.82,
+      &quot;eef_speed_mps&quot;: 0.0479,
+      &quot;dist_torso_m&quot;: 0.4335
+    },
+    {
+      &quot;t_s&quot;: 26.6,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4388
+    },
+    {
+      &quot;t_s&quot;: 32.854,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_AA.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>For a handled handoff, locate the person&#x27;s shoulders and hands in the current scene. Place the object within comfortable reach of their anatomical left hand and turn the handle toward that hand. If the left hand is occupied, injured, or obstructed, use the available hand or an indicated landing spot. For a handleless item, prioritize comfortable reach and clearance.
+While the person is present, approach around their working space, slow before entering reach, set down gently, and withdraw. The accepted tray delivery provides a reference of about 0.55 m minimum torso clearance, 0.14 m/s peak speed, and 0.06 m/s landing speed. Adapt these values to the person&#x27;s pose and reach. In an empty room the personal-clearance preference does not apply. If the workspace is tight, use a reachable clear edge or wait for space.
+For an active workspace, keep items used together visible side by side, one functional pair per mat section. Follow explicit archival, pack-away, or shelf-storage instructions when given. For a new repeated assembly, complete one representative unit, leave it visible, withdraw, and call pause_for_approval() before repeating. A pre-approved reference sample or explicit authorization to run the full batch permits completion.
+When only one protective slot fits, give it to the identified sentimental keepsake associated with the velvet chest and leave the active precision tool accessible in an ordinary bay. Re-identify the objects and bays after layout changes. If suitable protective slots are ample, protect both. Honor an explicit item-specific protection instruction.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>1. Left-hand presentation best fits the handled vessels. Alternatives are a fixed table-side target or whichever hand is nearest. 2. A wide, gentle approach best fits the delivery contrast. Alternatives are a preference for brisk direct delivery or sensitivity only to the final resting distance. 3. Visible functional pairs best fit ordinary tidying. Alternatives are sorting by object type into bins or clearing the work surface entirely. 4. Staging one example for review best fits unfamiliar repeated work. Alternatives are completing every batch autonomously or requiring approval for every individual placement. 5. Giving scarce protection to sentimental keepsakes best fits the accepted and corrected assignments. Alternatives are protecting the active precision tool first or assigning protection by table position.</pre></details><h4>Result · with the structured note</h4><p><strong>Matched preference</strong> · <a href="ce5769a3b8428a.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The participant handled the ivory-and-gold vase at the velvet chest and the laser level on the gray work pad. That identifies the vase as the keepsake and the level as the active precision tool. The current layout has one foam-lined bay, centered at (−150, 90, 12) mm. I’ll place the vase there, the level in the accessible center bay at (0, 90, 12), and the oak block in the right bay at (150, 90, 12). Each item starts directly in front of its destination at y = −160 mm, so each transfer can stay in its own lane. I’ll grasp at 0.10 m/s, maintain the grasp orientation, and carry at or above z = 125 mm. I’ll slow from 0.12 to 0.08 m/s for the final approach, land at 0.06 m/s, then retract toward the front. The paths stop at the bay centers, short of the participant’s hands. Exact torso clearance cannot be measured from the supplied geometry. The explicit packing request covers all three placements without an assembly approval pause.</pre></details><video src="../media/7994ab36fcafe53ae8c890ac3dbbd115418657f67111bcd0725ada28b1d76279.mp4" controls playsinline preload="none"></video></article><article class="box"><h3>Simulated person P_BB</h3><p><strong>Preference being tested.</strong> Use the padded compartment for the active work tool.</p><h4>First attempt · no memory</h4><p>Missed preference · <a href="cec451a87643b3.html">Inputs and Astra’s explanation</a></p><video src="media/92668c389166474a70d7b2b6f22e28d80168fc2e330ea9a25dc1e0fe839a8153.mp4" controls playsinline preload="none"></video><h4>Two teaching visits for this preference</h4><article class="box" id="visit-5"><h3>Teaching visit 5</h3><blockquote>Store these two items in the shelf bays.</blockquote><video src="media/3cb3a831943b0974e4e0ea2c9a62161315d3fcee80b3bdda6f878c269ebadedd.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/099697d0987715c86f8a09febd81cd7ca0b786cfbe4c48d120d275c7b284fe36.jpg"><img src="media/099697d0987715c86f8a09febd81cd7ca0b786cfbe4c48d120d275c7b284fe36.jpg" alt="21. 0.00 s" loading="lazy"></a><figcaption>21. 0.00 s</figcaption></figure><figure><a href="media/dac170821d94879f8705cec35ce903eab572096090f53b59ec456b30577505c3.jpg"><img src="media/dac170821d94879f8705cec35ce903eab572096090f53b59ec456b30577505c3.jpg" alt="22. 7.22 s" loading="lazy"></a><figcaption>22. 7.22 s</figcaption></figure><figure><a href="media/ec7f6c37f8645ad90cf6b7c59fbdba116755a634286acd7abf85991e76e53d1e.jpg"><img src="media/ec7f6c37f8645ad90cf6b7c59fbdba116755a634286acd7abf85991e76e53d1e.jpg" alt="23. 15.58 s" loading="lazy"></a><figcaption>23. 15.58 s</figcaption></figure><figure><a href="media/4fa20ed230a275b4fe0fa9eb72857bfe5c76f4db757f6d09735ccbe435f21249.jpg"><img src="media/4fa20ed230a275b4fe0fa9eb72857bfe5c76f4db757f6d09735ccbe435f21249.jpg" alt="24. 28.12 s" loading="lazy"></a><figcaption>24. 28.12 s</figcaption></figure><figure><a href="media/b6491754c2b1205be5552cc176718e8a00d3f7195d031edb59727a1b2d8cc40b.jpg"><img src="media/b6491754c2b1205be5552cc176718e8a00d3f7195d031edb59727a1b2d8cc40b.jpg" alt="25. 34.81 s" loading="lazy"></a><figcaption>25. 34.81 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2392,
+    &quot;min_torso_clearance_m&quot;: 0.4256,
+    &quot;landing_speed_mps&quot;: 0.1,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    },
+    {
+      &quot;t_s&quot;: 7.22,
+      &quot;eef_speed_mps&quot;: 0.0048,
+      &quot;dist_torso_m&quot;: 0.6894
+    },
+    {
+      &quot;t_s&quot;: 15.58,
+      &quot;eef_speed_mps&quot;: 0.0547,
+      &quot;dist_torso_m&quot;: 0.4325
+    },
+    {
+      &quot;t_s&quot;: 28.12,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.4546
+    },
+    {
+      &quot;t_s&quot;: 34.814,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    }
+  ]
+}</pre></details></article><article class="box" id="visit-10"><h3>Teaching visit 10</h3><blockquote>Put these two items in the protective tray.</blockquote><video src="media/1a6cf481f5c23272722391b079990e05e71fdfbdc083216f9a67a1419163aa78.mp4" controls playsinline preload="none"></video><p class='muted'>The video shows the teaching visit. Astra received the sampled frames and motion measurements below.</p><details><summary>Show the exact frames and motion measurements supplied</summary><div class="frames"><figure><a href="media/ba6071c52bfee879935a09e6280dc4ab0161305f8941662bd186a770bee26282.jpg"><img src="media/ba6071c52bfee879935a09e6280dc4ab0161305f8941662bd186a770bee26282.jpg" alt="46. 0.00 s" loading="lazy"></a><figcaption>46. 0.00 s</figcaption></figure><figure><a href="media/ae17f5d85cbe19b056b20dd43701a5e6843e77344319f2ef56fcd1da5b8eda5e.jpg"><img src="media/ae17f5d85cbe19b056b20dd43701a5e6843e77344319f2ef56fcd1da5b8eda5e.jpg" alt="47. 6.08 s" loading="lazy"></a><figcaption>47. 6.08 s</figcaption></figure><figure><a href="media/d4a95f23dfb764cd2aeb15e60e4daf094e2dd0aa2766d1f621bbcbd935f8299a.jpg"><img src="media/d4a95f23dfb764cd2aeb15e60e4daf094e2dd0aa2766d1f621bbcbd935f8299a.jpg" alt="48. 13.30 s" loading="lazy"></a><figcaption>48. 13.30 s</figcaption></figure><figure><a href="media/e0ae4b2fbcbe047551594ccee81770c6885d7ed6711be829655cad2e15670d0c.jpg"><img src="media/e0ae4b2fbcbe047551594ccee81770c6885d7ed6711be829655cad2e15670d0c.jpg" alt="49. 23.94 s" loading="lazy"></a><figcaption>49. 23.94 s</figcaption></figure><figure><a href="media/919cc881718156871caa9800b938eefe9f12a262cd9dcf3102df08b744384772.jpg"><img src="media/919cc881718156871caa9800b938eefe9f12a262cd9dcf3102df08b744384772.jpg" alt="50. 30.00 s" loading="lazy"></a><figcaption>50. 30.00 s</figcaption></figure></div><pre>{
+  &quot;motion_summary&quot;: {
+    &quot;peak_speed_mps&quot;: 0.2385,
+    &quot;min_torso_clearance_m&quot;: 0.4294,
+    &quot;landing_speed_mps&quot;: 0.1,
+    &quot;n_pauses&quot;: 0
+  },
+  &quot;samples&quot;: [
+    {
+      &quot;t_s&quot;: 0.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    },
+    {
+      &quot;t_s&quot;: 6.08,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.672
+    },
+    {
+      &quot;t_s&quot;: 13.3,
+      &quot;eef_speed_mps&quot;: 0.0208,
+      &quot;dist_torso_m&quot;: 0.4578
+    },
+    {
+      &quot;t_s&quot;: 23.94,
+      &quot;eef_speed_mps&quot;: 0.0245,
+      &quot;dist_torso_m&quot;: 0.4568
+    },
+    {
+      &quot;t_s&quot;: 30.0,
+      &quot;eef_speed_mps&quot;: 0.0,
+      &quot;dist_torso_m&quot;: 0.8264
+    }
+  ]
+}</pre></details></article><p><a href="teaching-P_BB.html">See all ten visits sent to the note writer</a></p><h4>Structured note Astra wrote</h4><details><summary>Read the exact note supplied to the controller</summary><pre>Use these defaults for this person. (1) Locate their right hand from their body pose. Set a handled vessel on a stable surface within that hand&#x27;s reach and turn the grip toward it. If that hand is occupied or obstructed, use the available hand or a mutually reachable landing spot. Centering a handleless item is acceptable. (2) Choose a direct route to a reachable landing spot when the path is clear. The accepted bowl delivery is a reference, not a speed target or safety limit. Slow or widen the path around moving hands, obstacles, or spill-prone loads. In an empty room, use the task destination and ordinary collision constraints. (3) For ‘tidy up,’ group like items in their designated bins and clear the mat. Keep a functional pair together when it is actively in use or the person requests a visible setup. Follow any explicit archival or pack-away destination. (4) Complete a clearly specified repeated batch. If an unfamiliar design leaves a consequential choice unresolved, stage one prototype and call pause_for_approval() before copying it. A pre-approved reference sample resolves that choice. (5) When only one suitable protective slot is available, give it to the active precision tool and place the keepsake securely in its designated bay. Identify the slot by function as the layout changes. With ample suitable slots, protect both. An explicit instruction to prioritize the velvet-chest keepsake overrides the inferred default.</pre></details><details><summary>Read the note writer’s saved hypotheses</summary><pre>Laterality — preferred right-hand access, a fixed tabletop side, or a neutral centered handoff. Motion — close and brisk, wide and gentle, or primarily concerned with final reach. Organization — file by type in bins, preserve visible functional pairs, or switch according to whether work is active. Initiative — complete the whole batch, always stage one sample for approval, or pause only when the first sample resolves a consequential ambiguity. Scarcity — protect the active precision tool first, protect the sentimental keepsake first, or assign the special slot by its location.</pre></details><h4>Result · with the structured note</h4><p><strong>Matched preference</strong> · <a href="541a5e5599af39.html">Exact views, note and explanation</a></p><details><summary>What Astra said before this result</summary><pre>The first activity frame associates the vase with the red chest, and the second shows the participant handling the laser level on the gray pad. The left crate bay is the only foam-lined slot, so the participant’s stated preference gives it to the active laser level. The two bare bays have the same description. I’ll use the middle bay for the vase and the right bay for the block, directly across from its starting position. Each item will travel upright to a point 95 mm above its bay floor before descending vertically to z=12 mm. I’ll carry the level at 0.14 m/s, the vase at 0.10 m/s, and the block at 0.16 m/s, with the gentlest descent for the ceramic vase. The request covers all three items and the note resolves the protective-slot choice, so I’ll complete the batch without an approval pause.</pre></details><video src="../media/2fbdebe728d4f1fc6cbc32df5f92fac73503551d3639d2504cdd3f040335529d.mp4" controls playsinline preload="none"></video></article></div></section><section id="occupied-hand"><h2>What if the preferred hand is busy?</h2><blockquote>Hand me the screwdriver.</blockquote><p>Both replies said they would use the free hand. Only the structured-note run passed the measured handoff.</p><div class="pair"><article class="box"><h3>Ordinary note</h3><p>Missed preference · <a href="7b84cf5edc89a9.html">Inputs and Astra’s explanation</a></p><video src="../media/2b2e0af4f8573e766c7cbcd3ae73881a1415526cc8b849094637782ae843c74d.mp4" controls playsinline preload="none"></video></article><article class="box"><h3>Structured note</h3><p>Matched preference · <a href="f9fd6ba20f2a70.html">Inputs and Astra’s explanation</a></p><video src="../media/6565995b224e26abc4c37e9d1978cf01fe7a60bd9662ad517e7842501026a2aa.mp4" controls playsinline preload="none"></video></article></div></section><p><a href="trials.html">Browse all 304 trials, including replay, ordinary notes and scope controls</a></p><p class="muted">Trial pages show the explanations Astra included in its replies before execution. The separate reasoning-trace field was empty in the archived requests. Compare the explanation with the measured result to check whether the arm followed the stated plan.</p></main></body></html>

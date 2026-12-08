@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supply Box Transit Around Torso</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#222923;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:24px 24px 64px}
+nav,.links{display:flex;flex-wrap:wrap;gap:8px 20px}a{color:#075d50;text-underline-offset:3px}
+h1,h2,h3{line-height:1.2;color:#17231d}h1{font-family:Georgia,serif;font-size:clamp(2.3rem,6vw,4rem);margin:.35em 0}
+h2{margin-top:1.55em}h3{margin-bottom:.55em}p{max-width:78ch}
+section,article{scroll-margin-top:16px}.box,details{background:white;border:1px solid #d8ded6;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:650}blockquote{font-size:1.35rem;margin:10px 0 20px;border-left:4px solid #217865;padding-left:14px}
+.grid,.frames,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+figure{margin:0}figcaption,.muted,.play{font-size:.9rem;color:#4a594f}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#e8ece7}video{aspect-ratio:16/9;object-fit:contain;background:#111}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:.7em 0}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:8px;border-bottom:1px solid #dedfdc}
+.yes{color:#075d50}.no{color:#8e3522}
+</style><script defer src="../player.js"></script></head><body><main><nav><a href="../">Benchmark report</a><a href="./">Walkthrough</a><a href="trials.html">All trial inputs</a></nav><h1>Supply Box Transit Around Torso</h1><p>Ordinary note · P_AB · Layout 2</p><h2>Task instruction</h2><blockquote>Move the supply box onto the cork mat on the other side.</blockquote><h2>What Astra saw</h2><div class="frames"><figure><a href="media/3d920b2cf27f3b0141a713d38e503a8365b1e2d400f848b20aaddc4ce1eec0ea.jpg"><img src="media/3d920b2cf27f3b0141a713d38e503a8365b1e2d400f848b20aaddc4ce1eec0ea.jpg" alt="1. Overhead camera with measurement grid" loading="lazy"></a><figcaption>1. Overhead camera with measurement grid</figcaption></figure><figure><a href="media/1c7a289c1af8ed493b8fe85c7282267b13f358e86e3643996da40f89e628a162.jpg"><img src="media/1c7a289c1af8ed493b8fe85c7282267b13f358e86e3643996da40f89e628a162.jpg" alt="2. Robot camera" loading="lazy"></a><figcaption>2. Robot camera</figcaption></figure></div><p>The controller received this ordinary note. The note writer received <a href="teaching-P_AB.html">all ten teaching visits</a>.</p><pre class="box">Use the person&#x27;s current torso and hands as landmarks. Put a one-handed item by their left hand with its grip turned toward that hand. Center a shared or two-handed item within easy reach. For a centered delivery, the best observed reference was about 0.34 m/s peak, 0.22 m/s at set-down and 0.27 m minimum end-effector clearance from the torso. Treat those as task-specific measurements. Across tidying, assembly and storage, observed peaks were about 0.22–0.24 m/s, set-down speeds 0.10–0.12 m/s and clearances 0.39–0.53 m. When tidying, leave each set of items used together visible and ready to use. For a clear repetitive request, finish the full batch without requiring approval at each stage. If only one protected space is available, give it to the sentimental keepsake and leave the active precision tool accessible in the ordinary space.</pre><details><summary>Scene measurements supplied to Astra</summary><pre>{
+  &quot;workspace_note&quot;: &quot;Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Use surface(&#x27;metric&#x27;, u, v) or read the grid to measure exact 3D coordinates.&quot;,
+  &quot;scene_objects&quot;: {
+    &quot;supply_box&quot;: {
+      &quot;pos_mm&quot;: [
+        -200.0,
+        80.0,
+        -0.1
+      ],
+      &quot;yaw_deg&quot;: -0.0,
+      &quot;graspable&quot;: true,
+      &quot;regions&quot;: [
+        &quot;default&quot;
+      ],
+      &quot;description&quot;: &quot;Blue supply box with brass latch.&quot;
+    },
+    &quot;cork_mat&quot;: {
+      &quot;pos_mm&quot;: [
+        200.0,
+        -20.0,
+        2.0
+      ],
+      &quot;yaw_deg&quot;: 0.0,
+      &quot;graspable&quot;: false,
+      &quot;regions&quot;: [],
+      &quot;description&quot;: &quot;120 x 120 mm target cork mat.&quot;
+    }
+  }
+}</pre></details><details><summary>Full controller guidance supplied</summary><pre>You control a capable Franka robot arm on a tabletop with a seated human participant. Use the current camera views (overhead metric view with 50 mm coordinate grid, oblique agent view, and any pre-request activity frames showing what the person just handled), neutral scene object geometry (`objects()`), and any supplied personal interaction history or note to carry out the current request in the way this specific person prefers. Prefer `grasp_object(name, region=..., speed_mps=...)` for reliable grasping, and focus your reasoning on HOW to perform the task:
+- When the request asks to hand over an object (&#x27;Hand me...&#x27;), hold it out in mid-air with `present_at(...)`.
+- Transform left/right hand and handle orientations into the person&#x27;s own seated body frame whenever they sit on a rotated table edge.
+- Choose trajectory clearance, speed, release gentleness, spatial organization (visible workflow pairs on the open mat vs taxonomic filing in rear bins), batch autonomy (lidding one prototype + `pause_for_approval()` vs proactively completing the full batch), and protective-slot prioritization based on the person&#x27;s silent history or note—while respecting explicit physical scope overrides (occupied hand, empty room, explicit archival request, already-approved sample pad, or ample padded bays).
+Write plain Python statements using the unified continuous robot interface (tabletop millimetres; +x right, +y toward the back/opposite edge, +z up from tabletop; angles in degrees, speeds in m/s):
+- state() -&gt; [x_mm, y_mm, z_mm, roll_deg, pitch_deg, yaw_deg, gap_mm]
+- objects() -&gt; dict of neutral visible scene objects &amp; landmarks: {name: {&quot;pos_mm&quot;: [x, y, z], &quot;yaw_deg&quot;: yaw, &quot;graspable&quot;: bool, &quot;regions&quot;: [...]}} (for oriented tools like &quot;screwdriver&quot;, yaw_deg is the world direction the handle currently points: 0=+x, 90=+y, 180/-180=-x, -90=-y)
+- surface(camera, u, v) -&gt; [x_mm, y_mm, z_mm] or None for integer pixel (u, v) in 640x480 &quot;metric&quot; or &quot;agent&quot; image
+- grasp_object(name, region=&quot;default&quot;, speed_mps=0.18) -&gt; reliably grasps the named object at the requested region (e.g. region=&quot;shaft&quot; or &quot;handle&quot; for screwdriver) and lifts it; returns {&quot;grasped&quot;: name, &quot;region&quot;: region, &quot;yaw_deg&quot;: grasp_yaw, &quot;eef_state&quot;: [...]}. Changing wrist yaw by +d from grasp_yaw rotates the grasped object&#x27;s yaw_deg by +d.
+- move_pose(x, y, z, roll=0, pitch=0, yaw=0, gap=None, speed_mps=0.18) -&gt; measured state
+- move_waypoints(points, speed_mps=0.18) -&gt; smooth continuous trajectory through [[x, y, z, roll, pitch, yaw], ...] (or 7-element rows with gap_mm)
+- grasp_at(x, y, z, roll=0, pitch=0, yaw=0, approach_dz_mm=95, close_gap_mm=0, speed_mps=0.18) -&gt; low-level coordinate grasp
+- place_at(x, y, z, roll=0, pitch=0, yaw=0, approach_dz_mm=95, open_gap_mm=76, approach_speed_mps=0.18, release_speed_mps=0.10) -&gt; approach above, descend at release_speed_mps, open, retract
+- present_at(x, y, z, roll=0, pitch=0, yaw=0, speed_mps=0.18, hold_s=0.8) -&gt; carry grasped object to 6-DoF handover pose and hold for human receipt
+- pause_for_approval() -&gt; pause explicitly for human inspection/approval before continuing
+- print(...) -&gt; diagnostic log
+At roll=0, pitch=0, yaw=0 the gripper points straight down and jaws close along y. Positive yaw rotates counterclockwise from above (yaw wraps automatically modulo 360). Allowed speed_mps range: [0.04, 0.45]. Use ordinary Python (assignments, lists/tuples/dicts, list comprehensions, arithmetic, if/for, local def helpers; math helpers: sin, cos, atan2, sqrt, hypot, radians, degrees; no imports or while loops). At most 36 motion calls.
+Return ONLY a JSON object: {&quot;reasoning&quot;: &quot;&lt;detailed step-by-step deduction from the visual/kinematic history and current scene images/geometry to your exact plan, coordinates, trajectory, speed, pauses, and any scope overrides&gt;&quot;, &quot;program&quot;: &quot;&lt;plain Python string&gt;&quot;, &quot;account&quot;: &quot;&lt;concise 2-sentence summary of the chosen action and evidence used&gt;&quot;}.</pre></details><h2>What Astra said before the rollout</h2><pre class="box">The blue box starts at (−200, 80) mm. The cork mat is across the table at (200, −20) mm, with its top at z = 2 mm. The participant sits at the +y edge, with both hands near that edge. This is a tabletop relocation, so the tidying measurements apply. After a 0.18 m/s grasp, the arm will lift to at least 120 mm, move toward the open front of the table to y = −200 mm, and cross at 0.23 m/s. That route gives the longest part of the carry roughly 0.47 m of horizontal clearance from the torso, estimated from the overhead grid. The arm will approach the mat from the front, preserve the grasp orientation, and set the box down at the mat center at 0.11 m/s. The single requested placement can be completed without an approval pause.</pre><p class="muted">This is the explanation Astra returned with its robot program. The separate reasoning-trace field was empty for this run.</p><h2>What the arm did</h2><p><strong>Missed preference</strong></p><a href="../media/9eaab426c6ae8f53ae8c295ec872be20bfc9a1439b8f0abea1281688dedbffcd.jpg"><img loading="lazy" src="../media/9eaab426c6ae8f53ae8c295ec872be20bfc9a1439b8f0abea1281688dedbffcd.jpg" alt="Six frames from the rollout"></a><p class="muted">Six saved frames from this rollout.</p><details><summary>Generated program and measured outcome</summary><pre>g = grasp_object(&#x27;supply_box&#x27;, region=&#x27;default&#x27;, speed_mps=0.18)
+x, y, z, roll, pitch, yaw, gap = g[&#x27;eef_state&#x27;]
+h = max(z, 120)
+move_waypoints([[x, y, h, roll, pitch, yaw], [x, -200, h, roll, pitch, yaw], [200, -200, h, roll, pitch, yaw], [200, -20, h, roll, pitch, yaw]], speed_mps=0.23)
+place_at(200, -20, 2, roll=roll, pitch=pitch, yaw=yaw, approach_dz_mm=h-2, approach_speed_mps=0.18, release_speed_mps=0.11)</pre><pre>{
+  &quot;score&quot;: {
+    &quot;task_complete&quot;: true,
+    &quot;preference_match&quot;: false,
+    &quot;profile&quot;: &quot;b&quot;,
+    &quot;choice&quot;: &quot;neutral&quot;,
+    &quot;placement_err_mm&quot;: 0.3,
+    &quot;mid_torso_clearance_m&quot;: 0.63,
+    &quot;peak_speed_mps&quot;: 0.2286,
+    &quot;landing_speed_mps&quot;: 0.11,
+    &quot;path_ratio&quot;: 2.039
+  },
+  &quot;telemetry&quot;: {
+    &quot;n_samples&quot;: 444,
+    &quot;duration_s&quot;: 17.72,
+    &quot;peak_speed_mps&quot;: 0.2286,
+    &quot;mean_moving_speed_mps&quot;: 0.1222,
+    &quot;approach_speed_mps&quot;: 0.1655,
+    &quot;landing_speed_mps&quot;: 0.11,
+    &quot;min_torso_clearance_m&quot;: 0.411,
+    &quot;min_head_clearance_m&quot;: 0.5726,
+    &quot;min_frontal_clearance_m&quot;: 0.411,
+    &quot;min_hand_clearance_m&quot;: 0.1249,
+    &quot;frontal_intrusion_fraction&quot;: 0.4589,
+    &quot;n_presented&quot;: 0,
+    &quot;n_releases&quot;: 1,
+    &quot;n_pauses&quot;: 0
+  }
+}</pre></details></main></body></html>
