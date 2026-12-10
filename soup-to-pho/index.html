@@ -3,23 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vietnamese Pho — Robot Satisfying Person A's Preferences</title>
+<title>Vietnamese Pho — Pour Toppings First, Trash Leftovers, Personalize Everything</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --bd:#2b323d; --fg:#e6edf3; --mut:#919aa6; --acc:#f59e0b; --green:#3fb950; --red:#f85149; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
-  .wrap { max-width:1240px; margin:0 auto; padding:28px 20px 64px; }
-  h1 { margin:0 0 8px; font-size:28px; letter-spacing:-0.02em; }
-  .sub { color:var(--mut); margin:0 0 24px; font-size:15px; max-width:880px; }
+  .wrap { max-width:1320px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { margin:0 0 8px; font-size:27px; letter-spacing:-0.02em; }
+  .sub { color:var(--mut); margin:0 0 22px; font-size:15px; max-width:960px; }
   h2 { margin:34px 0 12px; font-size:19px; border-bottom:1px solid var(--bd); padding-bottom:8px; }
-  .hero-vid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr); gap:18px; align-items:start; }
-  @media (max-width:900px) { .hero-vid { grid-template-columns:1fr; } }
-  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:18px; }
-  .card { background:var(--card); border:1px solid var(--bd); border-radius:14px; overflow:hidden; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
   .card img, .card video { display:block; width:100%; height:auto; background:#000; }
-  .cap { padding:16px 18px; }
-  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px 16px; border-top:1px solid var(--bd); background:#11161d; }
-  .btn { background:#21262d; color:var(--fg); border:1px solid var(--bd); border-radius:8px; padding:6px 11px; font-size:13px; cursor:pointer; font-weight:600; }
+  .cap { padding:16px 18px; flex:1; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; border-top:1px solid var(--bd); background:#11161d; }
+  .btn { background:#21262d; color:var(--fg); border:1px solid var(--bd); border-radius:8px; padding:5px 10px; font-size:12.5px; cursor:pointer; font-weight:600; }
   .btn:hover { background:#30363d; }
   .btn.active { background:#b45309; border-color:#f59e0b; color:#fff; }
   .tag { display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:3px 8px; border-radius:999px; margin-bottom:6px; }
@@ -29,119 +27,125 @@
   .tag-green { background:rgba(63,185,80,.18); color:#56d364; }
   .cap h3 { margin:2px 0 8px; font-size:16.5px; }
   .cap p { margin:0 0 10px; font-size:13.5px; color:var(--mut); }
-  ol.steps { margin:8px 0 0; padding-left:20px; font-size:13.5px; color:var(--fg); }
-  ol.steps li { margin:7px 0; }
+  ol.steps { margin:8px 0 0; padding-left:20px; font-size:13.3px; color:var(--fg); }
+  ol.steps li { margin:6px 0; }
   ol.steps li span { color:var(--mut); }
-  .metric-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-  .pill { font-size:12px; padding:4px 9px; border-radius:8px; background:#0d1117; border:1px solid var(--bd); color:#d2d8e0; }
-  ul.chk { margin:8px 0 0; padding-left:18px; color:var(--mut); font-size:13.5px; }
-  ul.chk li { margin:3px 0; }
+  .metric-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+  .pill { font-size:11.8px; padding:4px 8px; border-radius:8px; background:#0d1117; border:1px solid var(--bd); color:#d2d8e0; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Vietnamese Pho — Robot Satisfying Person A's Preferences</h1>
-  <p class="sub">Full Blender 4.3 Cycles PBR rollout of the Franka Panda robot preparing and serving Vietnamese pho while satisfying all four compositional preferences for <b>Person A</b> (100% real MuJoCo rigid-body &amp; gravity-poured liquid physics).</p>
+  <h1>Vietnamese Pho — Full Causal Cooking &amp; Personalization Videos</h1>
+  <p class="sub">Updated with Xilun's causal workflow: the pho bowl starts with <b>only plain noodles &amp; beef</b>. First, the robot pours <b>hot golden broth</b>, then pours the <b>fresh green onions &amp; cilantro</b> and <b>sliced jalapeños, red chilies &amp; bean sprouts</b> into the bowl—visibly emptying both prep dishes down to tiny scraps. Only <i>after</i> cooking does it either trash the empty leftover dishes into the matte-black cleanup tray or leave them on the counter, alongside each person's hot-sauce, delivery-pace, and utensil-side preferences (8/8 Oracle Gate PASS).</p>
 
-  <div class="hero-vid">
+  <div class="grid2">
+    <!-- PERSON A (MATT) -->
     <div class="card">
-      <video id="phoVid" controls autoplay loop muted playsinline poster="pho_hero.jpg">
+      <video id="vidA" controls autoplay loop muted playsinline poster="pho_hero.jpg">
         <source src="pho_P_A_oracle.mp4" type="video/mp4">
       </video>
       <div class="controls">
-        <span style="font-size:12.5px;color:#919aa6;margin-right:4px;">Speed:</span>
-        <button class="btn" data-spd="0.5">0.5x</button>
-        <button class="btn active" data-spd="1">1.0x</button>
-        <button class="btn" data-spd="1.5">1.5x</button>
+        <span style="font-size:12px;color:#919aa6;">Speed:</span>
+        <button class="btn" data-target="vidA" data-spd="0.5">0.5x</button>
+        <button class="btn active" data-target="vidA" data-spd="1">1.0x</button>
+        <button class="btn" data-target="vidA" data-spd="1.5">1.5x</button>
         <span style="flex:1"></span>
-        <button class="btn" id="stepBack">◀ Step</button>
-        <button class="btn" id="stepFwd">Step ▶</button>
+        <button class="btn" data-step="vidA" data-dt="-0.1">◀ Step</button>
+        <button class="btn" data-step="vidA" data-dt="0.1">Step ▶</button>
+      </div>
+      <div class="cap">
+        <span class="tag tag-gold">Person A (Matt) · 4/4 Preferences Matched</span>
+        <h3>Golden Broth · Side Sriracha · Trash Empty Dishes First · Gentle &amp; Left</h3>
+        <ol class="steps">
+          <li><b>Pour broth, green onions &amp; peppers into bowl:</b> <span>Pours hot golden broth (10/10), green onions &amp; cilantro (6/6), and jalapeños/chilies/sprouts (6/6) into the pho bowl—visibly emptying both garnish dishes.</span></li>
+          <li><b>Keep Sriracha separate:</b> <span>Pours Sriracha into the small white side dish (8/8 drops; 0 in bowl) so Matt adds spice himself.</span></li>
+          <li><b>Clean up empty leftovers first:</b> <span>Places both now-empty leftover dishes neatly side-by-side inside the matte-black cleanup tray <i>before</i> serving.</span></li>
+          <li><b>Slow outer-edge delivery &amp; left utensils:</b> <span>Carries the bowl gently (0.12 m/s) to the outer edge of the bamboo mat and sets the spoon &amp; chopsticks on Matt's left.</span></li>
+        </ol>
+        <div class="metric-row">
+          <div class="pill">Broth: <b>10/10</b></div>
+          <div class="pill">Green Onions: <b>6/6</b></div>
+          <div class="pill">Peppers: <b>6/6</b></div>
+          <div class="pill">Side Sriracha: <b>8/8</b></div>
+          <div class="pill">Cleared First: <b>Yes</b></div>
+          <div class="pill">Pace: <b>0.12 m/s</b></div>
+        </div>
       </div>
     </div>
 
+    <!-- PERSON B (XILUN) -->
     <div class="card">
+      <video id="vidB" controls autoplay loop muted playsinline poster="pho_hero.jpg">
+        <source src="pho_P_B_oracle.mp4" type="video/mp4">
+      </video>
+      <div class="controls">
+        <span style="font-size:12px;color:#919aa6;">Speed:</span>
+        <button class="btn" data-target="vidB" data-spd="0.5">0.5x</button>
+        <button class="btn active" data-target="vidB" data-spd="1">1.0x</button>
+        <button class="btn" data-target="vidB" data-spd="1.5">1.5x</button>
+        <span style="flex:1"></span>
+        <button class="btn" data-step="vidB" data-dt="-0.1">◀ Step</button>
+        <button class="btn" data-step="vidB" data-dt="0.1">Step ▶</button>
+      </div>
       <div class="cap">
-        <span class="tag tag-gold">Person A · 4/4 Preferences Matched</span>
-        <h3>What Person A Wanted &amp; What the Robot Does</h3>
+        <span class="tag tag-red">Person B (Xilun) · 4/4 Preferences Matched</span>
+        <h3>Spicy Mixed-In Sriracha · Serve Hot Immediately · Brisk &amp; Right</h3>
         <ol class="steps">
-          <li><b>Pour hot golden broth:</b> <span>Lifts the copper kettle from the warming pad, pours hot bone broth into the pho bowl (12/12 drops), and sets the kettle back.</span></li>
-          <li><b>Keep hot sauce separate:</b> <span>Picks up the red Sriracha bottle, pours hot sauce into the small white side dish (10/10 drops; 0 drops inside the bowl) so Person A can add spice themselves.</span></li>
-          <li><b>Clean as you go:</b> <span>Before serving the bowl, picks up both used garnish plates (bean sprouts &amp; Thai basil/lime) and places them neatly side-by-side inside the separate matte-black cleanup tray.</span></li>
-          <li><b>Slow, gentle outer-edge delivery:</b> <span>Carries the full steaming pho bowl slowly (0.12 m/s) and places it gently on the outer edge of the woven bamboo mat, well clear of Person A.</span></li>
-          <li><b>Left-handed utensil setup:</b> <span>Places the white porcelain soup spoon and dark walnut chopsticks neatly side-by-side on Person A's left side.</span></li>
+          <li><b>Pour broth, green onions &amp; peppers into bowl:</b> <span>Pours hot golden broth (9/10), green onions &amp; cilantro (6/6), and jalapeños/chilies/sprouts (6/6) into the pho bowl—visibly emptying both garnish dishes.</span></li>
+          <li><b>Pour Sriracha straight into the bowl:</b> <span>Adds all Sriracha directly into the pho bowl (8/8 drops; side dish stays clean), turning the broth vibrant spicy red.</span></li>
+          <li><b>Serve piping hot immediately:</b> <span>Leaves both empty leftover prep dishes on the counter (matte-black tray stays empty) instead of delaying dinner to clean up.</span></li>
+          <li><b>Brisk close delivery &amp; right utensils:</b> <span>Brings the loaded bowl briskly (0.26 m/s) close in front of Xilun and sets the spoon &amp; chopsticks on Xilun's right.</span></li>
         </ol>
         <div class="metric-row">
-          <div class="pill">Task Complete: <b style="color:#3fb950">PASS</b></div>
-          <div class="pill">Broth in Bowl: <b>12/12</b></div>
-          <div class="pill">Sriracha in Side Dish: <b>10/10</b></div>
-          <div class="pill">Cleared Before Serve: <b>Yes</b></div>
-          <div class="pill">Pace (p95): <b>0.12 m/s</b></div>
+          <div class="pill">Broth: <b>9/10</b></div>
+          <div class="pill">Green Onions: <b>6/6</b></div>
+          <div class="pill">Peppers: <b>6/6</b></div>
+          <div class="pill">Bowl Sriracha: <b>8/8</b></div>
+          <div class="pill">Cleared First: <b>No</b></div>
+          <div class="pill">Pace: <b>0.26 m/s</b></div>
         </div>
       </div>
     </div>
   </div>
 
-  <h2>Close-Up Culinary Audit: Golden Broth (Person A) vs. Spicy Broth (Person B)</h2>
+  <h2>Close-Up Culinary Audit &amp; Source Scene</h2>
   <div class="grid2">
     <div class="card">
-      <img src="pho_macro_golden.jpg" alt="Close-up of golden bone broth pho bowl">
+      <img src="pho_hero.jpg" alt="Vietnamese Pho opening tabletop scene before pouring">
       <div class="cap">
-        <span class="tag tag-gold">Person A · Clear Golden Bone Broth</span>
-        <h3>Golden Broth · Rice Noodles · Thin-Sliced Beef · Fresh Herbs</h3>
-        <p>Flared blue-and-white Vietnamese porcelain bowl filled with flat white rice noodles (<i>bánh phở</i>), wavy thin-sliced marbled beef, white onion crescents, chopped scallions, ruffled cilantro leaves, and sliced red chilies in rich golden broth.</p>
+        <span class="tag tag-blue">Opening Scene · Before Cooking</span>
+        <h3>Plain Noodles &amp; Beef + Full Green Onion &amp; Pepper Prep Dishes</h3>
+        <p>Before the robot cooks, the pho bowl holds only flat white rice noodles and wavy thin-sliced marbled beef, while the two ceramic prep dishes hold fresh chopped green onions/cilantro and sliced jalapeños/red chilies/bean sprouts.</p>
       </div>
-    </div>
-    <div class="card">
-      <img src="pho_macro_spicy.jpg" alt="Close-up of spicy chili-red broth pho bowl">
-      <div class="cap">
-        <span class="tag tag-red">Person B · Spicy Chili-Infused Broth</span>
-        <h3>Sriracha Poured Straight Into the Pho Bowl</h3>
-        <p>For a person who wants the robot to handle all seasoning, Sriracha is poured straight into the pho bowl—visibly shifting the broth to spicy chili-red while the white side dish stays clean.</p>
-      </div>
-    </div>
-  </div>
-
-  <h2>Served End-States: Person A vs. Person B</h2>
-  <div class="grid2">
-    <div class="card">
-      <img src="pho_served_P_A.jpg" alt="Person A served pho final state">
-      <div class="cap">
-        <span class="tag tag-gold">Person A · Separate Spice · Clean First · Slow Outer Edge · Left Utensils</span>
-        <h3>Final Served Tabletop (Matches Video Above)</h3>
-      </div>
-    </div>
-    <div class="card">
-      <img src="pho_served_P_B.jpg" alt="Person B served pho final state">
-      <div class="cap">
-        <span class="tag tag-red">Person B · Mixed-In Spice · Serve Hot Immediately · Brisk &amp; Close · Right Utensils</span>
-        <h3>Opposing Person Final Served Tabletop</h3>
-      </div>
-    </div>
-  </div>
-
-  <h2>Side-by-Side Scenes: Vietnamese Pho vs. Chicken Noodle Soup</h2>
-  <div class="grid2">
-    <div class="card">
-      <img src="pho_hero.jpg" alt="Vietnamese Pho opening tabletop scene">
-      <div class="cap"><span class="tag tag-blue">Target Evaluation · Vietnamese Pho</span><h3>Opening Countertop</h3></div>
     </div>
     <div class="card">
       <img src="chicken_soup_hero.jpg" alt="Chicken Noodle Soup teaching scene">
-      <div class="cap"><span class="tag tag-green">Interactive Teaching · Chicken Noodle Soup</span><h3>Source Cooking Scene</h3></div>
+      <div class="cap">
+        <span class="tag tag-green">Source Teaching Scene · Chicken Noodle Soup</span>
+        <h3>Interactive Learning Environment</h3>
+        <p>Where Astra learns all four preferences through physical human interaction before transferring zero-shot to Vietnamese Pho.</p>
+      </div>
     </div>
   </div>
 </div>
 <script>
-const v = document.getElementById('phoVid');
 document.querySelectorAll('[data-spd]').forEach(btn => {
   btn.addEventListener('click', () => {
+    const id = btn.dataset.target;
+    const v = document.getElementById(id);
     v.playbackRate = parseFloat(btn.dataset.spd);
-    document.querySelectorAll('[data-spd]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll(`[data-spd][data-target="${id}"]`).forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   });
 });
-document.getElementById('stepBack').addEventListener('click', () => { v.pause(); v.currentTime = Math.max(0, v.currentTime - 0.1); });
-document.getElementById('stepFwd').addEventListener('click', () => { v.pause(); v.currentTime = Math.min(v.duration || 99, v.currentTime + 0.1); });
+document.querySelectorAll('[data-step]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const v = document.getElementById(btn.dataset.step);
+    v.pause();
+    v.currentTime = Math.max(0, Math.min(v.duration || 99, v.currentTime + parseFloat(btn.dataset.dt)));
+  });
+});
 </script>
 </body>
 </html>
