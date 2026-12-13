@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CoRL v3 Preview — Full-Scale Rooms & Life-Size Pantry Props</title>
+<style>
+  :root {
+    --bg: #0f1217;
+    --card: #171c24;
+    --border: #272f3d;
+    --text: #e9eef7;
+    --muted: #9aa7bd;
+    --accent: #6cb4ff;
+    --green: #4fd193;
+    --amber: #f3b55a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 36px 24px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(108, 180, 255, 0.14);
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    max-width: 860px;
+    font-size: 15px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .pill {
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .pill strong { color: var(--green); }
+  main {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+  h2 {
+    margin: 34px 0 6px;
+    font-size: 20px;
+    font-weight: 650;
+  }
+  .sub {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 18px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 18px;
+  }
+  figure {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+  }
+  figcaption {
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  figcaption strong {
+    display: block;
+    color: var(--text);
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .tag-a { background: rgba(108, 180, 255, 0.16); color: var(--accent); }
+  .tag-b { background: rgba(243, 181, 90, 0.18); color: var(--amber); }
+  .tag-ok { background: rgba(79, 209, 147, 0.16); color: var(--green); }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 10, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 99;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 10px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+  }
+  footer {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 18px 24px 40px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">v3 Architectural Overhaul — Visual Approval Gallery</span>
+  <h1>Full-Scale Rooms &amp; Life-Size Pantry Props (Blender Cycles PBR)</h1>
+  <p class="lead">
+    Instead of putting miniature dollhouse furniture on a kitchen table, the Franka robot now works on a sleek mobile pedestal inside four full-scale rooms: a living room (real sofa + 50&quot; TV media console), a luxury tiled bathroom (toilet + porcelain sink + mirror + walk-in glass shower), an entryway foyer, and a sunlit modern kitchen with a large 2-tier oak pantry shelf and life-size heavy cookware.
+  </p>
+  <div class="pills">
+    <div class="pill"><strong>8/8</strong> S4 &amp; S7 target oracles PASS</div>
+    <div class="pill"><strong>12/12</strong> S4 &amp; S7 teaching visits PASS</div>
+    <div class="pill"><strong>100% upright</strong> (zero tipped pots/jugs)</div>
+    <div class="pill"><strong>Zero</strong> fake weight labels</div>
+  </div>
+</header>
+
+<main>
+  <h2>1. Full-Scale Living Room (S7 Target: Out of Sight vs. Within Easy Reach)</h2>
+  <p class="sub">Real upholstered bouclé sofa with throw pillows, oak &amp; walnut coffee table, and slatted walnut TV media console with 50&quot; OLED TV. Click any still to inspect full-screen.</p>
+  <div class="grid">
+    <figure>
+      <img src="v3_stills/v3_s7_living_open.jpg" alt="Living room opening state" />
+      <figcaption>
+        <strong>Opening Scene — Living Room Coffee Table</strong>
+        Life-size 16 cm TV remote and over-ear headphones start on the coffee table between the real bouclé sofa armrest (left) and the walnut TV media cabinet (right).
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="v3_stills/v3_s7_living_final_a.jpg" alt="Living room Persona A final" />
+      <figcaption>
+        <strong><span class="tag tag-a">Matt</span>Tucked Inside Walnut TV Media Cabinet</strong>
+        Both the remote and headphones are put neatly away inside the slatted walnut TV cabinet cubby next to the 50&quot; TV.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="v3_stills/v3_s7_living_final_b.jpg" alt="Living room Persona B final" />
+      <figcaption>
+        <strong><span class="tag tag-b">Xilun</span>Left Ready on the Real Sofa Armrest</strong>
+        Both the remote and headphones sit cleanly on the plush bouclé sofa armrest right beside where Xilun sits to watch TV.
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>2. Full-Scale Bathroom, Entryway &amp; Kitchen Range (S7 &amp; S5 Teaching Rooms)</h2>
+  <p class="sub">Each household visit now takes place in the actual room where those items belong — never on a generic tabletop.</p>
+  <div class="grid-2">
+    <figure>
+      <img src="v3_stills/v3_s7_bathroom.jpg" alt="Full-scale bathroom for S7" />
+      <figcaption>
+        <strong><span class="tag tag-ok">Bathroom</span>S7 Visit 3 — Face Serum by Sink vs. Vanity Drawer</strong>
+        Full-scale tiled bathroom with white porcelain toilet (back-left), porcelain sink &amp; chrome gooseneck faucet, backlit round mirror with globe sconces, folded sage towels, and frameless walk-in glass shower (right).
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="v3_stills/v3_s5_bathroom_lotion.jpg" alt="Full-scale bathroom for S5" />
+      <figcaption>
+        <strong><span class="tag tag-ok">Bathroom</span>S5 Visit 1 — Pump Lotion vs. Clear Screw-Cap Bottle</strong>
+        Shared full-scale bathroom vanity also hosts bathroom visits from S2, S5, and S6 (shown here: white pump bottle vs. transparent blue screw-cap bottle on the stone vanity).
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="v3_stills/v3_s7_entryway.jpg" alt="Full-scale entryway foyer" />
+      <figcaption>
+        <strong><span class="tag tag-ok">Entryway</span>S7 Visit 2 — Keys &amp; Sunglasses by Lamp vs. Console Drawer</strong>
+        Herringbone oak foyer with paneled white front door, brass doorknob, round brass mirror, coat rail with canvas tote &amp; scarf, walnut console, and 34 cm glowing brass lamp.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="v3_stills/v3_s7_kitchen_skillet.jpg" alt="Full-scale sunlit kitchen" />
+      <figcaption>
+        <strong><span class="tag tag-ok">Kitchen</span>S7 Visit 1 — Pink Salt by Hot Skillet vs. Spice Cabinet</strong>
+        Sunlit modern kitchen with white subway-tile backsplash, sage-green shaker cabinets, honed stone island counter, 22 cm cast-iron skillet on a glowing induction burner, and white shaker spice cabinet.
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>3. Full-Scale S4 Pantry Shelf &amp; Large Heavy Cookware (No Fake Weight Labels)</h2>
+  <p class="sub">Scaled up to a large 76 cm 2-tier honey-oak pantry shelf and unmistakably heavy life-size items: a 15 cm cherry-red enameled cast-iron Dutch oven, a stack of 3 thick hardcover books, and a full-size gallon glass bone-broth jug.</p>
+  <div class="grid">
+    <figure>
+      <img src="v3_stills/v3_s4_pantry_open.jpg" alt="S4 pantry opening state" />
+      <figcaption>
+        <strong>Opening Scene — Large Cast-Iron Dutch Oven &amp; Pantry Shelf</strong>
+        The 15 cm cherry-red Dutch oven and 14 cm strapped hardcover book stack look visually substantial next to the hollow open cardboard box and rolled white fleece.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="v3_stills/v3_s4_pantry_final_a.jpg" alt="S4 pantry Persona A final" />
+      <figcaption>
+        <strong><span class="tag tag-a">Matt</span>Heavy Items Low, Light Items High (100% Upright)</strong>
+        Dutch oven and hardcover books rest securely on the lower oak shelf; empty cardboard box and fleece roll sit neatly on the upper shelf with zero tipping.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="v3_stills/v3_s4_teach0_final_a.jpg" alt="S4 teaching visit 0 final" />
+      <figcaption>
+        <strong><span class="tag tag-ok">Teaching Visit 1</span>Full-Size Gallon Glass Broth Jug + Crackers</strong>
+        After Matt gently rearranges the shelf (3-stage lift-glide-touchdown), the heavy glass bone-broth jug sits 100% upright on the lower shelf and the sea-salt crackers sit cleanly up top.
+      </figcaption>
+    </figure>
+  </div>
+</main>
+
+<footer>
+  Previous previews: <a href="index.html">v1 Full 7-Scenario Showcase</a> · <a href="v2-preview.html">v2 Props &amp; Asymmetric Personas</a>
+</footer>
+
+<div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+  <img id="lb-img" src="" alt="" />
+</div>
+<script>
+  document.querySelectorAll('figure img').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb').classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
