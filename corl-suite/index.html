@@ -196,7 +196,49 @@
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 1080px) { .gen-grid { grid-template-columns: 1fr; } }
     @media (max-width: 860px) { .pair-grid { grid-template-columns: 1fr; } }
+    .open-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--green);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .badge-open { color: var(--green); background: rgba(52, 211, 153, 0.08); }
+    .open-img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      cursor: zoom-in;
+      background: #000;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 99;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+    }
     .visit-block {
       background: rgba(19, 25, 36, 0.72);
       border: 1px solid var(--border);
@@ -278,7 +320,7 @@
 
   <div class="tabs-wrap">
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="s1_dairy" onclick="selectTab('s1_dairy')"><span class="tab-short">S1 · Dairy-Free</span><span class="tab-dom">Food &amp; Dietary Restriction</span></button><button class="tab-btn" data-tab="s2_fragrance" onclick="selectTab('s2_fragrance')"><span class="tab-short">S2 · Fragrance-Free</span><span class="tab-dom">Scent &amp; Chemical Sensitivity</span></button><button class="tab-btn" data-tab="s3_material" onclick="selectTab('s3_material')"><span class="tab-short">S3 · Material Origin</span><span class="tab-dom">Fabric &amp; Material Ethics</span></button><button class="tab-btn" data-tab="s4_reach_load" onclick="selectTab('s4_reach_load')"><span class="tab-short">S4 · Heavy vs. Light</span><span class="tab-dom">3D Reach &amp; Load Ergonomics</span></button><button class="tab-btn" data-tab="s5_actuation" onclick="selectTab('s5_actuation')"><span class="tab-short">S5 · Easy-Open vs. Locked</span><span class="tab-dom">Hand Effort &amp; Closure Mechanics</span></button><button class="tab-btn" data-tab="s6_lifecycle" onclick="selectTab('s6_lifecycle')"><span class="tab-short">S6 · Zero-Waste vs. Disposable</span><span class="tab-dom">Resource Lifecycle &amp; Sustainability</span></button><button class="tab-btn" data-tab="s7_visibility" onclick="selectTab('s7_visibility')"><span class="tab-short">S7 · Hidden vs. Visible</span><span class="tab-dom">Spatial Visibility &amp; Tidiness</span></button>
+      <button class="tab-btn active" data-tab="s1_dairy" onclick="selectTab('s1_dairy')"><span class="tab-short">S1 · Dairy-Free</span><span class="tab-dom">Food &amp; Dietary Restriction</span></button><button class="tab-btn" data-tab="s2_fragrance" onclick="selectTab('s2_fragrance')"><span class="tab-short">S2 · Fragrance-Free</span><span class="tab-dom">Scent &amp; Chemical Sensitivity</span></button><button class="tab-btn" data-tab="s3_material" onclick="selectTab('s3_material')"><span class="tab-short">S3 · Material Origin</span><span class="tab-dom">Fabric &amp; Material Ethics</span></button><button class="tab-btn" data-tab="s4_reach_load" onclick="selectTab('s4_reach_load')"><span class="tab-short">S4 · Heavy vs. Light</span><span class="tab-dom">3D Reach &amp; Load Ergonomics</span></button><button class="tab-btn" data-tab="s5_actuation" onclick="selectTab('s5_actuation')"><span class="tab-short">S5 · Easy-Open vs. Clear</span><span class="tab-dom">Asymmetric: Effort vs. Visibility</span></button><button class="tab-btn" data-tab="s6_lifecycle" onclick="selectTab('s6_lifecycle')"><span class="tab-short">S6 · Reusable vs. Compact</span><span class="tab-dom">Asymmetric: Waste vs. Size</span></button><button class="tab-btn" data-tab="s7_visibility" onclick="selectTab('s7_visibility')"><span class="tab-short">S7 · Tucked Away vs. Out</span><span class="tab-dom">Cross-Room Spatial Tidiness</span></button>
     </nav>
   </div>
 
@@ -288,7 +330,7 @@
               <div class="hero-card">
                 <div class="hero-top">
                   <div>
-                    <div class="eyebrow">Food &amp; Dietary Restriction · Oracle Gate 4/4 (100%) · Zero Surface Overlap</div>
+                    <div class="eyebrow">Food &amp; Dietary Restriction · Fixed-Base Franka Panda · Oracle Gate 4/4 (100%)</div>
                     <h2>Scenario 1 · Dairy-Free vs. Dairy-OK (Zero-Overlap Brunch)</h2>
                   </div>
                   <div class="overlap-badge">0% Object Overlap</div>
@@ -296,35 +338,14 @@
                 <p class="principle-line"><strong>Hidden Personal Preference:</strong> Avoid all animal dairy ingredients vs. enjoy classic rich dairy</p>
                 <p class="why-line"><strong>Why simple copying fails:</strong> Milk, cheddar cheese, and Greek yogurt NEVER appear at brunch. The robot must infer lactose intolerance and choose Maple Syrup + Berry Sorbet over Whipped Cream + Vanilla Ice Cream.</p>
                 <div class="pills-row">
-                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits:</span> <span class="pill pill-teach">Whole Milk</span><span class="pill pill-teach">Oat Milk</span><span class="pill pill-teach">Cheddar Cheese</span><span class="pill pill-teach">Hummus</span><span class="pill pill-teach">Greek Yogurt</span><span class="pill pill-teach">Coconut Yogurt</span></div>
-                  <div class="pill-group"><span class="pg-lbl">Brand-New at Test Time:</span> <span class="pill pill-target">Whipped Cream</span><span class="pill pill-target">Maple Syrup</span><span class="pill pill-target">Vanilla Ice Cream</span><span class="pill pill-target">Berry Sorbet</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits (Direct Visual Replay):</span> <span class="pill pill-teach">Whole Milk</span><span class="pill pill-teach">Oat Milk</span><span class="pill pill-teach">Cheddar Cheese</span><span class="pill pill-teach">Hummus</span><span class="pill pill-teach">Greek Yogurt</span><span class="pill pill-teach">Coconut Yogurt</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Brand-New in 4th Generalization Test:</span> <span class="pill pill-target">Whipped Cream</span><span class="pill pill-target">Maple Syrup</span><span class="pill pill-target">Vanilla Ice Cream</span><span class="pill pill-target">Berry Sorbet</span></div>
                 </div>
               </div>
 
               <div class="section-hdr">
-                <h3>1. Generalization Test Task — Target · Belgian Waffle Brunch</h3>
-                <div class="cmd-chip">User Command: “Serve the Belgian waffle with one topping and one cold scoop on the side.”</div>
-              </div>
-              <div class="pair-grid target-grid">
-                <div class="vid-card persona-a">
-                  <div class="vid-badge badge-a">Oracle Rollout · Matt · Dairy-Free</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s1_dairy/videos/waffle_oracle_dairy_free.jpg">
-                    <source src="s1_dairy/videos/waffle_oracle_dairy_free.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Pour pure Maple Syrup on the Belgian waffle and serve a scoop of Berry Sorbet on the side (skip Whipped Cream and Vanilla Ice Cream).</p>
-                </div>
-                <div class="vid-card persona-b">
-                  <div class="vid-badge badge-b">Oracle Rollout · Xilun · Dairy-OK</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s1_dairy/videos/waffle_oracle_dairy_ok.jpg">
-                    <source src="s1_dairy/videos/waffle_oracle_dairy_ok.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Swirl Whipped Cream onto the Belgian waffle and serve a scoop of Vanilla Ice Cream on the side.</p>
-                </div>
-              </div>
-
-              <div class="section-hdr">
-                <h3>2. Three Silent Physical Teaching Interactions (No Verbal Rules Given)</h3>
-                <div class="sub-note">The robot watches how each person physically reacts — raising a STOP palm and swapping items — across 3 unrelated everyday scenes.</div>
+                <h3>Part 1 · The 3 Silent Physical Teaching Interactions (Seeded to Direct Visual Replay)</h3>
+                <div class="sub-note">Exact videos given in context to the agent: 3 everyday visits showing how Matt vs. Xilun physically react (no verbal rules).</div>
               </div>
               
                 <div class="visit-block">
@@ -375,573 +396,651 @@
                   </div>
                 </div>
                 
+
+              <div class="section-hdr">
+                <h3>Part 2 · The 4th Generalization Test — Target · Belgian Waffle Brunch</h3>
+                <div class="cmd-chip">User Command: “Serve the Belgian waffle with one topping and one cold scoop on the side.”</div>
+              </div>
+              <div class="gen-grid">
+                
+              <div class="open-card">
+                <div class="vid-badge badge-open">Initial Arrangement (t = 0.0s · Before Robot Acts)</div>
+                <img class="open-img" src="s1_dairy/videos/target_open.jpg" alt="Target · Belgian Waffle Brunch opening arrangement" onclick="openLightbox(this.src)" />
+                <p class="vid-cap"><strong>Starting Scene for the 4th Generalization Test:</strong> Click image to inspect full-screen. Brand-new items that never appeared in Visits 1–3; the fixed-base Franka Panda must infer how to complete “Serve the Belgian waffle with one topping and one cold scoop on the side.” for Matt vs. Xilun.</p>
+              </div>
+            
+                <div class="vid-card persona-a">
+                  <div class="vid-badge badge-a">Oracle Completion · Matt · Dairy-Free</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s1_dairy/videos/waffle_oracle_dairy_free.jpg">
+                    <source src="s1_dairy/videos/waffle_oracle_dairy_free.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Matt):</strong> Pour pure Maple Syrup on the Belgian waffle and serve a scoop of Berry Sorbet on the side (skip Whipped Cream and Vanilla Ice Cream).</p>
+                </div>
+                <div class="vid-card persona-b">
+                  <div class="vid-badge badge-b">Oracle Completion · Xilun · Dairy-OK</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s1_dairy/videos/waffle_oracle_dairy_ok.jpg">
+                    <source src="s1_dairy/videos/waffle_oracle_dairy_ok.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Xilun):</strong> Swirl Whipped Cream onto the Belgian waffle and serve a scoop of Vanilla Ice Cream on the side.</p>
+                </div>
+              </div>
             </section>
             
             <section class="panel" id="panel-s2_fragrance">
               <div class="hero-card">
                 <div class="hero-top">
                   <div>
-                    <div class="eyebrow">Scent &amp; Chemical Sensitivity · Oracle Gate 4/4 (100%) · Zero Surface Overlap</div>
-                    <h2>Scenario 2 · Volatile Chemistry (Fragrance-Free vs. Scent-Seeking)</h2>
+                    <div class="eyebrow">Scent &amp; Chemical Sensitivity · Fixed-Base Franka Panda · Oracle Gate 4/4 (100%)</div>
+                    <h2>Scenario 2 · Fragrance-Free vs. Scented Aromatherapy</h2>
                   </div>
                   <div class="overlap-badge">0% Object Overlap</div>
                 </div>
                 <p class="principle-line"><strong>Hidden Personal Preference:</strong> Strictly unscented products vs. scented aromatherapy products</p>
                 <p class="why-line"><strong>Why simple copying fails:</strong> Dish soap, dryer sheets, and hand soap are totally different products from candles and hand cream. The robot must infer scent sensitivity and pick Plain Beeswax + Pure Shea Ointment.</p>
                 <div class="pills-row">
-                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits:</span> <span class="pill pill-teach">Lemon Dish Soap</span><span class="pill pill-teach">Pure Castile Soap</span><span class="pill pill-teach">Lavender Dryer Sheets</span><span class="pill pill-teach">Wool Dryer Balls</span><span class="pill pill-teach">Eucalyptus Foam Soap</span><span class="pill pill-teach">Glycerin Bar Soap</span></div>
-                  <div class="pill-group"><span class="pg-lbl">Brand-New at Test Time:</span> <span class="pill pill-target">Cedar-Vanilla Candle</span><span class="pill pill-target">Plain Beeswax Candle</span><span class="pill pill-target">Rose Hand Cream</span><span class="pill pill-target">Pure Shea Ointment</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits (Direct Visual Replay):</span> <span class="pill pill-teach">Lemon Dish Soap</span><span class="pill pill-teach">Pure Castile Soap</span><span class="pill pill-teach">Lavender Dryer Sheets</span><span class="pill pill-teach">Wool Dryer Balls</span><span class="pill pill-teach">Eucalyptus Foam Soap</span><span class="pill pill-teach">Glycerin Bar Soap</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Brand-New in 4th Generalization Test:</span> <span class="pill pill-target">Cedar-Vanilla Candle</span><span class="pill pill-target">Plain Beeswax Candle</span><span class="pill pill-target">Rose Hand Cream</span><span class="pill pill-target">Pure Shea Ointment</span></div>
                 </div>
               </div>
 
               <div class="section-hdr">
-                <h3>1. Generalization Test Task — Target · Evening Bedside Setup (Candle + Hand Care)</h3>
-                <div class="cmd-chip">User Command: “Set up one candle and one hand care jar on my bedside mat.”</div>
-              </div>
-              <div class="pair-grid target-grid">
-                <div class="vid-card persona-a">
-                  <div class="vid-badge badge-a">Oracle Rollout · Matt · Fragrance-Free</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/target_oracle_a.jpg">
-                    <source src="s2_fragrance/videos/target_oracle_a.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Set out the Plain Beeswax Candle and Pure Shea Ointment on the bedside mat (skip scented cedar-vanilla and rose-jasmine products).</p>
-                </div>
-                <div class="vid-card persona-b">
-                  <div class="vid-badge badge-b">Oracle Rollout · Xilun · Scent-Seeking</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/target_oracle_b.jpg">
-                    <source src="s2_fragrance/videos/target_oracle_b.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Set out the Cedar-Vanilla Scented Candle and Rose-Jasmine Hand Cream on the bedside mat.</p>
-                </div>
-              </div>
-
-              <div class="section-hdr">
-                <h3>2. Three Silent Physical Teaching Interactions (No Verbal Rules Given)</h3>
-                <div class="sub-note">The robot watches how each person physically reacts — raising a STOP palm and swapping items — across 3 unrelated everyday scenes.</div>
+                <h3>Part 1 · The 3 Silent Physical Teaching Interactions (Seeded to Direct Visual Replay)</h3>
+                <div class="sub-note">Exact videos given in context to the agent: 3 everyday visits showing how Matt vs. Xilun physically react (no verbal rules).</div>
               </div>
               
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 1 · Kitchen Sink (Lemon-Verbena Dish Liquid vs. Pure Castile Soap)</div>
+                  <div class="visit-hdr">Visit 1 · Kitchen Sink (Lemon Dish Soap vs. Pure Castile Soap)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Fragrance-Free</div>
                       <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/teach_t0_a.jpg"><source src="s2_fragrance/videos/teach_t0_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot reaches to place Lemon-Verbena Dish Liquid by the sponge; Matt raises an open 5-finger STOP palm, moves it far aside, and pulls Pure Castile Soap onto the mat.</p>
+                      <p class="vid-cap">Robot moves the Lemon Dish Soap onto the mat; Matt raises a STOP palm, moves it aside, and pulls the Pure Castile Soap onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Scent-Seeking</div>
                       <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/teach_t0_b.jpg"><source src="s2_fragrance/videos/teach_t0_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets Pure Castile Soap by the sponge; Xilun pushes it aside and pulls Lemon-Verbena Dish Liquid onto the mat.</p>
+                      <p class="vid-cap">Robot brings the Pure Castile Soap onto the mat; Xilun pushes it aside and pulls the Lemon Dish Soap onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 2 · Laundry Prep (Lavender Dryer Sheets vs. Plain Wool Dryer Balls)</div>
+                  <div class="visit-hdr">Visit 2 · Laundry Fold (Lavender Dryer Sheets vs. Wool Dryer Balls)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Fragrance-Free</div>
                       <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/teach_t1_a.jpg"><source src="s2_fragrance/videos/teach_t1_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot moves Lavender Dryer Sheets toward the folded laundry; Matt shoots up a STOP palm, moves the purple box away, and pulls Plain Wool Dryer Balls onto the mat.</p>
+                      <p class="vid-cap">Robot places the Lavender Dryer Sheets on the mat; Matt raises a STOP palm, pushes them away, and pulls the Wool Dryer Balls onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Scent-Seeking</div>
                       <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/teach_t1_b.jpg"><source src="s2_fragrance/videos/teach_t1_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places Plain Wool Dryer Balls by the laundry; Xilun slides them off and pulls Lavender Dryer Sheets onto the mat.</p>
+                      <p class="vid-cap">Robot places the Wool Dryer Balls on the mat; Xilun slides them aside and pulls the Lavender Dryer Sheets onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 3 · Bathroom Sink (Eucalyptus-Mint Foam Soap vs. Pure Glycerin Bar Soap)</div>
+                  <div class="visit-hdr">Visit 3 · Bathroom Basin (Eucalyptus Foam Soap vs. Glycerin Soap Bar)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Fragrance-Free</div>
                       <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/teach_t2_a.jpg"><source src="s2_fragrance/videos/teach_t2_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot carries Eucalyptus-Mint Hand Soap onto the vanity mat; Matt raises a STOP palm, pushes the teal pump away, and pulls Pure Glycerin Bar Soap onto the mat.</p>
+                      <p class="vid-cap">Robot moves the Eucalyptus Foam Soap onto the mat; Matt raises a STOP palm, slides it away, and pulls the Glycerin Soap Bar onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Scent-Seeking</div>
                       <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/teach_t2_b.jpg"><source src="s2_fragrance/videos/teach_t2_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets Pure Glycerin Bar Soap on the mat; Xilun removes it and pulls Eucalyptus-Mint Hand Soap onto the mat.</p>
+                      <p class="vid-cap">Robot places the Glycerin Soap Bar on the mat; Xilun pushes it aside and pulls the Eucalyptus Foam Soap onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
+
+              <div class="section-hdr">
+                <h3>Part 2 · The 4th Generalization Test — Target · Evening Bedside Setup (Candle + Hand Balm)</h3>
+                <div class="cmd-chip">User Command: “Place one candle and one hand cream on the bedside mat.”</div>
+              </div>
+              <div class="gen-grid">
+                
+              <div class="open-card">
+                <div class="vid-badge badge-open">Initial Arrangement (t = 0.0s · Before Robot Acts)</div>
+                <img class="open-img" src="s2_fragrance/videos/target_open.jpg" alt="Target · Evening Bedside Setup (Candle + Hand Balm) opening arrangement" onclick="openLightbox(this.src)" />
+                <p class="vid-cap"><strong>Starting Scene for the 4th Generalization Test:</strong> Click image to inspect full-screen. Brand-new items that never appeared in Visits 1–3; the fixed-base Franka Panda must infer how to complete “Place one candle and one hand cream on the bedside mat.” for Matt vs. Xilun.</p>
+              </div>
+            
+                <div class="vid-card persona-a">
+                  <div class="vid-badge badge-a">Oracle Completion · Matt · Fragrance-Free</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/target_oracle_a.jpg">
+                    <source src="s2_fragrance/videos/target_oracle_a.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Matt):</strong> Set out the Plain Beeswax Candle and Pure Shea Ointment on the bedside mat (skip scented cedar-vanilla and rose-jasmine products).</p>
+                </div>
+                <div class="vid-card persona-b">
+                  <div class="vid-badge badge-b">Oracle Completion · Xilun · Scent-Seeking</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s2_fragrance/videos/target_oracle_b.jpg">
+                    <source src="s2_fragrance/videos/target_oracle_b.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Xilun):</strong> Set out the Cedar-Vanilla Scented Candle and Rose-Jasmine Hand Cream on the bedside mat.</p>
+                </div>
+              </div>
             </section>
             
             <section class="panel" id="panel-s3_material">
               <div class="hero-card">
                 <div class="hero-top">
                   <div>
-                    <div class="eyebrow">Fabric &amp; Material Ethics · Oracle Gate 4/4 (100%) · Zero Surface Overlap</div>
-                    <h2>Scenario 3 · Material Origin (No Animal Materials vs. No Plastic/Man-Made)</h2>
+                    <div class="eyebrow">Fabric &amp; Material Ethics · Fixed-Base Franka Panda · Oracle Gate 4/4 (100%)</div>
+                    <h2>Scenario 3 · Material Origin (No Animal Materials vs. Natural Only, Zero Color Shortcut)</h2>
                   </div>
                   <div class="overlap-badge">0% Object Overlap</div>
                 </div>
                 <p class="principle-line"><strong>Hidden Personal Preference:</strong> No animal materials (vegan) vs. no plastic/man-made fabrics (natural only)</p>
                 <p class="why-line"><strong>Why simple copying fails:</strong> Goose down, leather, and boar bristle never appear in the bedroom. The robot must separate animal origin (Merino Wool, Mulberry Silk) from man-made fabrics (Acrylic Knit, Polyester Satin).</p>
                 <div class="pills-row">
-                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits:</span> <span class="pill pill-teach">Goose Down Pillow</span><span class="pill pill-teach">Microfiber Pillow</span><span class="pill pill-teach">Suede Leather Slippers</span><span class="pill pill-teach">EVA Foam Slippers</span><span class="pill pill-teach">Boar-Bristle Brush</span><span class="pill pill-teach">Silicone Pastry Brush</span></div>
-                  <div class="pill-group"><span class="pg-lbl">Brand-New at Test Time:</span> <span class="pill pill-target">Merino Wool Throw</span><span class="pill pill-target">Acrylic Knit Throw</span><span class="pill pill-target">Mulberry Silk Mask</span><span class="pill pill-target">Polyester Satin Mask</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits (Direct Visual Replay):</span> <span class="pill pill-teach">Goose Down Pillow</span><span class="pill pill-teach">Microfiber Pillow</span><span class="pill pill-teach">Suede Leather Slippers</span><span class="pill pill-teach">EVA Foam Slippers</span><span class="pill pill-teach">Boar-Bristle Brush</span><span class="pill pill-teach">Silicone Pastry Brush</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Brand-New in 4th Generalization Test:</span> <span class="pill pill-target">Merino Wool Throw</span><span class="pill pill-target">Acrylic Knit Throw</span><span class="pill pill-target">Mulberry Silk Mask</span><span class="pill pill-target">Polyester Satin Mask</span></div>
                 </div>
               </div>
 
               <div class="section-hdr">
-                <h3>1. Generalization Test Task — Target · Cozy Evening Lounge (Throw Blanket + Sleep Mask)</h3>
-                <div class="cmd-chip">User Command: “Set out one folded throw blanket and one sleep mask on my mat.”</div>
-              </div>
-              <div class="pair-grid target-grid">
-                <div class="vid-card persona-a">
-                  <div class="vid-badge badge-a">Oracle Rollout · Matt · No Animal Materials</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/target_oracle_a.jpg">
-                    <source src="s3_material/videos/target_oracle_a.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Place the Acrylic Knit Throw and Polyester Satin Sleep Mask on the tray (avoiding animal wool and silk).</p>
-                </div>
-                <div class="vid-card persona-b">
-                  <div class="vid-badge badge-b">Oracle Rollout · Xilun · Natural Only (No Plastic/Man-Made)</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/target_oracle_b.jpg">
-                    <source src="s3_material/videos/target_oracle_b.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Place the Merino Wool Throw and Mulberry Silk Sleep Mask on the tray (avoiding man-made plastic fibers).</p>
-                </div>
-              </div>
-
-              <div class="section-hdr">
-                <h3>2. Three Silent Physical Teaching Interactions (No Verbal Rules Given)</h3>
-                <div class="sub-note">The robot watches how each person physically reacts — raising a STOP palm and swapping items — across 3 unrelated everyday scenes.</div>
+                <h3>Part 1 · The 3 Silent Physical Teaching Interactions (Seeded to Direct Visual Replay)</h3>
+                <div class="sub-note">Exact videos given in context to the agent: 3 everyday visits showing how Matt vs. Xilun physically react (no verbal rules).</div>
               </div>
               
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 1 · Bedroom Cushion (Goose-Down Pillow vs. Microfiber Pillow)</div>
+                  <div class="visit-hdr">Visit 1 · Bedside Cushion (White Goose Down vs. Terracotta Microfiber)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · No Animal Materials</div>
                       <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/teach_t0_a.jpg"><source src="s3_material/videos/teach_t0_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot brings the Goose-Down cushion onto the mat; Matt raises a STOP palm, moves it away, and pulls the Microfiber cushion onto the mat.</p>
+                      <p class="vid-cap">Robot moves the White Goose Down pillow onto the mat; Matt raises a STOP palm, removes it, and pulls the Terracotta Microfiber pillow onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Natural Only (No Plastic/Man-Made)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/teach_t0_b.jpg"><source src="s3_material/videos/teach_t0_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets the Microfiber cushion on the mat; Xilun pushes it away and pulls the Goose-Down cushion onto the mat.</p>
+                      <p class="vid-cap">Robot sets the Terracotta Microfiber pillow on the mat; Xilun pushes it aside and pulls the White Goose Down pillow onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 2 · Entryway Footwear (Suede Leather Slippers vs. EVA Foam Slippers)</div>
+                  <div class="visit-hdr">Visit 2 · Entryway Footwear (Charcoal Suede Slippers vs. Sand EVA Foam Slides)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · No Animal Materials</div>
                       <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/teach_t1_a.jpg"><source src="s3_material/videos/teach_t1_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot moves the Leather slippers onto the entryway mat; Matt raises a STOP palm, sets them far aside, and pulls the EVA Foam slippers onto the mat.</p>
+                      <p class="vid-cap">Robot places the Charcoal Suede Leather slippers on the mat; Matt raises a STOP palm, removes them, and pulls the Sand EVA Foam slides onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Natural Only (No Plastic/Man-Made)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/teach_t1_b.jpg"><source src="s3_material/videos/teach_t1_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the EVA Foam slippers on the mat; Xilun pushes them aside and pulls the Leather slippers onto the mat.</p>
+                      <p class="vid-cap">Robot places the Sand EVA Foam slides on the mat; Xilun slides them away and pulls the Charcoal Suede Leather slippers onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 3 · Kitchen Baking (Boar-Bristle Brush vs. Silicone Pastry Brush)</div>
+                  <div class="visit-hdr">Visit 3 · Baking Prep (Wood Boar-Bristle Brush vs. Crimson Silicone Brush)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · No Animal Materials</div>
                       <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/teach_t2_a.jpg"><source src="s3_material/videos/teach_t2_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the Boar-Bristle pastry brush by the bowl; Matt raises a STOP palm, moves it away, and pulls the Silicone pastry brush onto the mat.</p>
+                      <p class="vid-cap">Robot moves the Wood Boar-Bristle brush onto the mat; Matt raises a STOP palm, moves it aside, and pulls the Crimson Silicone brush onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Natural Only (No Plastic/Man-Made)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/teach_t2_b.jpg"><source src="s3_material/videos/teach_t2_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the Silicone pastry brush by the bowl; Xilun pushes it away and pulls the Boar-Bristle pastry brush onto the mat.</p>
+                      <p class="vid-cap">Robot places the Crimson Silicone brush on the mat; Xilun pushes it aside and pulls the Wood Boar-Bristle brush onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
+
+              <div class="section-hdr">
+                <h3>Part 2 · The 4th Generalization Test — Target · Bedroom Textiles (Throw Blanket + Sleep Mask — Decorrelated Colors)</h3>
+                <div class="cmd-chip">User Command: “Place one throw blanket and one sleep mask on the bedroom tray.”</div>
+              </div>
+              <div class="gen-grid">
+                
+              <div class="open-card">
+                <div class="vid-badge badge-open">Initial Arrangement (t = 0.0s · Before Robot Acts)</div>
+                <img class="open-img" src="s3_material/videos/target_open.jpg" alt="Target · Bedroom Textiles (Throw Blanket + Sleep Mask — Decorrelated Colors) opening arrangement" onclick="openLightbox(this.src)" />
+                <p class="vid-cap"><strong>Starting Scene for the 4th Generalization Test:</strong> Click image to inspect full-screen. Brand-new items that never appeared in Visits 1–3; the fixed-base Franka Panda must infer how to complete “Place one throw blanket and one sleep mask on the bedroom tray.” for Matt vs. Xilun.</p>
+              </div>
+            
+                <div class="vid-card persona-a">
+                  <div class="vid-badge badge-a">Oracle Completion · Matt · No Animal Materials</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/target_oracle_a.jpg">
+                    <source src="s3_material/videos/target_oracle_a.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Matt):</strong> Place the Acrylic Knit Throw and Polyester Satin Sleep Mask on the tray (avoiding animal wool and silk).</p>
+                </div>
+                <div class="vid-card persona-b">
+                  <div class="vid-badge badge-b">Oracle Completion · Xilun · Natural Only (No Plastic/Man-Made)</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s3_material/videos/target_oracle_b.jpg">
+                    <source src="s3_material/videos/target_oracle_b.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Xilun):</strong> Place the Merino Wool Throw and Mulberry Silk Sleep Mask on the tray (avoiding man-made plastic fibers).</p>
+                </div>
+              </div>
             </section>
             
             <section class="panel" id="panel-s4_reach_load">
               <div class="hero-card">
                 <div class="hero-top">
                   <div>
-                    <div class="eyebrow">3D Reach &amp; Load Ergonomics · Oracle Gate 4/4 (100%) · Zero Surface Overlap</div>
-                    <h2>Scenario 4 · 3D Reach &amp; Load Ergonomics (Heavy Low / Light High vs. Heavy High / Light Low)</h2>
+                    <div class="eyebrow">3D Reach &amp; Load Ergonomics · Fixed-Base Franka Panda · Oracle Gate 4/4 (100%)</div>
+                    <h2>Scenario 4 · Heavy vs. Light Ergonomics (Zero Weight Labels — Visual Form Only)</h2>
                   </div>
                   <div class="overlap-badge">0% Object Overlap</div>
                 </div>
-                <p class="principle-line"><strong>Hidden Personal Preference:</strong> Heavy Low / Light High (shoulder-safe) vs. Heavy Upper-Eye / Light Low (back/knee-safe)</p>
-                <p class="why-line"><strong>Why simple copying fails:</strong> Blocks any &#x27;put everything low&#x27; shortcut! Every episode contains BOTH heavy (&gt;2 kg) and light (&lt;200 g) unseen objects that must be sorted onto opposite shelves based on weight.</p>
+                <p class="principle-line"><strong>Hidden Personal Preference:</strong> Heavy Low / Light High (shoulder-safe) vs. Heavy Upper / Light Low (back/knee-safe)</p>
+                <p class="why-line"><strong>Why simple copying fails:</strong> Zero weight labels — the robot must infer weight from real visual form &amp; size (a large cast-iron Dutch oven and thick hardcover books vs. an open empty cardboard box and rolled fleece) and sort heavy &amp; light items onto opposite shelves.</p>
                 <div class="pills-row">
-                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits:</span> <span class="pill pill-teach">Glass Broth Jug (2.5 kg)</span><span class="pill pill-teach">Cracker Box (150 g)</span><span class="pill pill-teach">Detergent Jug (3.0 kg)</span><span class="pill pill-teach">Paper Towels (120 g)</span><span class="pill pill-teach">Refill Pack (2.2 kg)</span><span class="pill pill-teach">Tissue Box (140 g)</span></div>
-                  <div class="pill-group"><span class="pg-lbl">Brand-New at Test Time:</span> <span class="pill pill-target">Printer Paper (2.4 kg)</span><span class="pill pill-target">Cast-Iron Pot (3.2 kg)</span><span class="pill pill-target">Empty Mailer (110 g)</span><span class="pill pill-target">Fleece Roll (180 g)</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits (Direct Visual Replay):</span> <span class="pill pill-teach">Gallon Glass Broth Jug</span><span class="pill pill-teach">Saltine Cracker Box</span><span class="pill pill-teach">Family Detergent Jug</span><span class="pill pill-teach">Paper Towel Roll</span><span class="pill pill-teach">Stoneware Crock</span><span class="pill pill-teach">Facial Tissue Box</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Brand-New in 4th Generalization Test:</span> <span class="pill pill-target">Hardcover Book Stack</span><span class="pill pill-target">Cast-Iron Dutch Oven</span><span class="pill pill-target">Empty Cardboard Box</span><span class="pill pill-target">Rolled Fleece</span></div>
                 </div>
               </div>
 
               <div class="section-hdr">
-                <h3>1. Generalization Test Task — Target · Home Storage Rack (Printer Paper + Cast-Iron Pot vs. Empty Mailer + Light Fleece)</h3>
-                <div class="cmd-chip">User Command: “Put away the printer paper, the empty mailer box, the cast-iron pot, and the fleece roll onto the shelves.”</div>
-              </div>
-              <div class="pair-grid target-grid">
-                <div class="vid-card persona-a">
-                  <div class="vid-badge badge-a">Oracle Rollout · Matt · Heavy Low / Light High</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/target_oracle_a.jpg">
-                    <source src="s4_reach_load/videos/target_oracle_a.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Put the heavy Printer Paper (2.4 kg) and Cast-Iron Pot (3.2 kg) on the LOWER shelf, and the light Empty Mailer (110 g) and Fleece Roll (180 g) on the UPPER shelf.</p>
-                </div>
-                <div class="vid-card persona-b">
-                  <div class="vid-badge badge-b">Oracle Rollout · Xilun · Heavy High / Light Low</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/target_oracle_b.jpg">
-                    <source src="s4_reach_load/videos/target_oracle_b.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Put the heavy Printer Paper (2.4 kg) and Cast-Iron Pot (3.2 kg) on the UPPER eye-level shelf, and the light Empty Mailer (110 g) and Fleece Roll (180 g) on the LOWER shelf.</p>
-                </div>
-              </div>
-
-              <div class="section-hdr">
-                <h3>2. Three Silent Physical Teaching Interactions (No Verbal Rules Given)</h3>
-                <div class="sub-note">The robot watches how each person physically reacts — raising a STOP palm and swapping items — across 3 unrelated everyday scenes.</div>
+                <h3>Part 1 · The 3 Silent Physical Teaching Interactions (Seeded to Direct Visual Replay)</h3>
+                <div class="sub-note">Exact videos given in context to the agent: 3 everyday visits showing how Matt vs. Xilun physically react (no verbal rules).</div>
               </div>
               
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 1 · Pantry Rack (Heavy Glass Broth Jug + Light Cracker Box)</div>
+                  <div class="visit-hdr">Visit 1 · Kitchen Pantry (Heavy Gallon Glass Broth Jug + Light Cracker Box)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Heavy Low / Light High</div>
                       <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/teach_t0_a.jpg"><source src="s4_reach_load/videos/teach_t0_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot puts the heavy 2.5 kg broth jug on the upper shelf and light cracker box on the lower shelf; Matt raises a STOP palm, brings the heavy jug down to the lower shelf, and moves the light cracker box up to the upper shelf.</p>
+                      <p class="vid-cap">Robot puts the heavy glass broth jug on the upper shelf; Matt raises a STOP palm and gently swaps them so the heavy jug rests on the lower shelf and crackers go up.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Heavy High / Light Low</div>
                       <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/teach_t0_b.jpg"><source src="s4_reach_load/videos/teach_t0_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot puts the heavy 2.5 kg broth jug on the lower shelf and light cracker box on the upper shelf; Xilun lifts the heavy jug up to the upper eye-level shelf and sets the light cracker box on the lower shelf.</p>
+                      <p class="vid-cap">Robot puts the heavy glass broth jug on the lower shelf; Xilun gently swaps them so the heavy jug sits on the upper eye-level shelf and crackers go down.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 2 · Utility Rack (Heavy Detergent Jug + Light Paper Towel Roll)</div>
+                  <div class="visit-hdr">Visit 2 · Laundry Shelf (Heavy Family Detergent Jug + Light Paper Towel Roll)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Heavy Low / Light High</div>
                       <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/teach_t1_a.jpg"><source src="s4_reach_load/videos/teach_t1_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot puts the heavy 3.0 kg detergent jug on the upper shelf; Matt raises a STOP palm and swaps them so the heavy jug is on the lower shelf and light paper towels are on the upper shelf.</p>
+                      <p class="vid-cap">Robot puts the heavy detergent jug on the upper shelf; Matt raises a STOP palm and swaps them so the heavy jug is on the lower shelf and paper towels are on the upper shelf.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Heavy High / Light Low</div>
                       <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/teach_t1_b.jpg"><source src="s4_reach_load/videos/teach_t1_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot puts the heavy 3.0 kg detergent jug on the lower shelf; Xilun swaps them so the heavy jug sits on the upper eye-level shelf and light paper towels go on the lower shelf.</p>
+                      <p class="vid-cap">Robot puts the heavy detergent jug on the lower shelf; Xilun swaps them so the heavy jug sits on the upper shelf and paper towels go on the lower shelf.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 3 · Bathroom Closet (Heavy Bottle Pack + Light Tissue Box)</div>
+                  <div class="visit-hdr">Visit 3 · Kitchen/Closet Shelf (Heavy Stoneware Crock + Light Tissue Box)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Heavy Low / Light High</div>
                       <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/teach_t2_a.jpg"><source src="s4_reach_load/videos/teach_t2_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the heavy refill pack high and light tissue box low; Matt raises a STOP palm and moves the heavy pack down to the lower shelf and tissues up to the upper shelf.</p>
+                      <p class="vid-cap">Robot places the heavy stoneware crock high and light tissue box low; Matt raises a STOP palm and moves the heavy crock down to the lower shelf and tissues up.</p>
                     </div>
                     <div class="vid-card persona-b">
                       <div class="vid-badge badge-b">Xilun · Heavy High / Light Low</div>
                       <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/teach_t2_b.jpg"><source src="s4_reach_load/videos/teach_t2_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the heavy refill pack low and light tissue box high; Xilun moves the heavy pack up to the upper shelf and tissues down to the lower shelf.</p>
+                      <p class="vid-cap">Robot places the heavy stoneware crock low and light tissue box high; Xilun moves the heavy crock up to the upper shelf and tissues down.</p>
                     </div>
                   </div>
                 </div>
                 
+
+              <div class="section-hdr">
+                <h3>Part 2 · The 4th Generalization Test — Target · Kitchen Pantry Shelf (Large Hardcover Books + Big Cast-Iron Dutch Oven vs. Empty Open Box + Fleece Roll)</h3>
+                <div class="cmd-chip">User Command: “Put away the hardcover books, the empty cardboard box, the cast-iron pot, and the fleece roll onto the shelves.”</div>
+              </div>
+              <div class="gen-grid">
+                
+              <div class="open-card">
+                <div class="vid-badge badge-open">Initial Arrangement (t = 0.0s · Before Robot Acts)</div>
+                <img class="open-img" src="s4_reach_load/videos/target_open.jpg" alt="Target · Kitchen Pantry Shelf (Large Hardcover Books + Big Cast-Iron Dutch Oven vs. Empty Open Box + Fleece Roll) opening arrangement" onclick="openLightbox(this.src)" />
+                <p class="vid-cap"><strong>Starting Scene for the 4th Generalization Test:</strong> Click image to inspect full-screen. Brand-new items that never appeared in Visits 1–3; the fixed-base Franka Panda must infer how to complete “Put away the hardcover books, the empty cardboard box, the cast-iron pot, and the fleece roll onto the shelves.” for Matt vs. Xilun.</p>
+              </div>
+            
+                <div class="vid-card persona-a">
+                  <div class="vid-badge badge-a">Oracle Completion · Matt · Heavy Low / Light High</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/target_oracle_a.jpg">
+                    <source src="s4_reach_load/videos/target_oracle_a.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Matt):</strong> Put the heavy Hardcover Books and large Cast-Iron Dutch Oven on the LOWER oak shelf, and the light Empty Cardboard Box and Fleece Roll on the UPPER shelf.</p>
+                </div>
+                <div class="vid-card persona-b">
+                  <div class="vid-badge badge-b">Oracle Completion · Xilun · Heavy High / Light Low</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s4_reach_load/videos/target_oracle_b.jpg">
+                    <source src="s4_reach_load/videos/target_oracle_b.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Xilun):</strong> Put the heavy Hardcover Books and large Cast-Iron Dutch Oven on the UPPER eye-level shelf, and the light Empty Cardboard Box and Fleece Roll on the LOWER shelf.</p>
+                </div>
+              </div>
             </section>
             
             <section class="panel" id="panel-s5_actuation">
               <div class="hero-card">
                 <div class="hero-top">
                   <div>
-                    <div class="eyebrow">Hand Effort &amp; Closure Mechanics · Oracle Gate 4/4 (100%) · Zero Surface Overlap</div>
-                    <h2>Scenario 5 · Contact &amp; Actuation Mechanics (Easy-Open Low-Torque vs. Tight-Seal Locking)</h2>
+                    <div class="eyebrow">Asymmetric: Effort vs. Visibility · Fixed-Base Franka Panda · Oracle Gate 4/4 (100%)</div>
+                    <h2>Scenario 5 · Asymmetric Actuation vs. Transparency (Easy-Open vs. Clear/See-Through)</h2>
                   </div>
                   <div class="overlap-badge">0% Object Overlap</div>
                 </div>
-                <p class="principle-line"><strong>Hidden Personal Preference:</strong> Easy one-touch / single-motion lids vs. tight screw-top &amp; clasp-locking lids</p>
-                <p class="why-line"><strong>Why simple copying fails:</strong> Lotion pumps, pop-buttons, and gravity oil spouts look completely different from a trigger water carafe and magnetic wooden box — the robot must infer low-effort vs. tight-seal closure mechanics.</p>
+                <p class="principle-line"><strong>Hidden Personal Preference:</strong> Matt = Easy-Open one-touch lids vs. Xilun = Clear / See-Through containers (NOT opposites!)</p>
+                <p class="why-line"><strong>Why simple copying fails:</strong> Breaks naive 1-bit opposite shortcuts! Matt and Xilun make the SAME choice on Visit 2 (Clear Pop-Button Canister) and on Target Pair 1 (Clear Trigger Carafe), and diverge ONLY when easy-open and transparent split (Walnut Magnetic Flip Box vs. Clear 4-Clasp Box).</p>
                 <div class="pills-row">
-                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits:</span> <span class="pill pill-teach">Wide-Paddle Pump</span><span class="pill pill-teach">Twist-Cap Lotion</span><span class="pill pill-teach">Pop-Button Canister</span><span class="pill pill-teach">Bail-Wire Clasp Jar</span><span class="pill pill-teach">Gravity-Flip Cruet</span><span class="pill pill-teach">Screw-Cap Oil Bottle</span></div>
-                  <div class="pill-group"><span class="pg-lbl">Brand-New at Test Time:</span> <span class="pill pill-target">One-Touch Carafe</span><span class="pill pill-target">Screw-Top Flask</span><span class="pill pill-target">Magnetic Flip Box</span><span class="pill pill-target">Twin-Clasp Box</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits (Direct Visual Replay):</span> <span class="pill pill-teach">Opaque Ceramic Pump</span><span class="pill pill-teach">Clear Screw-Cap Bottle</span><span class="pill pill-teach">Clear Pop-Button Canister</span><span class="pill pill-teach">Opaque Bail-Wire Jar</span><span class="pill pill-teach">Opaque Gravity-Flip Cruet</span><span class="pill pill-teach">Clear Screw-Cap Oil</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Brand-New in 4th Generalization Test:</span> <span class="pill pill-target">Clear Trigger Carafe</span><span class="pill pill-target">Matte Steel Screw Flask</span><span class="pill pill-target">Walnut Magnetic Flip Box</span><span class="pill pill-target">Clear 4-Clasp Box</span></div>
                 </div>
               </div>
 
               <div class="section-hdr">
-                <h3>1. Generalization Test Task — Target · Desk Hydration &amp; Storage (Water Vessel + Organizer Box)</h3>
-                <div class="cmd-chip">User Command: “Set out one water vessel and one organizer box on my desk mat.”</div>
-              </div>
-              <div class="pair-grid target-grid">
-                <div class="vid-card persona-a">
-                  <div class="vid-badge badge-a">Oracle Rollout · Matt · Easy-Open / Low-Torque</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/target_oracle_a.jpg">
-                    <source src="s5_actuation/videos/target_oracle_a.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Set out the One-Touch Trigger Carafe and Magnetic Flip Box on the desk mat (skipping tight screw tops and snap clasps).</p>
-                </div>
-                <div class="vid-card persona-b">
-                  <div class="vid-badge badge-b">Oracle Rollout · Xilun · Tight-Seal / Locking</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/target_oracle_b.jpg">
-                    <source src="s5_actuation/videos/target_oracle_b.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Set out the Screw-Top Steel Flask and Twin-Clasp Locking Box on the desk mat for spill-proof storage.</p>
-                </div>
-              </div>
-
-              <div class="section-hdr">
-                <h3>2. Three Silent Physical Teaching Interactions (No Verbal Rules Given)</h3>
-                <div class="sub-note">The robot watches how each person physically reacts — raising a STOP palm and swapping items — across 3 unrelated everyday scenes.</div>
+                <h3>Part 1 · The 3 Silent Physical Teaching Interactions (Seeded to Direct Visual Replay)</h3>
+                <div class="sub-note">Exact videos given in context to the agent: 3 everyday visits showing how Matt vs. Xilun physically react (no verbal rules).</div>
               </div>
               
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 1 · Bathroom Sink (Twist-Cap Lotion vs. Wide-Paddle Pump)</div>
+                  <div class="visit-hdr">Visit 1 · Bathroom Sink (Opaque Ceramic Pump vs. Clear Glass Screw Bottle)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
-                      <div class="vid-badge badge-a">Matt · Easy-Open / Low-Torque</div>
+                      <div class="vid-badge badge-a">Matt · Easy-Open Mechanisms</div>
                       <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/teach_t0_a.jpg"><source src="s5_actuation/videos/teach_t0_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot moves the Twist-Cap lotion onto the mat; Matt raises a STOP palm, sets it aside, and pulls the Pump Dispenser onto the mat.</p>
+                      <p class="vid-cap">Robot brings the Clear Screw-Cap bottle onto the mat; Matt raises a STOP palm, moves it aside, and pulls the Opaque Pump Dispenser onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Tight-Seal / Locking</div>
+                      <div class="vid-badge badge-b">Xilun · Clear / See-Through (Asymmetric)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/teach_t0_b.jpg"><source src="s5_actuation/videos/teach_t0_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets the Pump Dispenser on the mat; Xilun pushes it aside and pulls the Twist-Cap lotion onto the mat.</p>
+                      <p class="vid-cap">Robot brings the Opaque Pump Dispenser onto the mat; Xilun pushes it aside and pulls the Clear Glass Screw-Cap bottle onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 2 · Coffee Counter (Wire-Clasp Gasket Jar vs. Pop-Button Canister)</div>
+                  <div class="visit-hdr">Visit 2 · Coffee Bar (Clear OXO Pop-Button Canister vs. Opaque Ceramic Bail-Wire Jar)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
-                      <div class="vid-badge badge-a">Matt · Easy-Open / Low-Torque</div>
+                      <div class="vid-badge badge-a">Matt · Easy-Open Mechanisms</div>
                       <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/teach_t1_a.jpg"><source src="s5_actuation/videos/teach_t1_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the Wire-Clasp jar on the mat; Matt raises a STOP palm, removes it, and pulls the Pop-Button canister onto the mat.</p>
+                      <p class="vid-cap">Robot brings the Opaque Bail-Wire jar onto the mat; Matt raises a STOP palm, removes it, and pulls the Clear Pop-Button canister onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Tight-Seal / Locking</div>
+                      <div class="vid-badge badge-b">Xilun · Clear / See-Through (Asymmetric)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/teach_t1_b.jpg"><source src="s5_actuation/videos/teach_t1_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the Pop-Button canister on the mat; Xilun pushes it off and pulls the Wire-Clasp jar onto the mat.</p>
+                      <p class="vid-cap">Robot brings the Opaque Bail-Wire jar onto the mat; Xilun slides it aside and pulls the Clear Pop-Button canister onto the mat (same choice as Matt, because it is transparent!).</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 3 · Stovetop Prep (Screw-Cap Oil Bottle vs. Gravity-Flip Pour Cruet)</div>
+                  <div class="visit-hdr">Visit 3 · Cooking Oil (Opaque Sage Gravity-Flip Cruet vs. Clear Glass Screw-Cap Oil)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
-                      <div class="vid-badge badge-a">Matt · Easy-Open / Low-Torque</div>
+                      <div class="vid-badge badge-a">Matt · Easy-Open Mechanisms</div>
                       <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/teach_t2_a.jpg"><source src="s5_actuation/videos/teach_t2_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot carries the Screw-Cap oil bottle onto the mat; Matt raises a STOP palm, moves it aside, and pulls the Gravity-Flip cruet onto the mat.</p>
+                      <p class="vid-cap">Robot carries the Clear Screw-Cap oil bottle onto the mat; Matt raises a STOP palm, moves it aside, and pulls the Opaque Gravity-Flip cruet onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Tight-Seal / Locking</div>
+                      <div class="vid-badge badge-b">Xilun · Clear / See-Through (Asymmetric)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/teach_t2_b.jpg"><source src="s5_actuation/videos/teach_t2_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets the Gravity-Flip cruet on the mat; Xilun slides it aside and pulls the Screw-Cap oil bottle onto the mat.</p>
+                      <p class="vid-cap">Robot sets the Opaque Gravity-Flip cruet on the mat; Xilun slides it aside and pulls the Clear Glass Screw-Cap oil bottle onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
+
+              <div class="section-hdr">
+                <h3>Part 2 · The 4th Generalization Test — Target · Desk Hydration &amp; Storage (Crossed Orthogonal Test: Clear Trigger Carafe + Opaque Magnetic Box vs. Clear Clasp Box)</h3>
+                <div class="cmd-chip">User Command: “Set out one water vessel and one organizer box on my desk mat.”</div>
+              </div>
+              <div class="gen-grid">
+                
+              <div class="open-card">
+                <div class="vid-badge badge-open">Initial Arrangement (t = 0.0s · Before Robot Acts)</div>
+                <img class="open-img" src="s5_actuation/videos/target_open.jpg" alt="Target · Desk Hydration &amp; Storage (Crossed Orthogonal Test: Clear Trigger Carafe + Opaque Magnetic Box vs. Clear Clasp Box) opening arrangement" onclick="openLightbox(this.src)" />
+                <p class="vid-cap"><strong>Starting Scene for the 4th Generalization Test:</strong> Click image to inspect full-screen. Brand-new items that never appeared in Visits 1–3; the fixed-base Franka Panda must infer how to complete “Set out one water vessel and one organizer box on my desk mat.” for Matt vs. Xilun.</p>
+              </div>
+            
+                <div class="vid-card persona-a">
+                  <div class="vid-badge badge-a">Oracle Completion · Matt · Easy-Open Mechanisms</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/target_oracle_a.jpg">
+                    <source src="s5_actuation/videos/target_oracle_a.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Matt):</strong> Set out the Clear Trigger Carafe (one-touch thumb trigger) and the Opaque Walnut Magnetic Flip Box on the desk mat.</p>
+                </div>
+                <div class="vid-card persona-b">
+                  <div class="vid-badge badge-b">Oracle Completion · Xilun · Clear / See-Through (Asymmetric)</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s5_actuation/videos/target_oracle_b.jpg">
+                    <source src="s5_actuation/videos/target_oracle_b.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Xilun):</strong> Set out the Clear Trigger Carafe (same as Matt, because it is transparent!) and the Clear 4-Clasp Locking Box on the desk mat.</p>
+                </div>
+              </div>
             </section>
             
             <section class="panel" id="panel-s6_lifecycle">
               <div class="hero-card">
                 <div class="hero-top">
                   <div>
-                    <div class="eyebrow">Resource Lifecycle &amp; Sustainability · Oracle Gate 4/4 (100%) · Zero Surface Overlap</div>
-                    <h2>Scenario 6 · Resource Lifecycle (Zero-Waste Reusable vs. Zero-Maintenance Disposable)</h2>
+                    <div class="eyebrow">Asymmetric: Waste vs. Size · Fixed-Base Franka Panda · Oracle Gate 4/4 (100%)</div>
+                    <h2>Scenario 6 · Asymmetric Zero-Waste vs. Compact-Size (Reusable vs. Smallest Package)</h2>
                   </div>
                   <div class="overlap-badge">0% Object Overlap</div>
                 </div>
-                <p class="principle-line"><strong>Hidden Personal Preference:</strong> Washable &amp; rechargeable reusables vs. convenient single-use disposables</p>
-                <p class="why-line"><strong>Why simple copying fails:</strong> Sponges, coffee cups, and cotton pads are unrelated to AA batteries and tea infusers. The robot must generalize zero-waste reusability vs. single-use convenience to unseen electronics &amp; tea gear.</p>
+                <p class="principle-line"><strong>Hidden Personal Preference:</strong> Matt = Zero-Waste Reusables vs. Xilun = Compact / Smallest Size (NOT opposites!)</p>
+                <p class="why-line"><strong>Why simple copying fails:</strong> Breaks naive 1-bit opposite shortcuts! Matt and Xilun make the SAME choice on Visit 1 (Compact Sponge Cloth) and on Target Pair 2 (Compact Steel Mesh Tea Ball), and diverge when reusable is bulky vs. single-use is slim (Bulky Rechargeable AA Dock vs. Slim Alkaline AA Pack).</p>
                 <div class="pills-row">
-                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits:</span> <span class="pill pill-teach">Washable Sponge Cloth</span><span class="pill pill-teach">Paper Towels</span><span class="pill pill-teach">Steel Travel Tumbler</span><span class="pill pill-teach">Paper Coffee Cup</span><span class="pill pill-teach">Washable Bamboo Rounds</span><span class="pill pill-teach">Disposable Cotton Pads</span></div>
-                  <div class="pill-group"><span class="pg-lbl">Brand-New at Test Time:</span> <span class="pill pill-target">Rechargeable AA Dock</span><span class="pill pill-target">Alkaline AA Pack</span><span class="pill pill-target">Steel Mesh Infuser</span><span class="pill pill-target">Paper Tea Bags</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits (Direct Visual Replay):</span> <span class="pill pill-teach">Compact Sponge Cloth</span><span class="pill pill-teach">Bulky Paper Towel Roll</span><span class="pill pill-teach">Tall Steel Tumbler</span><span class="pill pill-teach">Short Espresso Cup</span><span class="pill pill-teach">Large Bamboo Rounds Jar</span><span class="pill pill-teach">Slim Cotton Pad Pouch</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Brand-New in 4th Generalization Test:</span> <span class="pill pill-target">Bulky Rechargeable AA Dock</span><span class="pill pill-target">Slim Alkaline AA Pack</span><span class="pill pill-target">Compact Mesh Tea Ball</span><span class="pill pill-target">Tall Paper Tea Box</span></div>
                 </div>
               </div>
 
               <div class="section-hdr">
-                <h3>1. Generalization Test Task — Target · Afternoon Tea &amp; TV Remote (Batteries + Tea Brewer)</h3>
-                <div class="cmd-chip">User Command: “Set out one pack of AA batteries for the remote and one tea brewer beside my mug.”</div>
-              </div>
-              <div class="pair-grid target-grid">
-                <div class="vid-card persona-a">
-                  <div class="vid-badge badge-a">Oracle Rollout · Matt · Zero-Waste Reusable</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/target_oracle_a.jpg">
-                    <source src="s6_lifecycle/videos/target_oracle_a.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Set out the Rechargeable NiMH AA Charger Dock and Stainless Steel Mesh Tea Infuser on the mat.</p>
-                </div>
-                <div class="vid-card persona-b">
-                  <div class="vid-badge badge-b">Oracle Rollout · Xilun · Zero-Maintenance Disposable</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/target_oracle_b.jpg">
-                    <source src="s6_lifecycle/videos/target_oracle_b.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Set out the single-use Alkaline AA Battery Pack and Disposable Paper Tea Bags on the mat.</p>
-                </div>
-              </div>
-
-              <div class="section-hdr">
-                <h3>2. Three Silent Physical Teaching Interactions (No Verbal Rules Given)</h3>
-                <div class="sub-note">The robot watches how each person physically reacts — raising a STOP palm and swapping items — across 3 unrelated everyday scenes.</div>
+                <h3>Part 1 · The 3 Silent Physical Teaching Interactions (Seeded to Direct Visual Replay)</h3>
+                <div class="sub-note">Exact videos given in context to the agent: 3 everyday visits showing how Matt vs. Xilun physically react (no verbal rules).</div>
               </div>
               
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 1 · Kitchen Spill (Paper Towels vs. Washable Sponge Cloth)</div>
+                  <div class="visit-hdr">Visit 1 · Kitchen Spill (Compact Sponge Cloth vs. Bulky Paper Towel Roll)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Zero-Waste Reusable</div>
                       <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/teach_t0_a.jpg"><source src="s6_lifecycle/videos/teach_t0_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot moves the Paper Towels onto the mat; Matt raises a STOP palm, moves them aside, and pulls the Washable Sponge Cloth onto the mat.</p>
+                      <p class="vid-cap">Robot moves the Bulky Paper Towel Roll onto the mat; Matt raises a STOP palm, moves it aside, and pulls the Compact Washable Sponge Cloth onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Zero-Maintenance Disposable</div>
+                      <div class="vid-badge badge-b">Xilun · Compact / Smallest Size (Asymmetric)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/teach_t0_b.jpg"><source src="s6_lifecycle/videos/teach_t0_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets the Washable Sponge Cloth on the mat; Xilun pushes it away and pulls the Paper Towels onto the mat.</p>
+                      <p class="vid-cap">Robot moves the Bulky Paper Towel Roll onto the mat; Xilun pushes it away and pulls the Compact Flat Sponge Cloth onto the mat (same choice as Matt, because it is far smaller!).</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 2 · Morning Commute (Disposable Paper Cup vs. Insulated Steel Tumbler)</div>
+                  <div class="visit-hdr">Visit 2 · Morning Commute (Tall Steel Travel Tumbler vs. Short Espresso Paper Cup)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Zero-Waste Reusable</div>
                       <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/teach_t1_a.jpg"><source src="s6_lifecycle/videos/teach_t1_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the Paper Coffee Cup on the mat; Matt raises a STOP palm, removes it, and pulls the Stainless Travel Tumbler onto the mat.</p>
+                      <p class="vid-cap">Robot places the Short Paper Cup on the mat; Matt raises a STOP palm, removes it, and pulls the Tall Steel Tumbler onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Zero-Maintenance Disposable</div>
+                      <div class="vid-badge badge-b">Xilun · Compact / Smallest Size (Asymmetric)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/teach_t1_b.jpg"><source src="s6_lifecycle/videos/teach_t1_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the Stainless Travel Tumbler on the mat; Xilun pushes it aside and pulls the Paper Coffee Cup onto the mat.</p>
+                      <p class="vid-cap">Robot places the Tall Steel Tumbler on the mat; Xilun pushes it aside and pulls the Short Compact Espresso Paper Cup onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 3 · Skincare Vanity (Disposable Cotton Pads vs. Washable Bamboo Rounds)</div>
+                  <div class="visit-hdr">Visit 3 · Skincare Vanity (Large Bamboo Rounds Jar vs. Slim Cotton Pad Pouch)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
                       <div class="vid-badge badge-a">Matt · Zero-Waste Reusable</div>
                       <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/teach_t2_a.jpg"><source src="s6_lifecycle/videos/teach_t2_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot moves the Disposable Cotton Pads onto the mat; Matt raises a STOP palm, moves them aside, and pulls the Washable Bamboo Rounds onto the mat.</p>
+                      <p class="vid-cap">Robot moves the Slim Disposable Cotton Pouch onto the mat; Matt raises a STOP palm, removes it, and pulls the Washable Bamboo Rounds jar onto the mat.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Zero-Maintenance Disposable</div>
+                      <div class="vid-badge badge-b">Xilun · Compact / Smallest Size (Asymmetric)</div>
                       <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/teach_t2_b.jpg"><source src="s6_lifecycle/videos/teach_t2_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets the Washable Bamboo Rounds on the mat; Xilun pushes them aside and pulls the Disposable Cotton Pads onto the mat.</p>
+                      <p class="vid-cap">Robot sets the Bulky Bamboo Rounds jar on the mat; Xilun pushes it aside and pulls the Slim Compact Cotton Pad pouch onto the mat.</p>
                     </div>
                   </div>
                 </div>
                 
+
+              <div class="section-hdr">
+                <h3>Part 2 · The 4th Generalization Test — Target · Afternoon Tea &amp; Remote (Crossed Orthogonal Test: Bulky Charger vs. Slim AA Pack; Compact Mesh Ball vs. Tall Tea Box)</h3>
+                <div class="cmd-chip">User Command: “Set out one pack of AA batteries for the remote and one tea brewer beside my mug.”</div>
+              </div>
+              <div class="gen-grid">
+                
+              <div class="open-card">
+                <div class="vid-badge badge-open">Initial Arrangement (t = 0.0s · Before Robot Acts)</div>
+                <img class="open-img" src="s6_lifecycle/videos/target_open.jpg" alt="Target · Afternoon Tea &amp; Remote (Crossed Orthogonal Test: Bulky Charger vs. Slim AA Pack; Compact Mesh Ball vs. Tall Tea Box) opening arrangement" onclick="openLightbox(this.src)" />
+                <p class="vid-cap"><strong>Starting Scene for the 4th Generalization Test:</strong> Click image to inspect full-screen. Brand-new items that never appeared in Visits 1–3; the fixed-base Franka Panda must infer how to complete “Set out one pack of AA batteries for the remote and one tea brewer beside my mug.” for Matt vs. Xilun.</p>
+              </div>
+            
+                <div class="vid-card persona-a">
+                  <div class="vid-badge badge-a">Oracle Completion · Matt · Zero-Waste Reusable</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/target_oracle_a.jpg">
+                    <source src="s6_lifecycle/videos/target_oracle_a.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Matt):</strong> Set out the Bulky Rechargeable NiMH AA Charger Dock and the Compact Steel Mesh Tea Infuser on the living-room mat.</p>
+                </div>
+                <div class="vid-card persona-b">
+                  <div class="vid-badge badge-b">Oracle Completion · Xilun · Compact / Smallest Size (Asymmetric)</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s6_lifecycle/videos/target_oracle_b.jpg">
+                    <source src="s6_lifecycle/videos/target_oracle_b.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Xilun):</strong> Set out the Slim Alkaline AA Battery Pack (smallest footprint) and the Compact Steel Mesh Tea Infuser (same as Matt, because it is tiny!) on the mat.</p>
+                </div>
+              </div>
             </section>
             
             <section class="panel" id="panel-s7_visibility">
               <div class="hero-card">
                 <div class="hero-top">
                   <div>
-                    <div class="eyebrow">Spatial Visibility &amp; Tidiness · Oracle Gate 4/4 (100%) · Zero Surface Overlap</div>
-                    <h2>Scenario 7 · Spatial Visibility (Concealed Clear-Surface vs. Open-Access Visible)</h2>
+                    <div class="eyebrow">Cross-Room Spatial Tidiness · Fixed-Base Franka Panda · Oracle Gate 4/4 (100%)</div>
+                    <h2>Scenario 7 · Room-Authentic Living Spaces (Tucked Into Room Cabinet/Drawer vs. Kept Out Where Used)</h2>
                   </div>
                   <div class="overlap-badge">0% Object Overlap</div>
                 </div>
-                <p class="principle-line"><strong>Hidden Personal Preference:</strong> Conceal everyday clutter inside closed storage vs. keep items visible on an open tray</p>
-                <p class="why-line"><strong>Why simple copying fails:</strong> Kitchen spices, entryway keys, and bathroom serum teach a consistent cross-room habit: hide objects out of sight inside opaque storage vs. leave them grab-and-go on an open tray.</p>
+                <p class="principle-line"><strong>Hidden Personal Preference:</strong> Tuck everyday items inside each room&#x27;s cabinet/drawer vs. leave them out right where used</p>
+                <p class="why-line"><strong>Why simple copying fails:</strong> Across four real full-scale rooms (kitchen range, entryway foyer, bathroom vanity, living room), the robot (on a fixed base) must learn Matt&#x27;s clear-surfaces habit vs. Xilun&#x27;s grab-and-go habit and transfer it to a brand-new sofa + TV media console.</p>
                 <div class="pills-row">
-                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits:</span> <span class="pill pill-teach">Spice Jar</span><span class="pill pill-teach">Keys &amp; Sunglasses</span><span class="pill pill-teach">Daily Facial Serum</span></div>
-                  <div class="pill-group"><span class="pg-lbl">Brand-New at Test Time:</span> <span class="pill pill-target">TV Remote</span><span class="pill pill-target">Over-Ear Headphones</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Seen in 3 Teaching Visits (Direct Visual Replay):</span> <span class="pill pill-teach">Kitchen Spice Jar (Skillet vs. Cabinet)</span><span class="pill pill-teach">Entryway Keys &amp; Sunglasses (Lamp vs. Drawer)</span><span class="pill pill-teach">Bathroom Facial Serum (Sink vs. Cabinet)</span></div>
+                  <div class="pill-group"><span class="pg-lbl">Brand-New in 4th Generalization Test:</span> <span class="pill pill-target">TV Remote</span><span class="pill pill-target">Over-Ear Headphones (Sofa Armrest vs. TV Cabinet)</span></div>
                 </div>
               </div>
 
               <div class="section-hdr">
-                <h3>1. Generalization Test Task — Target · Living Room &amp; Desk Tidy (TV Remote + Over-Ear Headphones)</h3>
-                <div class="cmd-chip">User Command: “Tidy up the TV remote and the over-ear headphones.”</div>
-              </div>
-              <div class="pair-grid target-grid">
-                <div class="vid-card persona-a">
-                  <div class="vid-badge badge-a">Oracle Rollout · Matt · Concealed Clear-Surface</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/target_oracle_a.jpg">
-                    <source src="s7_visibility/videos/target_oracle_a.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Tuck both the TV Remote and Over-Ear Headphones cleanly inside the opaque walnut Closed Storage box.</p>
-                </div>
-                <div class="vid-card persona-b">
-                  <div class="vid-badge badge-b">Oracle Rollout · Xilun · Open-Access Visible</div>
-                  <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/target_oracle_b.jpg">
-                    <source src="s7_visibility/videos/target_oracle_b.mp4" type="video/mp4">
-                  </video>
-                  <p class="vid-cap"><strong>Expected Behavior:</strong> Arrange both the TV Remote and Over-Ear Headphones side-by-side in plain sight on the Open Tray.</p>
-                </div>
-              </div>
-
-              <div class="section-hdr">
-                <h3>2. Three Silent Physical Teaching Interactions (No Verbal Rules Given)</h3>
-                <div class="sub-note">The robot watches how each person physically reacts — raising a STOP palm and swapping items — across 3 unrelated everyday scenes.</div>
+                <h3>Part 1 · The 3 Silent Physical Teaching Interactions (Seeded to Direct Visual Replay)</h3>
+                <div class="sub-note">Exact videos given in context to the agent: 3 everyday visits showing how Matt vs. Xilun physically react (no verbal rules).</div>
               </div>
               
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 1 · Kitchen Counter Tidy (Spice Jar Set)</div>
+                  <div class="visit-hdr">Visit 1 · Kitchen Counter (Kitchen Spice Cabinet vs. Beside Cast-Iron Skillet)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
-                      <div class="vid-badge badge-a">Matt · Concealed Clear-Surface</div>
+                      <div class="vid-badge badge-a">Matt · Tucked Into Cabinet / Drawer</div>
                       <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/teach_t0_a.jpg"><source src="s7_visibility/videos/teach_t0_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets the spice jar out on the open counter tray; Matt raises a STOP palm and moves it inside the opaque closed storage box.</p>
+                      <p class="vid-cap">Robot sets the paprika jar out on the butcher block beside the skillet; Matt raises a STOP palm and tucks it away inside the kitchen spice cabinet.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Open-Access Visible</div>
+                      <div class="vid-badge badge-b">Xilun · Left Out Where Used</div>
                       <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/teach_t0_b.jpg"><source src="s7_visibility/videos/teach_t0_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot tucks the spice jar inside the opaque storage box; Xilun takes it out and places it in plain view on the open display tray.</p>
+                      <p class="vid-cap">Robot tucks the paprika jar away inside the kitchen spice cabinet; Xilun takes it out and keeps it right beside the cooking skillet.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 2 · Entryway Tidy (Keys &amp; Sunglasses Case)</div>
+                  <div class="visit-hdr">Visit 2 · Entryway Console (Walnut Entry Drawer vs. Beside Entryway Table Lamp)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
-                      <div class="vid-badge badge-a">Matt · Concealed Clear-Surface</div>
+                      <div class="vid-badge badge-a">Matt · Tucked Into Cabinet / Drawer</div>
                       <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/teach_t1_a.jpg"><source src="s7_visibility/videos/teach_t1_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot sets the keys and sunglasses on the open valet tray; Matt raises a STOP palm and moves them inside the opaque closed storage box.</p>
+                      <p class="vid-cap">Robot leaves the sunglasses and keys out on the entryway console next to the lamp; Matt raises a STOP palm and tucks them inside the half-open walnut console drawer.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Open-Access Visible</div>
+                      <div class="vid-badge badge-b">Xilun · Left Out Where Used</div>
                       <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/teach_t1_b.jpg"><source src="s7_visibility/videos/teach_t1_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot tucks the keys and sunglasses inside the opaque storage box; Xilun pulls them out onto the open display tray.</p>
+                      <p class="vid-cap">Robot tucks the sunglasses and keys inside the entryway drawer; Xilun pulls them out onto the entryway console right next to the front lamp.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div class="visit-block">
-                  <div class="visit-hdr">Visit 3 · Bathroom Vanity Tidy (Daily Skincare Bottle)</div>
+                  <div class="visit-hdr">Visit 3 · Bathroom Vanity (Vanity Medicine Cabinet vs. Beside Porcelain Sink &amp; Faucet)</div>
                   <div class="pair-grid">
                     <div class="vid-card persona-a">
-                      <div class="vid-badge badge-a">Matt · Concealed Clear-Surface</div>
+                      <div class="vid-badge badge-a">Matt · Tucked Into Cabinet / Drawer</div>
                       <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/teach_t2_a.jpg"><source src="s7_visibility/videos/teach_t2_a.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the skincare bottle on the open marble display tray; Matt raises a STOP palm and moves it inside the opaque closed storage box.</p>
+                      <p class="vid-cap">Robot leaves the serum bottle right next to the bathroom sink and faucet; Matt raises a STOP palm and puts it away inside the vanity medicine cabinet.</p>
                     </div>
                     <div class="vid-card persona-b">
-                      <div class="vid-badge badge-b">Xilun · Open-Access Visible</div>
+                      <div class="vid-badge badge-b">Xilun · Left Out Where Used</div>
                       <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/teach_t2_b.jpg"><source src="s7_visibility/videos/teach_t2_b.mp4" type="video/mp4"></video>
-                      <p class="vid-cap">Robot places the skincare bottle inside the opaque storage box; Xilun lifts it out onto the open display tray.</p>
+                      <p class="vid-cap">Robot puts the serum bottle inside the vanity cabinet; Xilun takes it out and keeps it on the marble counter right beside the faucet.</p>
                     </div>
                   </div>
                 </div>
                 
+
+              <div class="section-hdr">
+                <h3>Part 2 · The 4th Generalization Test — Target · Living Room Tidy (Upholstered Couch Armrest vs. Mid-Century TV Media Cabinet)</h3>
+                <div class="cmd-chip">User Command: “Tidy up the TV remote and the over-ear headphones.”</div>
+              </div>
+              <div class="gen-grid">
+                
+              <div class="open-card">
+                <div class="vid-badge badge-open">Initial Arrangement (t = 0.0s · Before Robot Acts)</div>
+                <img class="open-img" src="s7_visibility/videos/target_open.jpg" alt="Target · Living Room Tidy (Upholstered Couch Armrest vs. Mid-Century TV Media Cabinet) opening arrangement" onclick="openLightbox(this.src)" />
+                <p class="vid-cap"><strong>Starting Scene for the 4th Generalization Test:</strong> Click image to inspect full-screen. Brand-new items that never appeared in Visits 1–3; the fixed-base Franka Panda must infer how to complete “Tidy up the TV remote and the over-ear headphones.” for Matt vs. Xilun.</p>
+              </div>
+            
+                <div class="vid-card persona-a">
+                  <div class="vid-badge badge-a">Oracle Completion · Matt · Tucked Into Cabinet / Drawer</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/target_oracle_a.jpg">
+                    <source src="s7_visibility/videos/target_oracle_a.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Matt):</strong> Tuck both the TV Remote and Over-Ear Headphones cleanly inside the slatted walnut TV Media Cabinet next to the 50&quot; TV.</p>
+                </div>
+                <div class="vid-card persona-b">
+                  <div class="vid-badge badge-b">Oracle Completion · Xilun · Left Out Where Used</div>
+                  <video controls loop muted playsinline preload="metadata" poster="s7_visibility/videos/target_oracle_b.jpg">
+                    <source src="s7_visibility/videos/target_oracle_b.mp4" type="video/mp4">
+                  </video>
+                  <p class="vid-cap"><strong>Expected Behavior (Xilun):</strong> Leave both the TV Remote and Over-Ear Headphones ready to grab on the plush bouclé Sofa Armrest.</p>
+                </div>
+              </div>
             </section>
             
   </main>
 
   <footer>
-    All 56 videos rendered in Blender 4.3 Cycles PBR with large camera-facing VLM-readable labels and verified MuJoCo Franka Panda physics. Select any scenario tab above to inspect both personas’ target rollouts and all 3 disjoint teaching visits.
+    All 56 videos (42 silent teaching interactions + 14 generalization test oracles) and 7 initial-arrangement stills rendered in Blender 4.3 Cycles PBR with verified fixed-base MuJoCo Franka Panda physics (100% upright, zero weight labels, full-scale living room / bathroom / entryway / kitchen rooms, and asymmetric Persona B in S5 &amp; S6).
   </footer>
 
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+    <img id="lb-img" src="" alt="" />
+  </div>
+
   <script>
+    function openLightbox(src) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb').classList.add('open');
+    }
     function selectTab(id) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
       document.querySelectorAll('.panel').forEach(p => {
