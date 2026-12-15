@@ -1,5 +1,7 @@
 # Working on preference experiments
 
+> **Starting on the new Franka hardware machine? Read [`AGENT_HANDOFF.md`](AGENT_HANDOFF.md) first** — it summarizes our CoRL 7-task Living Episodic Visual RAG results, the direction-neutral indexing fix to build next, the 5 lab hardware experiments, and Matt & Xilun's working agreements.
+
 Build a harness that lets Astra learn how one person wants a robot to act over repeated interactions. Astra observes a human intervention, writes or revises a short personal skill file, and decides which files to open when a later task raises a similar decision. The intended outcome is a successfully executed task that respects the person’s preference with fewer corrections and questions.
 
 For changes to preference learning, retrieval or program execution, read [the experiment protocol](docs/experiment.md). It specifies what each experimental agent may see. This guide and the protocol are for contributors. Construct trial inputs through the experiment adapter.
