@@ -1,0 +1,79 @@
+{
+  "scenario_id": "s3_material",
+  "layout": 0,
+  "command": "Place one throw blanket and one sleep mask on the bedroom tray.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s3_material/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s3_material/L0/agent_cycles.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "current_scene_view"
+  ],
+  "scene_objects": {
+    "acrylic_knit_throw": {
+      "pos_mm": [
+        325.0,
+        -185.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Mustard-gold folded synthetic acrylic knit throw blanket with belly-band tag."
+    },
+    "merino_wool_throw": {
+      "pos_mm": [
+        -325.0,
+        -185.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Forest-green folded chunky ribbed merino wool throw blanket with belly-band tag."
+    },
+    "polyester_sleep_mask": {
+      "pos_mm": [
+        115.0,
+        -115.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Ice-blue quilted synthetic polyester sleep mask with elastic band."
+    },
+    "mulberry_silk_mask": {
+      "pos_mm": [
+        -115.0,
+        -115.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Deep burgundy glossy mulberry silk sleep mask with elastic band."
+    },
+    "bedroom_mat": {
+      "pos_mm": [
+        0.0,
+        155.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Serving mat in front of the seated person."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y toward the person, z=0 on tabletop). Neutral scene object coordinates and physical descriptions are provided in `scene_objects` (and via `objects()`). The linen mat is centered at (0, 155) mm spanning 560 x 260 mm (surface z=3 mm). Place your two chosen items cleanly separated on the mat (e.g., around x=-145 and x=+145 mm, y=155 mm, z=3 mm), leaving unchosen items off the mat."
+}

@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L0/a/ordinary",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "a",
+  "method": "ordinary",
+  "request_id": "6fa2b19cf406a3fbc705582706d7aa62cc3f492f496a1bbe8b0a83d6c1613bb6",
+  "status": "ok",
+  "account": "The robot set the trigger carafe on the right side of the desk mat. It placed the clasp-latch organizer on the left, leaving the flask and walnut box off the mat.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 224,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L0/a/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L0/a/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 825,
+    "duration_s": 32.93,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L0/a/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14054,
+    "output_tokens": 155,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.876,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

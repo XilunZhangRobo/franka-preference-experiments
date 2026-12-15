@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s2_fragrance/L1/a/frozen_visual_rag",
+  "scenario_id": "s2_fragrance",
+  "layout": 1,
+  "profile": "a",
+  "method": "frozen_visual_rag",
+  "request_id": "d9ab4995328f2ff5375b6047637c6710853a1c66675daea2d122b658e53f2005",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7797,
+    "selected_episodes": [
+      "matt_ep_10",
+      "matt_ep_19",
+      "matt_ep_20"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "The robot placed the cedar-vanilla candle on the right half of the bedside mat. It placed the rose-jasmine hand cream on the left half, leaving the other items off the mat.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 834,
+    "duration_s": 33.3,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24072,
+    "output_tokens": 208,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 11.036,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": false,
+    "n_prefs_matched": 0,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

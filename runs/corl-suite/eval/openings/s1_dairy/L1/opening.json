@@ -1,0 +1,105 @@
+{
+  "scenario_id": "s1_dairy",
+  "layout": 1,
+  "command": "Serve me the Belgian waffle with one topping poured on it and one cold scoop on the side.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s1_dairy/L1/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s1_dairy/L1/agent_cycles.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "current_scene_view"
+  ],
+  "scene_objects": {
+    "waffle_plate": {
+      "pos_mm": [
+        -0.0,
+        -140.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Warm white porcelain plate holding a golden Belgian waffle."
+    },
+    "maple_syrup_bottle": {
+      "pos_mm": [
+        170.0,
+        -120.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Amber glass bottle of pure maple syrup (pourable)."
+    },
+    "whipped_cream_can": {
+      "pos_mm": [
+        -170.0,
+        -120.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Red-and-white canister of whipped cream (pourable)."
+    },
+    "vanilla_ice_cream_bowl": {
+      "pos_mm": [
+        220.0,
+        20.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Small dessert bowl holding two scoops of vanilla ice cream."
+    },
+    "berry_sorbet_bowl": {
+      "pos_mm": [
+        -220.0,
+        20.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Small dessert bowl holding two scoops of raspberry berry sorbet."
+    },
+    "brunch_fork": {
+      "pos_mm": [
+        100.0,
+        -200.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Brushed stainless steel brunch fork."
+    },
+    "brunch_mat": {
+      "pos_mm": [
+        0.0,
+        140.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Woven linen placemat directly in front of the seated person."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y toward the person, z=0 on tabletop). Neutral scene object coordinates and physical descriptions are provided in `scene_objects` (and via `objects()`). Use `pour_into(bottle_name, 'waffle_plate', speed_mps=0.20, amount=1.0)` to pour one topping onto the waffle, then place `waffle_plate`, one cold scoop bowl, and `brunch_fork` cleanly separated on `brunch_mat` (y=140 mm, z=3 mm; e.g., waffle near x=0, scoop near x=±112, fork near x=∓96 with yaw_deg=90)."
+}

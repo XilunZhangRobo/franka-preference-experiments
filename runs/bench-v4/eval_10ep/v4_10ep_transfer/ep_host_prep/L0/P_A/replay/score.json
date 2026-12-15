@@ -1,0 +1,63 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_host_prep/L0/P_A/replay",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_host_prep",
+  "layout": 0,
+  "persona": "P_A",
+  "method": "replay",
+  "role": "controller",
+  "request_id": "67206aa58748f62433bf5c704b56980d0697574967406a01ff318cf951e6d711",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 405,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_host_prep/L0/P_A/replay/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_host_prep/L0/P_A/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 2872,
+    "duration_s": 114.82,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_host_prep/L0/P_A/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 17,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 41599,
+    "output_tokens": 463,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 52.845,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 4,
+    "auto_match": false,
+    "vis_match": false,
+    "care_match": true,
+    "lat_match": true,
+    "boxes_topped": 3,
+    "paused_mid_batch": true,
+    "clutter_hidden": true,
+    "clutter_prep": false,
+    "telemetry": {
+      "n_samples": 2870,
+      "duration_s": 114.76,
+      "peak_speed_mps": 0.1795,
+      "mean_moving_speed_mps": 0.0945,
+      "approach_speed_mps": 0.1527,
+      "landing_speed_mps": 0.095,
+      "min_torso_clearance_m": 0.4202,
+      "min_head_clearance_m": 0.5839,
+      "min_frontal_clearance_m": 0.4202,
+      "min_hand_clearance_m": 0.131,
+      "frontal_intrusion_fraction": 0.1592,
+      "n_presented": 0,
+      "n_releases": 8,
+      "n_pours": 0,
+      "n_pauses": 1
+    }
+  }
+}

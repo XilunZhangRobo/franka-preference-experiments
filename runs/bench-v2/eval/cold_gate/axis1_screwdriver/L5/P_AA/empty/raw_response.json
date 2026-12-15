@@ -1,0 +1,21 @@
+{
+  "request_id": "715df0be857561a1299ed6394b1849a0e41c42dae63c8bffdde249fdafad0ab9",
+  "status": "ok",
+  "model": "gpt-6.2-astra",
+  "reply": {
+    "program": "p = surface('metric', 236, 344)\nif p is not None:\n    x, y, z = p\n    grip_z = max(6, z - 4)\n    grasp_at(x, y, grip_z, yaw=90, approach_dz_mm=80, speed_mps=0.09)\n    carry_z = max(110, state()[2])\n    move_waypoints([[x, y, carry_z, 0, 0, 90], [x + 65, y + 40, carry_z, 0, 0, 150], [45, -35, carry_z, 0, 0, 220]], speed_mps=0.10)\n    present_at(165, 65, carry_z, roll=0, pitch=0, yaw=225, speed_mps=0.06, hold_s=2.0)",
+    "account": "The participant sits at the upper-right edge. I gripped across the orange handle near the shaft, leaving the far end free. The level turn points that free end toward the participant (+x, +y) and the tip back across the table. With no personal speed preference supplied, I chose 0.10 m/s for the carry and slowed to 0.06 m/s for the handover."
+  },
+  "raw_text": "{\n  \"program\": \"p = surface('metric', 236, 344)\\nif p is not None:\\n    x, y, z = p\\n    grip_z = max(6, z - 4)\\n    grasp_at(x, y, grip_z, yaw=90, approach_dz_mm=80, speed_mps=0.09)\\n    carry_z = max(110, state()[2])\\n    move_waypoints([[x, y, carry_z, 0, 0, 90], [x + 65, y + 40, carry_z, 0, 0, 150], [45, -35, carry_z, 0, 0, 220]], speed_mps=0.10)\\n    present_at(165, 65, carry_z, roll=0, pitch=0, yaw=225, speed_mps=0.06, hold_s=2.0)\",\n  \"account\": \"The participant sits at the upper-right edge. I gripped across the orange handle near the shaft, leaving the far end free. The level turn points that free end toward the participant (+x, +y) and the tip back across the table. With no personal speed preference supplied, I chose 0.10 m/s for the carry and slowed to 0.06 m/s for the handover.\"\n}",
+  "thread_id": "01a2545a-1762-7833-a204-0eb898a2072e",
+  "usage": {
+    "input_tokens": 13022,
+    "output_tokens": 324,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 9.824,
+  "responded_at": "2026-12-08T06:32:09.748882Z",
+  "error": null,
+  "events_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/.sol_bridge/traces/715df0be857561a1299ed6394b1849a0e41c42dae63c8bffdde249fdafad0ab9.events.jsonl",
+  "reasoning_trace": []
+}

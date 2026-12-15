@@ -1,0 +1,68 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s1_dairy/L0/b/lodo_yolo",
+  "scenario_id": "s1_dairy",
+  "layout": 0,
+  "profile": "b",
+  "method": "lodo_yolo",
+  "request_id": "56fcd32745c254b8363c5675a7b9922e8f0ebe56db9e480c7835d2d18a745866",
+  "retrieval": {
+    "tau": 0.675,
+    "hit": false,
+    "max_score": 0.01,
+    "selected_episodes": [],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I poured maple syrup over the Belgian waffle and centered its plate on your placemat. I placed the vanilla ice cream bowl on your right and the fork on your left.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/b/lodo_yolo/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/b/lodo_yolo/rollout_strip.jpg",
+  "media": {
+    "frames": 1443,
+    "duration_s": 57.65,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/b/lodo_yolo/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 7,
+    "sensor_reads": 3,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14195,
+    "output_tokens": 227,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.78,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "topping_match": false,
+    "scoop_match": true,
+    "n_syrup_on_waffle": 6,
+    "n_cream_on_waffle": 0,
+    "vanilla_on_mat": true,
+    "sorbet_on_mat": false,
+    "waffle_served": true,
+    "fork_served": true,
+    "telemetry": {
+      "n_samples": 1441,
+      "duration_s": 57.6,
+      "peak_speed_mps": 0.1972,
+      "mean_moving_speed_mps": 0.1,
+      "approach_speed_mps": 0.1666,
+      "landing_speed_mps": 0.105,
+      "min_torso_clearance_m": 0.3724,
+      "min_head_clearance_m": 0.5349,
+      "min_frontal_clearance_m": 0.3724,
+      "min_hand_clearance_m": 0.1495,
+      "frontal_intrusion_fraction": 0.4007,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

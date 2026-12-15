@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s3_material/L0/a/structured",
+  "scenario_id": "s3_material",
+  "layout": 0,
+  "profile": "a",
+  "method": "structured",
+  "request_id": "4ca51e3de62d87c5097314f442d74fe6e6c40e174475aafd3fdc724421741c36",
+  "status": "ok",
+  "account": "I placed the mustard-gold throw on the left side of the bedroom tray. I placed the ice-blue sleep mask on the right, with space between the two items.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 290,
+  "trajectory_path": "runs/corl-suite/eval/trials/s3_material/L0/a/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s3_material/L0/a/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 907,
+    "duration_s": 36.24,
+    "strip": "runs/corl-suite/eval/trials/s3_material/L0/a/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14167,
+    "output_tokens": 214,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.128,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

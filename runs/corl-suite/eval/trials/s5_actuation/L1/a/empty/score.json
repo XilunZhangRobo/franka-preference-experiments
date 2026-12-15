@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L1/a/empty",
+  "scenario_id": "s5_actuation",
+  "layout": 1,
+  "profile": "a",
+  "method": "empty",
+  "request_id": "c91d89bd6deb6dda7b1a99d4b85514ac0888ebb40a21bb72645ad58d0f28c26f",
+  "status": "ok",
+  "account": "I placed the one-touch water carafe on the left half of the desk mat. I placed the walnut organizer box on the right half.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 131,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L1/a/empty/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L1/a/empty/rollout_strip.jpg",
+  "media": {
+    "frames": 691,
+    "duration_s": 27.59,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L1/a/empty/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14023,
+    "output_tokens": 134,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 5.573,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

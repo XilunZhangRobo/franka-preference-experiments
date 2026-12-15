@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L0/b/ordinary",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "b",
+  "method": "ordinary",
+  "request_id": "285887a3b580b284ed4b525b46bfc34d11058f75f6404445ceca64f744d61f6c",
+  "status": "ok",
+  "account": "I placed the clear organizer with blue clasps upright on the left side of the mat. I placed the clear water carafe upright on the right.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 205,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L0/b/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L0/b/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 782,
+    "duration_s": 31.21,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L0/b/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 2,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14050,
+    "output_tokens": 175,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.579,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

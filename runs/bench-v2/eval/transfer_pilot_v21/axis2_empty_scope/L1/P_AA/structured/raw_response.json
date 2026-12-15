@@ -1,0 +1,21 @@
+{
+  "request_id": "1c1600ada08ff83f6392d7c67e1ef80f947e979cf97aee8945d8e4980a56ee5e",
+  "status": "ok",
+  "model": "gpt-6.2-astra",
+  "reply": {
+    "program": "box = surface('metric', 467, 193)\nmat = surface('metric', 180, 196)\nif box is None or mat is None:\n    print('Missing box or mat depth. Motion skipped.')\nelse:\n    bx, by, top = box\n    mx, my, mat_top = mat\n    grip_z = top * 0.5\n    carry_z = grip_z + 100\n    move_pose(bx, by, carry_z, gap=76, speed_mps=0.14)\n    grasp_at(bx, by, grip_z, approach_dz_mm=100, speed_mps=0.10)\n    move_waypoints([[(bx + mx) / 2, (by + my) / 2, carry_z, 0, 0, 0], [mx, my, carry_z + mat_top, 0, 0, 0]], speed_mps=0.14)\n    place_at(mx, my, mat_top + grip_z, approach_dz_mm=100, approach_speed_mps=0.10, release_speed_mps=0.06)",
+    "account": "The dark blue box is on camera-right and the clear cork mat is on camera-left, toward the seated person’s right in the supplied body frame. No hands or torso are clearly visible. The path carries the box level across open tabletop to the mat’s center, with 100 mm of lift, a 0.14 m/s transfer and a gentle 0.06 m/s landing drawn from the tray example."
+  },
+  "raw_text": "{\n  \"program\": \"box = surface('metric', 467, 193)\\nmat = surface('metric', 180, 196)\\nif box is None or mat is None:\\n    print('Missing box or mat depth. Motion skipped.')\\nelse:\\n    bx, by, top = box\\n    mx, my, mat_top = mat\\n    grip_z = top * 0.5\\n    carry_z = grip_z + 100\\n    move_pose(bx, by, carry_z, gap=76, speed_mps=0.14)\\n    grasp_at(bx, by, grip_z, approach_dz_mm=100, speed_mps=0.10)\\n    move_waypoints([[(bx + mx) / 2, (by + my) / 2, carry_z, 0, 0, 0], [mx, my, carry_z + mat_top, 0, 0, 0]], speed_mps=0.14)\\n    place_at(mx, my, mat_top + grip_z, approach_dz_mm=100, approach_speed_mps=0.10, release_speed_mps=0.06)\",\n  \"account\": \"The dark blue box is on camera-right and the clear cork mat is on camera-left, toward the seated person’s right in the supplied body frame. No hands or torso are clearly visible. The path carries the box level across open tabletop to the mat’s center, with 100 mm of lift, a 0.14 m/s transfer and a gentle 0.06 m/s landing drawn from the tray example.\"\n}",
+  "thread_id": "01a25492-c8c3-7b81-8e27-a57dd273e192",
+  "usage": {
+    "input_tokens": 13278,
+    "output_tokens": 346,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 12.405,
+  "responded_at": "2026-12-08T07:34:07.726905Z",
+  "error": null,
+  "reasoning_trace": [],
+  "events_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/.sol_bridge/traces/1c1600ada08ff83f6392d7c67e1ef80f947e979cf97aee8945d8e4980a56ee5e.events.jsonl"
+}

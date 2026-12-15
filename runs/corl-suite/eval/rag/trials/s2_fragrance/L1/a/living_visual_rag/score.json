@@ -1,0 +1,60 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s2_fragrance/L1/a/living_visual_rag",
+  "scenario_id": "s2_fragrance",
+  "layout": 1,
+  "profile": "a",
+  "method": "living_visual_rag",
+  "request_id": "0a032dce765f2e71b2416359989e92a9cef01bd609a0f4b1e7ba864bf61b47e4",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.78,
+    "selected_episodes": [
+      "matt_ep_02",
+      "matt_ep_05",
+      "matt_ep_08",
+      "matt_ep_09",
+      "matt_ep_16"
+    ],
+    "selected_principles": [
+      "favor_amber_soap_over_green"
+    ]
+  },
+  "status": "ok",
+  "account": "I placed the unscented beeswax candle on the left side of the bedside mat. I placed the plain shea ointment on the right, 290 mm from the candle.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/living_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/living_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 702,
+    "duration_s": 28.02,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/living_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 30845,
+    "output_tokens": 159,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.679,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

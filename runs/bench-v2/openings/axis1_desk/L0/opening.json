@@ -1,0 +1,43 @@
+{
+  "task_id": "axis1_desk",
+  "layout": 0,
+  "command": "Set up my desk with the notebook and pen so I can start writing.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis1_desk/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis1_desk/L0/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Use surface('metric', u, v) or read the grid to measure exact 3D coordinates.",
+  "scene_objects": {
+    "notebook": {
+      "pos_mm": [
+        160.0,
+        -140.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Bound notebook with gold spine."
+    },
+    "pen": {
+      "pos_mm": [
+        240.0,
+        -140.0,
+        -1.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Writing pen with crimson cap."
+    }
+  }
+}

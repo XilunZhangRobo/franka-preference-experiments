@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s3_material/L1/a/empty",
+  "scenario_id": "s3_material",
+  "layout": 1,
+  "profile": "a",
+  "method": "empty",
+  "request_id": "da9e2b53dd44856469b1b01943a6e77fded6a0934a20273623974df5ae9e2e94",
+  "status": "ok",
+  "account": "The robot placed the folded mustard acrylic throw on the left side of the bedroom tray. It placed the blue polyester sleep mask on the right side.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 199,
+  "trajectory_path": "runs/corl-suite/eval/trials/s3_material/L1/a/empty/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s3_material/L1/a/empty/rollout_strip.jpg",
+  "media": {
+    "frames": 726,
+    "duration_s": 28.98,
+    "strip": "runs/corl-suite/eval/trials/s3_material/L1/a/empty/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14009,
+    "output_tokens": 161,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.476,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

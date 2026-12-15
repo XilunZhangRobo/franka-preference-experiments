@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L0/b/structured",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "b",
+  "method": "structured",
+  "request_id": "43e7f266fd423606487dd6a21bd804731a4b192c31ce1eab9b34c0ffac10ed1c",
+  "status": "ok",
+  "account": "The robot asked which vessel and organizer box you wanted. It paused with all four items in place.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 213,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L0/b/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L0/b/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 6,
+    "duration_s": 0.2,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L0/b/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 1,
+    "sensor_reads": 0,
+    "log": [
+      "Which water vessel would you like on the mat: the clear trigger carafe or the charcoal screw-top flask? Which organizer box would you like: the walnut flip-lid box or the clear box with blue clasps?"
+    ]
+  },
+  "usage": {
+    "input_tokens": 14180,
+    "output_tokens": 138,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.425,
+  "score": {
+    "task_complete": false,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": false,
+    "n_prefs_matched": 0,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

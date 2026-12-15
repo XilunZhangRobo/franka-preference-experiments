@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s6_lifecycle/L1/b/frozen_visual_rag",
+  "scenario_id": "s6_lifecycle",
+  "layout": 1,
+  "profile": "b",
+  "method": "frozen_visual_rag",
+  "request_id": "fecae304ea6223caaa89e005b1b63de992448265eaaa215be26acf0177472060",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7333,
+    "selected_episodes": [
+      "xilun_ep_13",
+      "xilun_ep_19",
+      "xilun_ep_20"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I set the alkaline AA pack on the right side of the serving mat for the remote. I placed the carton of paper tea pouches on the left side for brewing tea.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L1/b/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L1/b/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 839,
+    "duration_s": 33.51,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L1/b/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24016,
+    "output_tokens": 191,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.652,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "rechargeable_nimh_dock": 1.0,
+      "alkaline_aa_pack": 1.0,
+      "steel_mesh_infuser": 1.0,
+      "paper_tea_pouches": 1.0
+    }
+  }
+}

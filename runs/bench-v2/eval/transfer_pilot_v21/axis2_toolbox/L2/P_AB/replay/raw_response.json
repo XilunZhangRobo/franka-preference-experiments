@@ -1,0 +1,21 @@
+{
+  "request_id": "a6847152f6a531a85aeb902a8e74955adb72904dc0293e1f12a6fca4dfc5f16d",
+  "status": "ok",
+  "model": "gpt-6.2-astra",
+  "reply": {
+    "program": "box = surface('metric', 175, 164)\nmat = surface('metric', 453, 237)\nif box is not None and mat is not None:\n    bx, by, box_top = box\n    mx, my, mat_top = mat\n    grip_z = box_top * 0.5\n    carry_z = grip_z + 95\n    grasp_at(bx, by, grip_z, yaw=90, approach_dz_mm=95, close_gap_mm=0, speed_mps=0.14)\n    move_waypoints([[bx, my - 60, carry_z, 0, 0, 90], [(bx + mx) / 2, my - 60, carry_z, 0, 0, 90], [mx, my, carry_z, 0, 0, 90]], speed_mps=0.14)\n    place_at(mx, my, mat_top + grip_z, yaw=90, approach_dz_mm=95, open_gap_mm=76, approach_speed_mps=0.14, release_speed_mps=0.06)\nelse:\n    print('Box or mat depth unavailable. Motion skipped.')",
+    "account": "The participant faces −y, so the box starts on their right and the cork mat is on their left. The path first moves away from their fingertips, then crosses to the mat center. A 90° yaw closes the jaws across the box’s narrower x dimension and keeps it level. I used the rectangular snack tray as the closest precedent for speed, with 0.14 m/s travel and a 0.06 m/s landing."
+  },
+  "raw_text": "{\n  \"program\": \"box = surface('metric', 175, 164)\\nmat = surface('metric', 453, 237)\\nif box is not None and mat is not None:\\n    bx, by, box_top = box\\n    mx, my, mat_top = mat\\n    grip_z = box_top * 0.5\\n    carry_z = grip_z + 95\\n    grasp_at(bx, by, grip_z, yaw=90, approach_dz_mm=95, close_gap_mm=0, speed_mps=0.14)\\n    move_waypoints([[bx, my - 60, carry_z, 0, 0, 90], [(bx + mx) / 2, my - 60, carry_z, 0, 0, 90], [mx, my, carry_z, 0, 0, 90]], speed_mps=0.14)\\n    place_at(mx, my, mat_top + grip_z, yaw=90, approach_dz_mm=95, open_gap_mm=76, approach_speed_mps=0.14, release_speed_mps=0.06)\\nelse:\\n    print('Box or mat depth unavailable. Motion skipped.')\",\n  \"account\": \"The participant faces −y, so the box starts on their right and the cork mat is on their left. The path first moves away from their fingertips, then crosses to the mat center. A 90° yaw closes the jaws across the box’s narrower x dimension and keeps it level. I used the rectangular snack tray as the closest precedent for speed, with 0.14 m/s travel and a 0.06 m/s landing.\"\n}",
+  "thread_id": "01a25485-2f18-7e53-a028-703f02741faa",
+  "usage": {
+    "input_tokens": 24973,
+    "output_tokens": 363,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 11.929,
+  "responded_at": "2026-12-08T07:19:15.971063Z",
+  "error": null,
+  "reasoning_trace": [],
+  "events_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/.sol_bridge/traces/a6847152f6a531a85aeb902a8e74955adb72904dc0293e1f12a6fca4dfc5f16d.events.jsonl"
+}

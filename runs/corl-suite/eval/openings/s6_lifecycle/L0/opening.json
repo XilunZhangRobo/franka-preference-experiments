@@ -1,0 +1,79 @@
+{
+  "scenario_id": "s6_lifecycle",
+  "layout": 0,
+  "command": "Set out one pack of AA batteries for the remote and one tea brewer beside my mug.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s6_lifecycle/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s6_lifecycle/L0/agent_cycles.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "current_scene_view"
+  ],
+  "scene_objects": {
+    "rechargeable_nimh_dock": {
+      "pos_mm": [
+        325.0,
+        -185.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Bulky 4-bay plug-in charger dock holding four green rechargeable NiMH AA batteries."
+    },
+    "alkaline_aa_pack": {
+      "pos_mm": [
+        -325.0,
+        -185.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Slim compact flat pack of four single-use copper-top alkaline AA batteries."
+    },
+    "steel_mesh_infuser": {
+      "pos_mm": [
+        115.0,
+        -115.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Tiny compact reusable stainless steel mesh tea infuser ball with chain."
+    },
+    "paper_tea_pouches": {
+      "pos_mm": [
+        -115.0,
+        -115.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Tall bulky retail carton of single-use disposable paper tea bags."
+    },
+    "living_mat": {
+      "pos_mm": [
+        0.0,
+        155.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Serving mat in front of the seated person."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y toward the person, z=0 on tabletop). Neutral scene object coordinates and physical descriptions are provided in `scene_objects` (and via `objects()`). The linen mat is centered at (0, 155) mm spanning 560 x 260 mm (surface z=3 mm). Place your two chosen items cleanly separated on the mat (e.g., around x=-145 and x=+145 mm, y=155 mm, z=3 mm), leaving unchosen items off the mat."
+}

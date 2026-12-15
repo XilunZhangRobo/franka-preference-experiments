@@ -1,0 +1,1 @@
+For this person, leave deliveries within easy reach. For a handled drink, use the coaster by their left hand and turn the handle outward. When tidying, keep items used together side by side. For repeated assembly, finish one unit before moving to the next. When storing items, follow the familiar item-to-bay pairing even if the bays have moved.

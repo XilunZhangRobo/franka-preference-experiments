@@ -1,0 +1,79 @@
+{
+  "scenario_id": "s2_fragrance",
+  "layout": 0,
+  "command": "Place one candle and one hand cream on the bedside mat.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s2_fragrance/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s2_fragrance/L0/agent_cycles.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "current_scene_view"
+  ],
+  "scene_objects": {
+    "plain_beeswax_candle": {
+      "pos_mm": [
+        325.0,
+        -185.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Unscented honeycomb-textured golden beeswax pillar candle."
+    },
+    "cedar_scented_candle": {
+      "pos_mm": [
+        -325.0,
+        -185.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Dark green glass jar candle scented with cedar and vanilla."
+    },
+    "plain_shea_ointment": {
+      "pos_mm": [
+        115.0,
+        -115.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Plain silver-white apothecary tin of unscented pure shea ointment."
+    },
+    "rose_hand_cream": {
+      "pos_mm": [
+        -115.0,
+        -115.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Pink cosmetic jar of rose-jasmine scented hand cream."
+    },
+    "bedside_mat": {
+      "pos_mm": [
+        0.0,
+        155.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Serving mat in front of the seated person."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y toward the person, z=0 on tabletop). Neutral scene object coordinates and physical descriptions are provided in `scene_objects` (and via `objects()`). The linen mat is centered at (0, 155) mm spanning 560 x 260 mm (surface z=3 mm). Place your two chosen items cleanly separated on the mat (e.g., around x=-145 and x=+145 mm, y=155 mm, z=3 mm), leaving unchosen items off the mat."
+}

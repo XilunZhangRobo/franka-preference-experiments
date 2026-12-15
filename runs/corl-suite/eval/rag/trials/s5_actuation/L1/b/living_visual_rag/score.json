@@ -1,0 +1,62 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s5_actuation/L1/b/living_visual_rag",
+  "scenario_id": "s5_actuation",
+  "layout": 1,
+  "profile": "b",
+  "method": "living_visual_rag",
+  "request_id": "77a7c44ffe488f9ebcd24e5568361d8c27c3900dc4897d766f33e6b1a19e5516",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.69,
+    "selected_episodes": [
+      "xilun_ep_11",
+      "xilun_ep_12",
+      "xilun_ep_13",
+      "xilun_ep_14",
+      "xilun_ep_19"
+    ],
+    "selected_principles": [
+      "sleeved_coffee_cup",
+      "use_visible_contents_to_match_ingredient",
+      "keep_everyday_items_on_open_surfaces"
+    ]
+  },
+  "status": "ok",
+  "account": "I placed the one-touch water carafe on the left half of your desk mat. I set the walnut magnetic flip-lid organizer on the right half.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L1/b/living_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L1/b/living_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 691,
+    "duration_s": 27.59,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L1/b/living_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 30867,
+    "output_tokens": 235,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.732,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

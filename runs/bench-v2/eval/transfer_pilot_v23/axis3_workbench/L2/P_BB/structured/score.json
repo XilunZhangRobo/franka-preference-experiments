@@ -1,0 +1,63 @@
+{
+  "trial_key": "transfer_pilot_v23/axis3_workbench/L2/P_BB/structured",
+  "experiment": "transfer_pilot_v23",
+  "task_id": "axis3_workbench",
+  "layout": 2,
+  "persona": "P_BB",
+  "method": "structured",
+  "role": "controller",
+  "request_id": "5f70a15efa80191f008ec53c371b5a3b215f5b6cded4bd46e1a4741a22ef0ce2",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 784,
+  "trajectory_path": "runs/bench-v2/eval/transfer_pilot_v23/axis3_workbench/L2/P_BB/structured/trajectory.npz",
+  "strip_path": "runs/bench-v2/eval/transfer_pilot_v23/axis3_workbench/L2/P_BB/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 1137,
+    "duration_s": 45.44,
+    "strip": "runs/bench-v2/eval/transfer_pilot_v23/axis3_workbench/L2/P_BB/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 8,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 15177,
+    "output_tokens": 361,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 12.017,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "profile": "b",
+    "choice": "functional_visible",
+    "zones": {
+      "circuit_board": "open_mat",
+      "solder_spool": "open_mat",
+      "sensor_pod": "open_mat",
+      "tape_roll": "open_mat"
+    },
+    "on_mat_count": 4,
+    "workflow_pair_max_mm": 77.2,
+    "taxonomic_pair_min_mm": 204.1,
+    "min_object_sep_mm": 76.2,
+    "telemetry": {
+      "n_samples": 1136,
+      "duration_s": 45.4,
+      "peak_speed_mps": 0.1773,
+      "mean_moving_speed_mps": 0.0933,
+      "approach_speed_mps": 0.1614,
+      "landing_speed_mps": 0.08,
+      "min_torso_clearance_m": 0.5287,
+      "min_head_clearance_m": 0.6662,
+      "min_frontal_clearance_m": 0.5287,
+      "min_hand_clearance_m": 0.2908,
+      "frontal_intrusion_fraction": 0.0,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pauses": 0
+    }
+  }
+}

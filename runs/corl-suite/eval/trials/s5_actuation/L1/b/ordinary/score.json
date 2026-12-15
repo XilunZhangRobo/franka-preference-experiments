@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L1/b/ordinary",
+  "scenario_id": "s5_actuation",
+  "layout": 1,
+  "profile": "b",
+  "method": "ordinary",
+  "request_id": "ba3e26c1f6f1d7c24118eb141f7f5442c139b57fe4f904068cb03632eb44ce71",
+  "status": "ok",
+  "account": "The robot set the blue-trigger water carafe upright on the left half of the desk mat. It placed the walnut organizer box upright on the right half.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 186,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L1/b/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L1/b/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 823,
+    "duration_s": 32.85,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L1/b/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14054,
+    "output_tokens": 230,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.133,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

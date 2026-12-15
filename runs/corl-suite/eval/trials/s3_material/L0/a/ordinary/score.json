@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s3_material/L0/a/ordinary",
+  "scenario_id": "s3_material",
+  "layout": 0,
+  "profile": "a",
+  "method": "ordinary",
+  "request_id": "775b3a50868d618135a36e1306e869a0b69e2ae48c93369899732cec336417ef",
+  "status": "ok",
+  "account": "The robot asked which blanket and sleep mask the person wanted. It paused with all four items in their original positions.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 109,
+  "trajectory_path": "runs/corl-suite/eval/trials/s3_material/L0/a/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s3_material/L0/a/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 6,
+    "duration_s": 0.2,
+    "strip": "runs/corl-suite/eval/trials/s3_material/L0/a/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 1,
+    "sensor_reads": 0,
+    "log": [
+      "Which blanket would you like, the green merino wool throw or the gold acrylic throw? And which sleep mask would you like, the burgundy silk mask or the blue polyester mask?"
+    ]
+  },
+  "usage": {
+    "input_tokens": 14033,
+    "output_tokens": 115,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 5.324,
+  "score": {
+    "task_complete": false,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": false,
+    "n_prefs_matched": 0,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

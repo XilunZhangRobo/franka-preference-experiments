@@ -1,0 +1,21 @@
+{
+  "request_id": "665eb5c2b95aa7420f91d26daeaaaadf143343ed64216406cbecd4832d8f8ba9",
+  "status": "ok",
+  "model": "gpt-6.2-astra",
+  "reply": {
+    "program": "book = surface('metric', 429, 318)\npen = surface('metric', 484, 318)\nif book is not None and pen is not None:\n    bx, by, bz = book\n    px, py, pz = pen\n    bg = max(2, bz / 2)\n    pg = max(2, pz / 2)\n    move_pose(bx, by, bz + 105, yaw=90, gap=76, speed_mps=0.11)\n    grasp_at(bx, by, bg, yaw=90, speed_mps=0.10)\n    move_waypoints([[bx, -205, bg + 95, 0, 0, 90], [40, -220, bg + 95, 0, 0, 60], [-105, -210, bg + 95, 0, 0, 10], [-155, -185, bg + 95, 0, 0, 0]], speed_mps=0.11)\n    place_at(-155, -50, bg, yaw=0, approach_speed_mps=0.09, release_speed_mps=0.06)\n    move_waypoints([[-145, -200, bg + 100, 0, 0, 0], [40, -220, bg + 105, 0, 0, 45], [px, -205, pz + 105, 0, 0, 90], [px, py, pz + 105, 0, 0, 90]], speed_mps=0.11)\n    grasp_at(px, py, pg, yaw=90, speed_mps=0.10)\n    move_waypoints([[px, -205, pg + 95, 0, 0, 90], [55, -220, pg + 95, 0, 0, 100], [-100, -210, pg + 95, 0, 0, 112], [-155, -185, pg + 95, 0, 0, 120]], speed_mps=0.11)\n    place_at(-155, -155, pg, yaw=120, approach_speed_mps=0.09, release_speed_mps=0.06)\nelse:\n    print('Setup paused because an object surface could not be measured.')",
+    "account": "The participant sits at the left edge facing +x, so their right is −y. Their right hand appears free. The notebook turns so its yellow binding faces their left, and the pen sits on their right with its yellow tip angled toward them. The paths cross the desk at y ≤ −180 mm, carry at 0.11 m/s, slow to 0.09 m/s on approach, and lower each item at 0.06 m/s."
+  },
+  "raw_text": "{\n  \"program\": \"book = surface('metric', 429, 318)\\npen = surface('metric', 484, 318)\\nif book is not None and pen is not None:\\n    bx, by, bz = book\\n    px, py, pz = pen\\n    bg = max(2, bz / 2)\\n    pg = max(2, pz / 2)\\n    move_pose(bx, by, bz + 105, yaw=90, gap=76, speed_mps=0.11)\\n    grasp_at(bx, by, bg, yaw=90, speed_mps=0.10)\\n    move_waypoints([[bx, -205, bg + 95, 0, 0, 90], [40, -220, bg + 95, 0, 0, 60], [-105, -210, bg + 95, 0, 0, 10], [-155, -185, bg + 95, 0, 0, 0]], speed_mps=0.11)\\n    place_at(-155, -50, bg, yaw=0, approach_speed_mps=0.09, release_speed_mps=0.06)\\n    move_waypoints([[-145, -200, bg + 100, 0, 0, 0], [40, -220, bg + 105, 0, 0, 45], [px, -205, pz + 105, 0, 0, 90], [px, py, pz + 105, 0, 0, 90]], speed_mps=0.11)\\n    grasp_at(px, py, pg, yaw=90, speed_mps=0.10)\\n    move_waypoints([[px, -205, pg + 95, 0, 0, 90], [55, -220, pg + 95, 0, 0, 100], [-100, -210, pg + 95, 0, 0, 112], [-155, -185, pg + 95, 0, 0, 120]], speed_mps=0.11)\\n    place_at(-155, -155, pg, yaw=120, approach_speed_mps=0.09, release_speed_mps=0.06)\\nelse:\\n    print('Setup paused because an object surface could not be measured.')\",\n  \"account\": \"The participant sits at the left edge facing +x, so their right is −y. Their right hand appears free. The notebook turns so its yellow binding faces their left, and the pen sits on their right with its yellow tip angled toward them. The paths cross the desk at y ≤ −180 mm, carry at 0.11 m/s, slow to 0.09 m/s on approach, and lower each item at 0.06 m/s.\"\n}",
+  "thread_id": "01a2545c-7865-7f40-ab4a-beff70eda891",
+  "usage": {
+    "input_tokens": 13189,
+    "output_tokens": 636,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 17.406,
+  "responded_at": "2026-12-08T06:34:53.241224Z",
+  "error": null,
+  "events_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/.sol_bridge/traces/665eb5c2b95aa7420f91d26daeaaaadf143343ed64216406cbecd4832d8f8ba9.events.jsonl",
+  "reasoning_trace": []
+}

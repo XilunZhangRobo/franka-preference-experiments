@@ -59,6 +59,10 @@ Advance a family from draft to visual pilot when a reviewer can decode the cue a
 
 ### How Matt reviews experiment recordings
 
+
+Lead the report with plots that compare methods and show how results change with teaching history. Use visible teaching-to-transfer timelines and plain descriptions of each method's inputs. Define a visit as a supplied teaching encounter, identify its task and whether it contains a correction or ordinary activity, and state what the fresh transfer controller sees. A caption such as “after three visits” must identify the three encounters and the fresh test, with checkpoint results shown separately. Label paired and individual outcomes, sample sizes, reused executions and repeated teaching histories. Make method-by-method trial videos accessible beside the comparisons. Put full numerical tables and raw records in expandable details or the archive.
+
+
 Lead with an index of named experiments. Give every recorded trial its own page, including each fresh-start, continuous-learning, and contrasting-preference run. On that page, provide direct links to the robot action, the human response, the audit and written note, the transfer task, and the scope control. Keep other experiments’ interactions on their own pages.
 
 Embed an independently playable clip beside each physical interaction. Use the actual event boundaries, preserve overlapping robot and human movement when it explains a handoff, and record the source and frame range for each cut. Put the task command, corresponding exchange, memory or outcome beside the evidence it explains. Keep the full session recording accessible as an optional appendix.

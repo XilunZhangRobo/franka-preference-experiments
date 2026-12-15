@@ -1,0 +1,70 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_morning_coffee/L0/P_B/replay",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_morning_coffee",
+  "layout": 0,
+  "persona": "P_B",
+  "method": "replay",
+  "role": "controller",
+  "request_id": "25069a7d6950cd7d02686d424cdac0c85bf0a4b5cd65b93b586585918243471e",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 418,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_morning_coffee/L0/P_B/replay/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_morning_coffee/L0/P_B/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 4324,
+    "duration_s": 172.88,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_morning_coffee/L0/P_B/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 16,
+    "sensor_reads": 8,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 42101,
+    "output_tokens": 622,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 17.708,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 4,
+    "rev_match": false,
+    "prox_match": false,
+    "auto_match": false,
+    "lat_match": true,
+    "filter_used_in_chemex": true,
+    "filter_trashed": true,
+    "n_grounds": 10,
+    "n_water": 10,
+    "n_coffee_in_mug": 10,
+    "poured_into_mug": false,
+    "n_creamer_in_mug": 0,
+    "mug_dist_laptop_m": 0.1661,
+    "p95_speed_mps": 0.1718,
+    "landing_speed_mps": 0.0816,
+    "n_pauses": 0,
+    "telemetry": {
+      "n_samples": 4322,
+      "duration_s": 172.84,
+      "peak_speed_mps": 0.9531,
+      "mean_moving_speed_mps": 0.091,
+      "approach_speed_mps": 0.153,
+      "landing_speed_mps": 0.0816,
+      "min_torso_clearance_m": 0.4342,
+      "min_head_clearance_m": 0.5793,
+      "min_frontal_clearance_m": 0.4342,
+      "min_hand_clearance_m": 0.17,
+      "frontal_intrusion_fraction": 0.047,
+      "n_presented": 0,
+      "n_releases": 10,
+      "n_pours": 4,
+      "n_pauses": 0
+    }
+  }
+}

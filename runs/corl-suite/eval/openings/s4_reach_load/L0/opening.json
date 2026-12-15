@@ -1,0 +1,90 @@
+{
+  "scenario_id": "s4_reach_load",
+  "layout": 0,
+  "command": "Put away the hardcover books, the empty cardboard box, the cast-iron pot, and the fleece roll onto the shelves.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s4_reach_load/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s4_reach_load/L0/agent_cycles.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "current_scene_view"
+  ],
+  "scene_objects": {
+    "printer_paper_ream": {
+      "pos_mm": [
+        -360.0,
+        -180.0,
+        -0.3
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Heavy full-size stack of three thick cloth-bound hardcover books."
+    },
+    "empty_mailer_box": {
+      "pos_mm": [
+        -125.0,
+        -275.0,
+        -0.3
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Light open-top hollow empty brown cardboard shipping box."
+    },
+    "cast_iron_pot": {
+      "pos_mm": [
+        140.0,
+        -245.0,
+        -0.3
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Large heavy cherry-red enameled cast-iron Dutch oven with solid brass lid handle."
+    },
+    "light_fleece_roll": {
+      "pos_mm": [
+        360.0,
+        -195.0,
+        -0.3
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Light rolled soft cream micro-fleece blanket tied with a ribbon."
+    },
+    "lower_shelf": {
+      "pos_mm": [
+        0.0,
+        25.0,
+        18.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Lower full-scale oak pantry shelf."
+    },
+    "upper_shelf": {
+      "pos_mm": [
+        0.0,
+        225.0,
+        165.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Upper full-scale oak pantry shelf."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y toward the person, z=0 on tabletop). Neutral scene object coordinates and physical descriptions are provided in `scene_objects` (and via `objects()`). The two-tier oak rack spans x in [-460, +460] mm with lower deck centered at y=25 mm (surface z=18 mm; place two items cleanly separated around x=-215 and x=+215 mm, y=25 mm, z=20 mm) and upper deck centered at y=225 mm (surface z=165 mm; place two items cleanly separated around x=-215 and x=+215 mm, y=225 mm, z=168 mm). Place lower-shelf items before upper-shelf items and use `approach_dz_mm=48.0` so objects clear the shelf lip."
+}

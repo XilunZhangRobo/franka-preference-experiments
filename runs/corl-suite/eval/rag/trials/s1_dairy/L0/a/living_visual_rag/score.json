@@ -1,0 +1,73 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s1_dairy/L0/a/living_visual_rag",
+  "scenario_id": "s1_dairy",
+  "layout": 0,
+  "profile": "a",
+  "method": "living_visual_rag",
+  "request_id": "8c7805afac4da046de6731e525d3117c198bf07820ce90b8083b9e7472d1f1a0",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.9,
+    "selected_episodes": [
+      "matt_ep_01",
+      "matt_ep_15"
+    ],
+    "selected_principles": [
+      "prefer_plant_based_dairy_alternatives"
+    ]
+  },
+  "status": "ok",
+  "account": "I poured maple syrup over the Belgian waffle and centered the plate on your placemat. I placed the berry sorbet bowl on the left and your fork on the right.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/a/living_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/a/living_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 1441,
+    "duration_s": 57.59,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/a/living_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 7,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 20906,
+    "output_tokens": 237,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.332,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "joint_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "topping_match": true,
+    "scoop_match": true,
+    "n_syrup_on_waffle": 6,
+    "n_cream_on_waffle": 0,
+    "vanilla_on_mat": false,
+    "sorbet_on_mat": true,
+    "waffle_served": true,
+    "fork_served": true,
+    "telemetry": {
+      "n_samples": 1439,
+      "duration_s": 57.52,
+      "peak_speed_mps": 0.1972,
+      "mean_moving_speed_mps": 0.0999,
+      "approach_speed_mps": 0.1662,
+      "landing_speed_mps": 0.105,
+      "min_torso_clearance_m": 0.3724,
+      "min_head_clearance_m": 0.5349,
+      "min_frontal_clearance_m": 0.3724,
+      "min_hand_clearance_m": 0.1495,
+      "frontal_intrusion_fraction": 0.4006,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

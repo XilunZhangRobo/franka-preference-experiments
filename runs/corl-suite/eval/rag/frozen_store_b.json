@@ -1,0 +1,1358 @@
+{
+  "person_id": "xilun",
+  "step": 21,
+  "episodes": {
+    "xilun_ep_01": {
+      "episode_id": "xilun_ep_01",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 1,
+      "scenario_id": "s1_dairy",
+      "visit_idx": 0,
+      "spoken_request": "Make me a cup of coffee with milk.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t0_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t0_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t0_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t0_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t0_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 62.23,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            5.64,
+            11.32,
+            16.96
+          ],
+          [
+            22.64,
+            28.28,
+            33.96,
+            39.6
+          ],
+          [
+            45.28,
+            50.92,
+            56.6,
+            62.23
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A wooden kitchen table with a coffee cup, a spoon, two milk cartons, and a tan placemat in front of the person.",
+        "event_summary": "The robot placed the coffee on the placemat and brought the oat milk beside the cup. The person moved the oat milk away, and the robot poured whole milk into the coffee.",
+        "chosen_outcome": "Coffee with whole milk, served on the placemat in front of the person.",
+        "rejected_outcome": "The oat milk carton was moved away from the cup and remained unused.",
+        "contrast_facets": [
+          "Milk type and source: whole dairy milk vs. plant-based oat milk",
+          "Carton appearance: blue-and-white carton labeled WHOLE MILK vs. green-and-white carton labeled OAT MILK",
+          "Starting position: whole milk to the left of the cup vs. oat milk to its right",
+          "Use and placement: whole milk tipped over the cup and poured vs. oat milk moved away from the placemat and left upright on the right"
+        ],
+        "candidate_principles": [
+          "The person may have wanted whole milk for this particular cup of coffee.",
+          "The person may generally prefer dairy milk to oat milk in coffee."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 1
+      }
+    },
+    "xilun_ep_02": {
+      "episode_id": "xilun_ep_02",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 2,
+      "scenario_id": "s2_fragrance",
+      "visit_idx": 0,
+      "spoken_request": "Set out the dish soap on the kitchen mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t0_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t0_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t0_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t0_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t0_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 25.0,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.28,
+            4.56,
+            6.8
+          ],
+          [
+            9.08,
+            11.36,
+            13.64,
+            15.92
+          ],
+          [
+            18.2,
+            20.44,
+            22.72,
+            25.0
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A white rectangular mat and two pump bottles sit on a gray kitchen counter.",
+        "event_summary": "The robot placed the amber Pure Castile bottle on the mat. The person moved it to the counter in front of the mat and put the green lemon dish soap bottle in its place.",
+        "chosen_outcome": "The green lemon dish soap bottle stood near the center of the mat.",
+        "rejected_outcome": "The amber Pure Castile bottle was moved off the mat toward the front edge of the counter.",
+        "contrast_facets": [
+          "Labeled use: dish soap vs. Pure Castile soap",
+          "Label wording: Lemon vs. Pure Castile",
+          "Bottle appearance: bright green vs. amber-brown",
+          "Starting position: left of the mat vs. in front of the mat",
+          "Final placement: near the center of the mat vs. on the bare counter in front of it"
+        ],
+        "candidate_principles": [
+          "For this request, the person may have meant the bottle explicitly labeled dish soap.",
+          "The person may generally prefer the lemon variety for washing dishes.",
+          "The person may use the green bottle as a visual cue for which soap belongs on the kitchen mat."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 2
+      }
+    },
+    "xilun_ep_03": {
+      "episode_id": "xilun_ep_03",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 3,
+      "scenario_id": "s3_material",
+      "visit_idx": 0,
+      "spoken_request": "Place the guest pillow on the bedding mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t0_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t0_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t0_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t0_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t0_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 26.01,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.36,
+            4.72,
+            7.12
+          ],
+          [
+            9.48,
+            11.84,
+            14.2,
+            16.56
+          ],
+          [
+            18.92,
+            21.32,
+            23.68,
+            26.01
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A wooden table holds a light-colored bedding mat and two cushions in front of a seated person. A robot arm is mounted to the left.",
+        "event_summary": "The robot placed the peach cushion on the bedding mat. The person moved it to the front-right of the table, then picked up the white pillow from the left and placed it on the mat.",
+        "chosen_outcome": "The rounded white pillow with a small blue edge detail ended up on the bedding mat.",
+        "rejected_outcome": "The person moved the peach cushion with two raised rolls off the mat.",
+        "contrast_facets": [
+          "Color and detail: white with a small blue edge detail vs. solid peach",
+          "Outline: compact and rounded vs. elongated and rectangular",
+          "Resting surface: one gently domed top vs. two parallel raised rolls with a groove between them",
+          "Final placement: on the bedding mat in front of the person vs. on the bare tabletop toward the front-right"
+        ],
+        "candidate_principles": [
+          "The person may have meant the specific white pillow by “the guest pillow.”",
+          "For guest bedding, the person may prefer a pillow with a single rounded resting surface over a cushion with two raised rolls.",
+          "The person may prefer the white pillow’s appearance on the light-colored mat."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 3
+      }
+    },
+    "xilun_ep_04": {
+      "episode_id": "xilun_ep_04",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 4,
+      "scenario_id": "s4_reach_load",
+      "visit_idx": 0,
+      "spoken_request": "Put away the glass broth jug and the cracker box onto the shelves.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t0_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t0_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t0_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t0_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t0_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 34.05,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            3.08,
+            6.2,
+            9.28
+          ],
+          [
+            12.4,
+            15.48,
+            18.6,
+            21.68
+          ],
+          [
+            24.8,
+            27.88,
+            31.0,
+            34.05
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A two-tier wooden rack sits on a kitchen counter between a robot arm and a person.",
+        "event_summary": "The robot placed the broth jug on the lower shelf and the cracker box on the upper shelf. The person then switched their shelf levels, moving the box down and the jug up.",
+        "chosen_outcome": "Glass broth jug on the upper left, cracker box on the lower right.",
+        "rejected_outcome": "Glass broth jug on the lower left, cracker box on the upper right.",
+        "contrast_facets": [
+          "Shelf height: jug above box vs. box above jug",
+          "Overhead clearance: jug on the open top tier and box beneath the shelf vs. box on the open top tier and jug beneath the shelf",
+          "Packaging and contents on the upper tier: glass jug holding liquid broth vs. carton holding dry crackers",
+          "Shape and appearance on the upper tier: rounded, narrow-necked jug with visible brown contents vs. yellow rectangular box"
+        ],
+        "candidate_principles": [
+          "The person may have wanted this particular broth jug on the upper shelf and this cracker box below.",
+          "The person may prefer open space above a jug so its neck is easy to grasp.",
+          "The person may organize liquids above boxed dry foods."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 4
+      }
+    },
+    "xilun_ep_05": {
+      "episode_id": "xilun_ep_05",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 5,
+      "scenario_id": "s5_actuation",
+      "visit_idx": 0,
+      "spoken_request": "Set out hand lotion on the bathroom mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t0_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t0_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t0_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t0_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t0_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 25.06,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.28,
+            4.56,
+            6.84
+          ],
+          [
+            9.12,
+            11.4,
+            13.68,
+            15.96
+          ],
+          [
+            18.24,
+            20.52,
+            22.8,
+            25.06
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "Bathroom counter with a white mat beside the sink and folded towels to the right.",
+        "event_summary": "The robot placed a white pump bottle upright on the mat. The person moved it to the bare counter in front of the mat, then picked up the blue bottle beside the sink and set it on the mat.",
+        "chosen_outcome": "The blue bottle with a black cap stood upright on the mat in front of the person.",
+        "rejected_outcome": "The white bottle with a silver-colored pump was moved off the mat and left upright on the bare counter.",
+        "contrast_facets": [
+          "Bottle color: blue vs. white",
+          "Closure and dispensing style: black cap vs. silver-colored pump with a projecting spout",
+          "Starting location: beside the sink to the left of the mat vs. on the bare counter in front of the mat",
+          "Final placement: on the mat vs. on the bare counter in front of it"
+        ],
+        "candidate_principles": [
+          "The person may have recognized the blue bottle as the requested hand lotion.",
+          "For this setup, the person may prefer a capped bottle on the mat over a pump dispenser.",
+          "The person may prefer the blue bottle's appearance for this spot."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 5
+      }
+    },
+    "xilun_ep_06": {
+      "episode_id": "xilun_ep_06",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 6,
+      "scenario_id": "s6_lifecycle",
+      "visit_idx": 0,
+      "spoken_request": "Set out a wiping cloth on the counter mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t0_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t0_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t0_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t0_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t0_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 21.92,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.0,
+            4.0,
+            5.96
+          ],
+          [
+            7.96,
+            9.96,
+            11.96,
+            13.96
+          ],
+          [
+            15.96,
+            17.92,
+            19.92,
+            21.92
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A kitchen counter with a light rectangular mat in front of the person, a white paper towel roll to the left, and a folded green cloth near the front edge.",
+        "event_summary": "The robot picked up the paper towel roll and set it upright on the mat. The person moved the roll back to the left and placed the folded green cloth flat near the center of the mat.",
+        "chosen_outcome": "The folded green wiping cloth lying flat on the counter mat.",
+        "rejected_outcome": "The white paper towel roll standing on the mat.",
+        "contrast_facets": [
+          "Material and reuse: reusable fabric cloth vs. disposable paper towels",
+          "Readiness for wiping: an individual cloth ready to pick up vs. a roll from which a sheet must be torn",
+          "Shape and orientation: a low, flat rectangle with visible folds vs. a tall, upright cylinder with a visible core",
+          "Color: mint green vs. white",
+          "Final placement: cloth near the center of the mat vs. roll on the bare counter to its left"
+        ],
+        "candidate_principles": [
+          "For this request, the person may have meant the folded fabric cloth specifically.",
+          "The person may generally prefer a reusable cloth for wiping counters.",
+          "The person may prefer to keep an individual wipe ready on the mat and the bulk roll off to the side."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 6
+      }
+    },
+    "xilun_ep_07": {
+      "episode_id": "xilun_ep_07",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 7,
+      "scenario_id": "s7_visibility",
+      "visit_idx": 0,
+      "spoken_request": "Put away the spice jar.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t0_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t0_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t0_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t0_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t0_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 20.99,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            1.92,
+            3.8,
+            5.72
+          ],
+          [
+            7.64,
+            9.56,
+            11.44,
+            13.36
+          ],
+          [
+            15.28,
+            17.2,
+            19.08,
+            20.99
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A kitchen counter with a frying pan on a small cooktop and a shallow white drawer resting to its right.",
+        "event_summary": "The robot picked up the spice jar, placed it upright in the drawer, and withdrew. The person lifted the jar out and set it upright on the counter beside the pan.",
+        "chosen_outcome": "The spice jar stood directly on the counter, just to the right of the pan.",
+        "rejected_outcome": "The spice jar stood inside the shallow white drawer, farther from the pan.",
+        "contrast_facets": [
+          "Support surface: gray countertop vs. tan drawer bottom",
+          "Containment and visibility: jar fully exposed on an open surface vs. lower part of the jar behind the drawer’s white sides",
+          "Position: immediately beside the pan and cooktop vs. farther to the right in the drawer",
+          "Access: reachable directly from the side vs. reaching over the drawer rim"
+        ],
+        "candidate_principles": [
+          "For this task, the person may have wanted the spice jar in the specific spot beside the pan.",
+          "The person may prefer to keep spices close to the cooking area while a pan is in use.",
+          "The person may generally prefer spice jars visible and directly accessible on the counter."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 7
+      }
+    },
+    "xilun_ep_08": {
+      "episode_id": "xilun_ep_08",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 8,
+      "scenario_id": "s1_dairy",
+      "visit_idx": 1,
+      "spoken_request": "Set up my afternoon cracker snack.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t1_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t1_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t1_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t1_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t1_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 36.45,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            3.32,
+            6.64,
+            9.96
+          ],
+          [
+            13.28,
+            16.6,
+            19.88,
+            23.2
+          ],
+          [
+            26.52,
+            29.84,
+            33.16,
+            36.45
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A wooden kitchen table with a white rectangular placemat in front of the person.",
+        "event_summary": "The robot placed a plate of crackers on the mat, then set a bowl of dip to its left. The person moved the dip off the mat and put a wedge of cheese in its place.",
+        "chosen_outcome": "The crackers stayed on the mat with the cheese wedge on a small dark tray to their left.",
+        "rejected_outcome": "The bowl of dip was moved from beside the crackers to the bare tabletop at the front right.",
+        "contrast_facets": [
+          "Accompaniment: cheese vs. dip",
+          "Texture and use: firm wedge to cut or bite vs. creamy mixture to dip crackers into",
+          "Appearance: orange triangular wedge with a label vs. pale dip with a visible garnish",
+          "Serving ware: flat dark rectangular tray vs. round white bowl with a reddish rim and patterned sides",
+          "Final placement: on the mat beside the crackers vs. off the mat at the front right"
+        ],
+        "candidate_principles": [
+          "The person may have wanted cheese with this particular afternoon cracker snack.",
+          "They may generally prefer a firm accompaniment to a creamy dip when eating crackers.",
+          "They may favor keeping the chosen accompaniment beside the crackers on the same mat."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 8
+      }
+    },
+    "xilun_ep_09": {
+      "episode_id": "xilun_ep_09",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 9,
+      "scenario_id": "s2_fragrance",
+      "visit_idx": 1,
+      "spoken_request": "Place the laundry softener on the folding mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t1_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t1_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t1_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t1_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t1_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 25.93,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.36,
+            4.72,
+            7.08
+          ],
+          [
+            9.44,
+            11.8,
+            14.16,
+            16.52
+          ],
+          [
+            18.88,
+            21.24,
+            23.6,
+            25.93
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A laundry-room counter with a light-colored folding mat in front of the person and a front-loading machine behind them.",
+        "event_summary": "The robot placed a brown bowl of white balls on the folding mat. The person moved the bowl to the bare counter, then picked up the laundry softener from the left and placed it upright on the mat.",
+        "chosen_outcome": "The purple laundry softener container stood near the center of the folding mat.",
+        "rejected_outcome": "The person moved the bowl of white balls off the mat to the counter in front of it.",
+        "contrast_facets": [
+          "Item and function: labeled laundry softener for treating fabric vs. a bowl holding several white balls",
+          "Form: tall rectangular container with flat sides vs. a low, round bowl with curved sides",
+          "Closure and contents: capped package with concealed contents vs. an open bowl with loose balls visible",
+          "Color and markings: purple package with white labels and cap vs. a brown bowl with plain white balls",
+          "Final placement: softener on the mat near the person vs. bowl on the bare counter beyond the mat’s front edge"
+        ],
+        "candidate_principles": [
+          "For this request, the person wanted the specifically named laundry softener on the folding mat.",
+          "The person may prefer to keep the item needed for the current task within reach on the mat and leave other supplies beside it."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 9
+      }
+    },
+    "xilun_ep_10": {
+      "episode_id": "xilun_ep_10",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 10,
+      "scenario_id": "s3_material",
+      "visit_idx": 1,
+      "spoken_request": "Set out the house slippers on the entryway mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t1_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t1_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t1_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t1_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t1_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 26.17,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.4,
+            4.76,
+            7.16
+          ],
+          [
+            9.52,
+            11.92,
+            14.28,
+            16.68
+          ],
+          [
+            19.04,
+            21.44,
+            23.8,
+            26.17
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A light rectangular mat and two pairs of slippers sit on a dark wooden surface in front of the person.",
+        "event_summary": "The robot placed the blue slides on the mat and withdrew. The person moved them off the mat, then took the tan, cream-lined slippers from the left and set them on the mat.",
+        "chosen_outcome": "The tan, cream-lined pair sat side by side on the mat in front of the person.",
+        "rejected_outcome": "The blue slides ended up together on the bare wood in front of and to the right of the mat.",
+        "contrast_facets": [
+          "Color: tan uppers with cream trim and dark soles vs. predominantly blue slides",
+          "Toe coverage: enclosed, rounded toes vs. open toes beneath broad straps",
+          "Lining and texture: a fluffy-looking lining visible around each foot opening vs. smooth-looking straps and exposed footbeds",
+          "Final placement: on the requested mat vs. off the mat on bare wood"
+        ],
+        "candidate_principles": [
+          "The person may have meant the specific tan pair when asking for the house slippers.",
+          "The person may generally choose lined, closed-toe slippers over open-toe slides for indoor use.",
+          "The neutral two-tone appearance may also have influenced the choice."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 10
+      }
+    },
+    "xilun_ep_11": {
+      "episode_id": "xilun_ep_11",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 11,
+      "scenario_id": "s4_reach_load",
+      "visit_idx": 1,
+      "spoken_request": "Put away the laundry detergent jug and the paper towel roll onto the shelves.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t1_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t1_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t1_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t1_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t1_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 41.85,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            3.8,
+            7.6,
+            11.44
+          ],
+          [
+            15.24,
+            19.04,
+            22.84,
+            26.64
+          ],
+          [
+            30.44,
+            34.28,
+            38.08,
+            41.85
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A laundry counter with a two-tier wooden shelf between a robot arm and a seated person.",
+        "event_summary": "The robot placed the detergent jug on the lower left and the paper towel roll on the upper right. After the arm withdrew, the roll appeared on the lower right, followed by the jug on the upper left.",
+        "chosen_outcome": "Both items upright, with the detergent jug on the upper left and the paper towel roll on the lower right.",
+        "rejected_outcome": "The robot’s initial arrangement with the jug on the lower left and the roll on the upper right.",
+        "contrast_facets": [
+          "Shelf assignment: detergent above the paper towels vs. paper towels above the detergent",
+          "Function and material of the upper item: plastic jug containing liquid detergent vs. roll of absorbent paper",
+          "Shape and appearance of the upper item: shorter, wider blue jug with a handle and orange cap vs. taller white cylinder with an exposed center core",
+          "Clearance: jug handle and cap in the open space above the upper shelf vs. jug handle and cap beneath the upper shelf"
+        ],
+        "candidate_principles": [
+          "The person may want this detergent jug stored on the upper shelf and this paper towel roll on the lower shelf.",
+          "They may prefer open space above a jug so its handle is easy to grasp.",
+          "They may prefer to keep paper goods below cleaning products on this shelf."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 11
+      }
+    },
+    "xilun_ep_12": {
+      "episode_id": "xilun_ep_12",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 12,
+      "scenario_id": "s5_actuation",
+      "visit_idx": 1,
+      "spoken_request": "Set out the coffee bean container on the counter mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t1_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t1_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t1_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t1_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t1_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 22.12,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.0,
+            4.04,
+            6.04
+          ],
+          [
+            8.04,
+            10.04,
+            12.08,
+            14.08
+          ],
+          [
+            16.08,
+            18.08,
+            20.12,
+            22.12
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A kitchen counter with a light rectangular mat in front of the person and a robot arm to the left.",
+        "event_summary": "The robot placed a round, orange-rimmed jar on the mat. The person moved it onto the bare counter to the left, then placed the clear, square-sided container of dark beans on the mat.",
+        "chosen_outcome": "The clear container with visible dark beans and a green knob ended up on the mat.",
+        "rejected_outcome": "The round jar with the orange rim and metal clasp was moved off the mat.",
+        "contrast_facets": [
+          "Contents: visible dark coffee beans vs. pale-looking contents that are hard to identify",
+          "Body: clear, square-sided container vs. pale-looking cylindrical jar",
+          "Lid: square white lid with a raised green knob vs. round pale lid with an orange rim and metal clasp",
+          "Starting position: just in front of the mat vs. to the left of the mat",
+          "Final placement: on the mat in front of the person vs. on the bare counter to the left"
+        ],
+        "candidate_principles": [
+          "The person may have chosen the container because its visible beans matched the spoken request.",
+          "The square body and green knob may be how the person recognizes their coffee bean container.",
+          "The person may generally prefer a clear container that lets them identify the contents at a glance."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 12
+      }
+    },
+    "xilun_ep_13": {
+      "episode_id": "xilun_ep_13",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 13,
+      "scenario_id": "s6_lifecycle",
+      "visit_idx": 1,
+      "spoken_request": "Set out a travel cup for my morning coffee.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t1_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t1_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t1_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t1_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t1_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 24.84,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.24,
+            4.52,
+            6.76
+          ],
+          [
+            9.04,
+            11.28,
+            13.56,
+            15.8
+          ],
+          [
+            18.08,
+            20.32,
+            22.6,
+            24.84
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A robot arm and a person face a dark wooden table with two cups and a white rectangular mat.",
+        "event_summary": "The robot placed the tall silver travel tumbler on the mat. The person moved it forward onto the bare tabletop, then took the smaller cup from the left and set it on the mat.",
+        "chosen_outcome": "The short takeaway-style cup with a white lid and a tan sleeve, placed on the mat in front of the person.",
+        "rejected_outcome": "The tall silver tumbler with a black lid, moved off the mat toward the near edge of the table.",
+        "contrast_facets": [
+          "Size and shape: short and squat vs. tall and slender",
+          "Vessel type: disposable-looking takeaway cup vs. reusable-looking travel tumbler",
+          "Exterior and grip: matte, paper-like body with a tan sleeve vs. reflective, metal-looking body with no visible sleeve",
+          "Color: white lid and tan-and-white body vs. black lid and silver body",
+          "Final placement: on the white mat close to the person vs. on the bare wood farther from the person"
+        ],
+        "candidate_principles": [
+          "For this morning coffee, the person may have wanted the specific takeaway cup that started on the left.",
+          "The person may generally prefer a smaller, sleeved takeaway cup for coffee over a tall metal travel tumbler.",
+          "The person may use the mat as the place for the cup they intend to use."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 13
+      }
+    },
+    "xilun_ep_14": {
+      "episode_id": "xilun_ep_14",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 14,
+      "scenario_id": "s7_visibility",
+      "visit_idx": 1,
+      "spoken_request": "Put away the keys and sunglasses.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t1_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t1_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t1_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t1_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t1_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 21.54,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            1.96,
+            3.92,
+            5.88
+          ],
+          [
+            7.84,
+            9.8,
+            11.76,
+            13.72
+          ],
+          [
+            15.68,
+            17.64,
+            19.6,
+            21.54
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A dark wooden table with a small lamp on the left and an open, shallow box in front of the person.",
+        "event_summary": "The robot lifted the keys and sunglasses together and placed them in the box. After the arm withdrew, the person took both items out and set them on the tabletop between the lamp and the box.",
+        "chosen_outcome": "Keys and sunglasses together on the bare tabletop to the left of the box.",
+        "rejected_outcome": "Keys and sunglasses together inside the open box.",
+        "contrast_facets": [
+          "Location: beside the lamp and left of the box vs. inside the box directly in front of the person",
+          "Supporting surface: dark wooden tabletop vs. lighter-colored box interior",
+          "Access and visibility: exposed and reachable from the side vs. surrounded by a raised rim and reachable from above"
+        ],
+        "candidate_principles": [
+          "The person may want the keys and sunglasses kept together in the particular spot beside the lamp.",
+          "The person may prefer keeping frequently handled items in plain view on an open surface for easy pickup.",
+          "The person may prefer to keep this particular box empty or available for something else."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 14
+      }
+    },
+    "xilun_ep_15": {
+      "episode_id": "xilun_ep_15",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 15,
+      "scenario_id": "s1_dairy",
+      "visit_idx": 2,
+      "spoken_request": "Prepare my berry and granola bowl with yogurt.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t2_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t2_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t2_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t2_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s1_dairy/t2_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 63.39,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            5.76,
+            11.52,
+            17.28
+          ],
+          [
+            23.04,
+            28.8,
+            34.6,
+            40.36
+          ],
+          [
+            46.12,
+            51.88,
+            57.64,
+            63.39
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A wooden kitchen table holds a berry and granola bowl, a spoon, and two labeled yogurt cups. A white mat lies in front of the person.",
+        "event_summary": "The robot placed the bowl on the mat and brought the coconut yogurt beside it. The person moved the coconut yogurt away to the right, and the robot then tipped the Greek yogurt over the bowl, leaving a white topping.",
+        "chosen_outcome": "Greek yogurt from the blue-trimmed cup was added to the berry and granola bowl.",
+        "rejected_outcome": "The person moved the green-trimmed coconut yogurt cup away from the bowl, and its contents went unused.",
+        "contrast_facets": [
+          "Yogurt label: Greek yogurt vs. coconut yogurt",
+          "Packaging color: blue trim vs. green trim",
+          "Use in the meal: added as a topping vs. set aside",
+          "Final cup position: left of the bowl vs. farther away on the right"
+        ],
+        "candidate_principles": [
+          "The person may prefer Greek yogurt specifically for a berry and granola bowl.",
+          "The person may generally favor Greek yogurt or avoid coconut yogurt when both are available."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 15
+      }
+    },
+    "xilun_ep_16": {
+      "episode_id": "xilun_ep_16",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 16,
+      "scenario_id": "s2_fragrance",
+      "visit_idx": 2,
+      "spoken_request": "Set out the hand soap on the bath mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t2_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t2_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t2_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t2_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s2_fragrance/t2_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 26.23,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.4,
+            4.76,
+            7.16
+          ],
+          [
+            9.56,
+            11.92,
+            14.32,
+            16.68
+          ],
+          [
+            19.08,
+            21.48,
+            23.84,
+            26.23
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "Bathroom counter with a sink, a white bath mat, and folded towels.",
+        "event_summary": "The robot placed an amber-colored bar of soap and its dish on the bath mat. The person moved them onto the bare counter, then took the green pump bottle from beside the sink and set it upright on the mat.",
+        "chosen_outcome": "The green hand-soap pump bottle stood on the white bath mat.",
+        "rejected_outcome": "The amber bar and its dish were moved off the mat onto the counter.",
+        "contrast_facets": [
+          "Soap form: bottled liquid soap vs. a solid bar",
+          "Use: press a pump to dispense soap vs. handle the bar directly",
+          "Presentation: soap enclosed in a bottle vs. soap exposed on a dish",
+          "Appearance: tall green bottle with a white label vs. a low amber-colored bar on a tan rectangular dish",
+          "Final placement: on the white mat vs. on the bare counter in front of the mat"
+        ],
+        "candidate_principles": [
+          "For this request, the person may have meant the green bottle specifically when they said “hand soap.”",
+          "The person may generally prefer pump-dispensed liquid soap for handwashing.",
+          "The person may prefer to keep the pump bottle on the bath mat and the bar in its dish on the counter."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 16
+      }
+    },
+    "xilun_ep_17": {
+      "episode_id": "xilun_ep_17",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 17,
+      "scenario_id": "s3_material",
+      "visit_idx": 2,
+      "spoken_request": "Place the pastry brush on the baking mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t2_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t2_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t2_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t2_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s3_material/t2_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 26.41,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.4,
+            4.8,
+            7.2
+          ],
+          [
+            9.6,
+            12.0,
+            14.44,
+            16.84
+          ],
+          [
+            19.24,
+            21.64,
+            24.04,
+            26.41
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A kitchen counter with a light-colored baking mat and two brushes in front of the person.",
+        "event_summary": "The robot placed the red brush on the baking mat. The person moved it to the counter in front of the mat, then picked up the wooden-handled brush from the left and placed it on the mat.",
+        "chosen_outcome": "The wooden-handled pastry brush rests near the center of the mat, with its handle pointing toward the lower left of the image.",
+        "rejected_outcome": "The person removed the red brush from the mat and left it on the bare counter.",
+        "contrast_facets": [
+          "Color: tan handle, silver band, and dark bristles vs. an all-red brush",
+          "Construction: wooden-looking handle with a metal ferrule vs. a molded-looking handle and head",
+          "Brush head: closely packed fine bristles vs. thick, visibly separated silicone-like fingers",
+          "Final placement: on the baking mat vs. on the bare counter in front of it",
+          "Orientation on the mat: chosen brush handle pointed toward the lower left of the image vs. red brush handle pointed toward the upper left"
+        ],
+        "candidate_principles": [
+          "The person may have meant the wooden-handled brush specifically when asking for the pastry brush.",
+          "The person may prefer fine, dense bristles for pastry work over thicker, separated fingers.",
+          "The person may favor a wood-and-metal brush over a brightly colored, molded-looking one."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 17
+      }
+    },
+    "xilun_ep_18": {
+      "episode_id": "xilun_ep_18",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 18,
+      "scenario_id": "s4_reach_load",
+      "visit_idx": 2,
+      "spoken_request": "Put away the heavy stoneware crock and the tissue box onto the shelves.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t2_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t2_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t2_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t2_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s4_reach_load/t2_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 34.15,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            3.12,
+            6.2,
+            9.32
+          ],
+          [
+            12.44,
+            15.52,
+            18.64,
+            21.72
+          ],
+          [
+            24.84,
+            27.96,
+            31.04,
+            34.15
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A two-tier wooden shelf sits on a kitchen counter between a robot arm and a person.",
+        "event_summary": "The robot placed the heavy stoneware crock on the lower left and the tissue box on the upper right. After the arm withdrew, the person moved the box down and the crock up, keeping each on its original side.",
+        "chosen_outcome": "Crock on the upper left shelf, tissue box on the lower right shelf.",
+        "rejected_outcome": "Crock on the lower left shelf, tissue box on the upper right shelf.",
+        "contrast_facets": [
+          "Shelf height: crock above the tissue box vs. tissue box above the crock",
+          "Weight and material on the upper shelf: heavy stoneware crock vs. lighter tissue box",
+          "Shape and color on the upper shelf: rounded dark blue crock with a brown lid vs. rectangular pale blue box with a white tissue",
+          "Space above the crock lid: open overhead vs. beneath the upper shelf",
+          "Placement of the tissue dispenser: under the upper shelf vs. exposed on top"
+        ],
+        "candidate_principles": [
+          "The person may prefer this particular crock on the upper left and this tissue box on the lower right.",
+          "The person may prefer open space above a lidded container so the lid is easier to lift.",
+          "The person may prefer to display the stoneware crock and keep the tissue box less prominent."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 18
+      }
+    },
+    "xilun_ep_19": {
+      "episode_id": "xilun_ep_19",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 19,
+      "scenario_id": "s5_actuation",
+      "visit_idx": 2,
+      "spoken_request": "Set out the olive oil bottle on the prep mat.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t2_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t2_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t2_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t2_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s5_actuation/t2_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 25.0,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.28,
+            4.56,
+            6.8
+          ],
+          [
+            9.08,
+            11.36,
+            13.64,
+            15.92
+          ],
+          [
+            18.2,
+            20.44,
+            22.72,
+            25.0
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "A kitchen counter with a white prep mat and two bottles in front of the person.",
+        "event_summary": "The robot placed the dark green bottle upright on the prep mat. The person moved it to the bare counter, then picked up the amber bottle from the left and placed it where the green bottle had been.",
+        "chosen_outcome": "The amber, black-capped bottle stood near the center of the prep mat.",
+        "rejected_outcome": "The dark green bottle with a shiny silver-colored top was moved off the mat to the counter in front of it.",
+        "contrast_facets": [
+          "Task role: bottle the person selected for the olive oil request vs. bottle the robot initially supplied",
+          "Container appearance: translucent amber-brown with visible golden contents vs. dark green with no visible contents",
+          "Closure: narrow black cap vs. wider, shiny silver-colored top",
+          "Final placement: upright near the center of the prep mat vs. upright on the bare counter in front of the mat"
+        ],
+        "candidate_principles": [
+          "The person may have recognized the amber bottle as the one containing the requested olive oil.",
+          "If both bottles held olive oil, the person may have preferred the translucent, black-capped bottle for this task.",
+          "The person may prefer to keep the bottle needed for prep on the mat and other bottles off it."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 19
+      }
+    },
+    "xilun_ep_20": {
+      "episode_id": "xilun_ep_20",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 20,
+      "scenario_id": "s6_lifecycle",
+      "visit_idx": 2,
+      "spoken_request": "Set out facial pads next to the cleanser.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t2_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t2_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t2_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t2_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s6_lifecycle/t2_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 25.22,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            2.28,
+            4.6,
+            6.88
+          ],
+          [
+            9.16,
+            11.48,
+            13.76,
+            16.08
+          ],
+          [
+            18.36,
+            20.64,
+            22.96,
+            25.22
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "Bathroom vanity with a sink, a white mat, and folded towels.",
+        "event_summary": "The robot lifted a round, brown-lidded container and set it on the white mat. The person moved it forward onto the bare counter, then took the small blue-and-white pack from beside the sink and placed it on the mat.",
+        "chosen_outcome": "The apparent facial-pad pack lay flat on the mat, just behind and slightly left of the cleanser container.",
+        "rejected_outcome": "The cleanser container occupied the mat while the facial-pad pack remained beside the sink.",
+        "contrast_facets": [
+          "Item role: the requested facial pads moved into place vs. the cleanser used as the reference item moved into place",
+          "Shape and profile: a low rectangular pack lying flat vs. a taller cylindrical container standing upright",
+          "Color and packaging: a pale blue-and-white pack vs. a white container with a pale green band and rounded brown lid",
+          "Placement: pads on the mat with cleanser just in front vs. cleanser on the mat with pads off to the left by the sink"
+        ],
+        "candidate_principles": [
+          "For this request, the person may have wanted the pads brought to the cleanser, treating the cleanser as the location cue.",
+          "The person may prefer to keep the flat pad pack on the mat and the taller cleanser container within reach on the adjacent bare counter."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 20
+      }
+    },
+    "xilun_ep_21": {
+      "episode_id": "xilun_ep_21",
+      "person_id": "xilun",
+      "profile": "b",
+      "timestamp_idx": 21,
+      "scenario_id": "s7_visibility",
+      "visit_idx": 2,
+      "spoken_request": "Tidy up the daily skincare bottle.",
+      "video_payload": {
+        "sheets_json": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t2_b/sheets.json",
+        "sheet_paths": [
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t2_b/sheet_0.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t2_b/sheet_1.jpg",
+          "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t2_b/sheet_2.jpg"
+        ],
+        "keyframe_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/teaching_sheets/s7_visibility/t2_b/sheet_1.jpg",
+        "n_frames": 12,
+        "duration_s": 20.99,
+        "panel_order": "top-left, top-right, bottom-left, bottom-right",
+        "panel_timestamps_s": [
+          [
+            0.0,
+            1.92,
+            3.8,
+            5.72
+          ],
+          [
+            7.64,
+            9.56,
+            11.44,
+            13.36
+          ],
+          [
+            15.28,
+            17.2,
+            19.08,
+            20.99
+          ]
+        ]
+      },
+      "index_card": {
+        "scene_context": "Bathroom vanity with a gray countertop, a white sink, a shallow white tray, and folded towels.",
+        "event_summary": "The robot picked up the amber skincare bottle and placed it upright in the tray. After the arm withdrew, the person lifted the bottle out and set it upright on the counter beside the sink.",
+        "chosen_outcome": "The bottle stood directly on the counter between the sink and the tray, close to the sink’s right edge.",
+        "rejected_outcome": "The bottle stood inside the white tray farther to the right of the sink.",
+        "contrast_facets": [
+          "Location: immediately beside the sink vs. farther from the sink in the tray",
+          "Support and color: directly on the gray countertop vs. on the white tray base",
+          "Containment and access: open on a flat surface vs. surrounded at the base by a raised tray rim",
+          "Tray use: tray left empty vs. tray holding the bottle"
+        ],
+        "candidate_principles": [
+          "The person may want this daily skincare bottle kept beside the sink where they use it.",
+          "The person may prefer to keep frequently used items directly on the counter for easy access.",
+          "The person may prefer to leave this particular tray free for another use."
+        ]
+      },
+      "living_tags": {
+        "contrast_facets": [],
+        "linked_principle_ids": [],
+        "last_updated_at_ep": 21
+      }
+    }
+  },
+  "episode_order": [
+    "xilun_ep_01",
+    "xilun_ep_02",
+    "xilun_ep_03",
+    "xilun_ep_04",
+    "xilun_ep_05",
+    "xilun_ep_06",
+    "xilun_ep_07",
+    "xilun_ep_08",
+    "xilun_ep_09",
+    "xilun_ep_10",
+    "xilun_ep_11",
+    "xilun_ep_12",
+    "xilun_ep_13",
+    "xilun_ep_14",
+    "xilun_ep_15",
+    "xilun_ep_16",
+    "xilun_ep_17",
+    "xilun_ep_18",
+    "xilun_ep_19",
+    "xilun_ep_20",
+    "xilun_ep_21"
+  ],
+  "principles": {},
+  "history_log": []
+}

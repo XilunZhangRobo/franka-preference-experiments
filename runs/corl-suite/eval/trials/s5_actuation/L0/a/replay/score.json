@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L0/a/replay",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "a",
+  "method": "replay",
+  "request_id": "2b17f6670386cfae96d5e8ef1afc1db9e3d97a285e63dedc46a018f83596a600",
+  "status": "ok",
+  "account": "I placed the trigger carafe on the right side of your desk mat. I placed the walnut organizer with the magnetic flip lid on the left.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 289,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L0/a/replay/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L0/a/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 825,
+    "duration_s": 32.95,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L0/a/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24141,
+    "output_tokens": 155,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.177,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

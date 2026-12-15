@@ -1,0 +1,79 @@
+{
+  "scenario_id": "s5_actuation",
+  "layout": 1,
+  "command": "Set out one water vessel and one organizer box on my desk mat.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s5_actuation/L1/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s5_actuation/L1/agent_cycles.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "current_scene_view"
+  ],
+  "scene_objects": {
+    "trigger_carafe": {
+      "pos_mm": [
+        -325.0,
+        -185.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Clear transparent water carafe with flared spout, curved handle, and blue one-touch thumb trigger."
+    },
+    "screw_top_flask": {
+      "pos_mm": [
+        325.0,
+        -185.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Opaque matte charcoal-steel vacuum flask with knurled threaded screw cap."
+    },
+    "magnetic_flip_box": {
+      "pos_mm": [
+        -115.0,
+        -115.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Opaque warm walnut box with hinged flip lid cracked open showing flush silver neodymium magnets."
+    },
+    "clasp_latch_box": {
+      "pos_mm": [
+        115.0,
+        -115.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Clear transparent Lock&Lock container with blue silicone gasket and four snap-down side wing clasps."
+    },
+    "desk_mat": {
+      "pos_mm": [
+        0.0,
+        155.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Serving mat in front of the seated person."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y toward the person, z=0 on tabletop). Neutral scene object coordinates and physical descriptions are provided in `scene_objects` (and via `objects()`). The linen mat is centered at (0, 155) mm spanning 560 x 260 mm (surface z=3 mm). Place your two chosen items cleanly separated on the mat (e.g., around x=-145 and x=+145 mm, y=155 mm, z=3 mm), leaving unchosen items off the mat."
+}

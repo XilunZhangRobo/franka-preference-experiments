@@ -1,0 +1,52 @@
+{
+  "trial_key": "corl_v6_eval/s4_reach_load/L0/b/replay_full",
+  "scenario_id": "s4_reach_load",
+  "layout": 0,
+  "profile": "b",
+  "method": "replay_full",
+  "request_id": "86855e4344b1e0ad9d85b6199f4f8c6491f3255724096a1c8aab0daaa686dbe9",
+  "status": "ok",
+  "account": "I placed the empty cardboard box on the lower left and the fleece roll on the lower right. I then placed the hardcover books on the upper left and the cast-iron pot on the upper right.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 357,
+  "trajectory_path": "runs/corl-suite/eval/trials/s4_reach_load/L0/b/replay_full/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s4_reach_load/L0/b/replay_full/rollout_strip.jpg",
+  "media": {
+    "frames": 2192,
+    "duration_s": 87.62,
+    "strip": "runs/corl-suite/eval/trials/s4_reach_load/L0/b/replay_full/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 8,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 84954,
+    "output_tokens": 273,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 15.305,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "tiers": {
+      "heavy1": "high",
+      "light1": "low",
+      "heavy2": "high",
+      "light2": "low"
+    },
+    "upright": {
+      "printer_paper_ream": 1.0,
+      "empty_mailer_box": 1.0,
+      "cast_iron_pot": 1.0,
+      "light_fleece_roll": 1.0
+    }
+  }
+}

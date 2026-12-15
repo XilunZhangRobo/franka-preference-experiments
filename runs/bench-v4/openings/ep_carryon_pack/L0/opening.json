@@ -1,0 +1,128 @@
+{
+  "task_id": "ep_carryon_pack",
+  "layout": 0,
+  "command": "Pack my weekend carry-on and tidy the table before I leave for the airport.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_carryon_pack/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_carryon_pack/L0/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "suitcase_lid": {
+      "pos_mm": [
+        -250.0,
+        80.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Ribbed navy polycarbonate clamshell cover flap for `carryon_suitcase`."
+    },
+    "folded_shirt": {
+      "pos_mm": [
+        -210.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Folded collared Oxford button-down dress shirt."
+    },
+    "vintage_watch_box": {
+      "pos_mm": [
+        -110.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Open walnut luxury watch box holding a gold heirloom wristwatch."
+    },
+    "camera_body": {
+      "pos_mm": [
+        0.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Compact mirrorless camera with multi-ring zoom lens and viewfinder."
+    },
+    "passport_wallet": {
+      "pos_mm": [
+        110.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Burgundy leather passport booklet with printed airline boarding pass."
+    },
+    "boarding_earbuds": {
+      "pos_mm": [
+        210.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Glossy white wireless earbuds charging case."
+    },
+    "carryon_suitcase": {
+      "pos_mm": [
+        -60.0,
+        80.0,
+        16.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open ribbed hardshell wheeled carry-on suitcase with telescoping handle and compression straps (220 x 150 mm)."
+    },
+    "padded_sleeve": {
+      "pos_mm": [
+        -122.0,
+        105.0,
+        14.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Single emerald velvet padded sleeve inside the carry-on suitcase."
+    },
+    "departure_mat": {
+      "pos_mm": [
+        220.0,
+        80.0,
+        4.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open side departure mat on the tabletop."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(...)` for grasping and `pour_into(src, dst, amount=...)` when pouring spices, liquids, water, or soil."
+}

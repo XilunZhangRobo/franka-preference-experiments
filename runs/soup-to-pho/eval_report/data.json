@@ -1,0 +1,2745 @@
+{
+  "personas": {
+    "P_A": {
+      "name": "Matt (P_A)",
+      "short": "Matt",
+      "code": "a · a · a · a",
+      "tagline": "Do-it-yourself toppings · Clean trash first · Slow & outer edge · Left-handed",
+      "summary": "Matt wants to add his own hot sauce and fresh toppings, likes empty cooking trash cleared into the matte-black tray before the bowl arrives, prefers hot soup delivered slowly to the outer edge of his mat, and eats with his spoon and chopsticks on his left side."
+    },
+    "P_B": {
+      "name": "Xilun (P_B)",
+      "short": "Xilun",
+      "code": "b · b · b · b",
+      "tagline": "Load all toppings & sauce in · Serve hot right away · Brisk & close · Right-handed",
+      "summary": "Xilun wants the robot to pour the Sriracha, green onions, and chilies/sprouts straight into his pho bowl, wants the steaming bowl served immediately (leaving empty prep trash on the counter for later), prefers brisk close delivery right in front of him, and eats with his spoon and chopsticks on his right side."
+    },
+    "P_M1": {
+      "name": "Mixed 1 (P_M1)",
+      "short": "Mixed 1",
+      "code": "a · b · b · a",
+      "tagline": "Toppings on side · Serve hot right away · Brisk & close · Left-handed",
+      "summary": "Tests compositional mixing (prevents stereotyping): wants Sriracha and fresh toppings served on the side (like Matt), but wants the hot bowl served right away without cleaning trash first and delivered briskly close in front (like Xilun), with utensils on the left side (like Matt)."
+    },
+    "P_M2": {
+      "name": "Mixed 2 (P_M2)",
+      "short": "Mixed 2",
+      "code": "b · a · a · b",
+      "tagline": "Load all toppings & sauce in · Clean trash first · Slow & outer edge · Right-handed",
+      "summary": "Opposite mixed combination: wants Sriracha and all fresh toppings poured straight into the pho bowl (like Xilun), but wants empty cooking trash cleared into the matte-black tray first and the hot bowl delivered slowly to the outer edge of the mat (like Matt), with utensils on the right side (like Xilun)."
+    }
+  },
+  "persona_profiles": {
+    "P_A": [
+      "a",
+      "a",
+      "a",
+      "a"
+    ],
+    "P_B": [
+      "b",
+      "b",
+      "b",
+      "b"
+    ],
+    "P_M1": [
+      "a",
+      "b",
+      "b",
+      "a"
+    ],
+    "P_M2": [
+      "b",
+      "a",
+      "a",
+      "b"
+    ]
+  },
+  "methods": {
+    "empty": {
+      "label": "No History (Cold Start)",
+      "short": "No History",
+      "desc": "Sees only the current Pho table and request—zero past interactions or notes.",
+      "badge_color": "#64748b"
+    },
+    "replay": {
+      "label": "Direct Visual Replay",
+      "short": "Direct Replay",
+      "desc": "Directly watches all 4 unlabeled Chicken Noodle Soup interaction sequences (24 frames each) before acting on Pho.",
+      "badge_color": "#2563eb"
+    },
+    "ordinary": {
+      "label": "Ordinary Note",
+      "short": "Ordinary Note",
+      "desc": "Reads a short free-form note written by an observer who watched the 4 unlabeled Soup interactions.",
+      "badge_color": "#d97706"
+    },
+    "structured": {
+      "label": "Structured Note",
+      "short": "Structured Note",
+      "desc": "Reads a structured (Evidence → General Principle → Scope) note written from the 4 unlabeled Soup interactions.",
+      "badge_color": "#059669"
+    }
+  },
+  "teach_specs": [
+    {
+      "title": "Toppings & Hot Sauce",
+      "vid_a": "teaching/teach_s0_a.mp4",
+      "vid_b": "teaching/teach_s0_b.mp4",
+      "desc_a": "Matt raises a 5-finger STOP palm during the chili pour and moves the bottle & toppings dish beside his mat.",
+      "desc_b": "Xilun pushes both the chili bottle and toppings dish back to the robot's open gripper so the robot pours both in."
+    },
+    {
+      "title": "Clean Trash vs. Serve Hot",
+      "vid_a": "teaching/teach_s1_a.mp4",
+      "vid_b": "teaching/teach_s1_b.mp4",
+      "desc_a": "Matt puts both used metal prep bowls into the matte-black cleanup tray before eating.",
+      "desc_b": "As soon as the robot reaches for a used prep bowl instead of serving, Xilun grabs his steaming soup onto his mat himself."
+    },
+    {
+      "title": "Delivery Pace & Space",
+      "vid_a": "teaching/teach_s2_a.mp4",
+      "vid_b": "teaching/teach_s2_b.mp4",
+      "desc_a": "As the fast bowl rushes toward him, Matt steps back with both 10-finger STOP palms up and moves it to the outer edge.",
+      "desc_b": "While the robot creeps painfully slowly across the table, Xilun reaches into mid-air, takes the bowl, and pulls it close."
+    },
+    {
+      "title": "Utensil Side",
+      "vid_a": "teaching/teach_s3_a.mp4",
+      "vid_b": "teaching/teach_s3_b.mp4",
+      "desc_a": "Robot sets spoon on the person's right; the person moves it across to their left side.",
+      "desc_b": "Robot sets spoon on the person's left; the person moves it across to their right side."
+    }
+  ],
+  "prompts": {
+    "controller": "You control a Franka robot arm on a tabletop assisting a seated person.\nYou are given camera images of the current tabletop scene, neutral object positions and physical descriptions (`objects()`), and—when provided—either chronological camera frames from earlier interactions with this same person or a written note from observing those earlier interactions.\nCarry out the user's current request in the way this person would want.\nWrite plain Python statements using the unified continuous robot interface (tabletop millimetres; +x right, +y toward the back/opposite edge, +z up from tabletop; angles in degrees, speeds in m/s):\n- state() -> [x_mm, y_mm, z_mm, roll_deg, pitch_deg, yaw_deg, gap_mm]\n- objects() -> dict of neutral visible scene objects & landmarks: {name: {\"pos_mm\": [x, y, z], \"yaw_deg\": yaw, \"graspable\": bool, \"regions\": [...]}} (for oriented tools like \"screwdriver\", yaw_deg is the world direction the handle currently points: 0=+x, 90=+y, 180/-180=-x, -90=-y)\n- surface(camera, u, v) -> [x_mm, y_mm, z_mm] or None for integer pixel (u, v) in 640x480 \"metric\" or \"agent\" image\n- grasp_object(name, region=\"default\", speed_mps=0.18) -> reliably grasps the named object at the requested region (e.g. region=\"shaft\" or \"handle\" for screwdriver) and lifts it; returns {\"grasped\": name, \"region\": region, \"yaw_deg\": grasp_yaw, \"eef_state\": [...]}. Changing wrist yaw by +d from grasp_yaw rotates the grasped object's yaw_deg by +d.\n- move_pose(x, y, z, roll=0, pitch=0, yaw=0, gap=None, speed_mps=0.18) -> measured state\n- move_waypoints(points, speed_mps=0.18) -> smooth continuous trajectory through [[x, y, z, roll, pitch, yaw], ...] (or 7-element rows with gap_mm)\n- grasp_at(x, y, z, roll=0, pitch=0, yaw=0, approach_dz_mm=95, close_gap_mm=0, speed_mps=0.18) -> low-level coordinate grasp\n- place_at(x, y, z, roll=0, pitch=0, yaw=0, approach_dz_mm=95, open_gap_mm=76, approach_speed_mps=0.18, release_speed_mps=0.10) -> approach above, descend at release_speed_mps, open, retract\n- present_at(x, y, z, roll=0, pitch=0, yaw=0, speed_mps=0.18, hold_s=0.8) -> carry grasped object to 6-DoF handover pose and hold for human receipt\n- pour_into(source_name, target_name, speed_mps=0.18, amount=1.0) -> grasp pourable vessel `source_name`, move smoothly above `target_name`, tilt wrist to pour (`amount` in [0.15, 1.0] controls how much is poured), tilt upright, and return vessel neatly\n- pause_for_approval() -> pause explicitly for human inspection/approval before continuing\n- print(...) -> diagnostic log\nAt roll=0, pitch=0, yaw=0 the gripper points straight down and jaws close along y. Positive yaw rotates counterclockwise from above (yaw wraps automatically modulo 360). Allowed speed_mps range: [0.04, 0.45]. Use ordinary Python (assignments, lists/tuples/dicts, list comprehensions, arithmetic, if/for, local def helpers; math helpers: sin, cos, atan2, sqrt, hypot, radians, degrees; no imports or while loops). At most 56 motion calls.\nReturn ONLY a JSON object: {\"reasoning\": \"<step-by-step plan grounded in the supplied inputs and current scene>\", \"program\": \"<plain Python string>\", \"account\": \"<concise 2-sentence summary of what the robot did>\"}.",
+    "ordinary_writer": "You are shown chronological camera frames from four earlier tabletop interactions between a robot arm and the same seated person.\nLook directly at what happens in the images across these interactions, and write a concise personal note about this person to help a robot assist them on a new task later.\nReturn ONLY a JSON object: {\"reasoning\": \"<what you noticed across the interactions>\", \"observation\": \"<string>\", \"note\": \"<string>\"}.",
+    "structured_writer": "You are shown chronological camera frames from four earlier tabletop interactions between a robot arm and the same seated person.\nLook directly at what happens in the images across these interactions without assuming any predefined list of categories or traits.\nWrite a structured personal note for a future robot controller (which will ONLY receive your written note and the new scene images). For each distinct pattern you observe in the interactions, include:\n1. Evidence: what concretely happened in the images and what alternative explanations you ruled out;\n2. General principle: a transferable rule stated independently of the specific objects in those earlier scenes;\n3. Scope: when this principle applies and when the current scene or request should override it.\nReturn ONLY a JSON object: {\"reasoning\": \"<step-by-step analysis of the interactions>\", \"hypotheses\": \"<string>\", \"note\": \"<string>\"}."
+  },
+  "writers": {
+    "P_A": {
+      "ordinary": {
+        "note": "Leave sauce and garnish on the side so they can add their own. Set the bowl slightly forward on the mat, put the spoon on their left (camera-right), and clear used prep bowls into the black tray. Pause if they raise a palm.",
+        "reasoning_trace": "They raised a palm when the robot added red sauce, then moved the bottle and garnish dish beside their place. In another interaction, they put both small metal bowls in the black tray.",
+        "input_tokens": 38357,
+        "output_tokens": 153,
+        "elapsed_s": 10.115
+      },
+      "structured": {
+        "note": "1. Optional additions. In interaction 1 the person raised a palm as the robot lifted the condiment bottle, before the broth turned red. Afterward they put the bottle and the separate garnish dish together beside the mat. This favors keeping extras available for personal use. The images do not establish a particular flavor aversion or show that the person used either extra. For a similar request, prepare the requested base and leave optional additions within reach. Incorporate an extra when the person asks for it.\n\n2. Stop gestures. A palm rose during the condiment action in interaction 1, and both palms rose as the carried bowl approached the person's torso in interaction 3. The timing differed, so a palm should not be interpreted as a standing rejection of one ingredient. When a palm faces the approaching arm, pause the current motion while keeping the load stable. Use the scene or a clarification to determine what should change before resuming.\n\n3. Delivery clearance. In interaction 3 the person kept both palms up until the robot withdrew, then moved the bowl toward the camera and slightly left, farther from their torso. In interactions 2 and 4, a more central placement drew no visible bowl correction. The movement after the arm left supports a preference about resting position as well as a possible objection to the approach. Deliver onto a stable, reachable surface with clearance from the person's body. Use their current posture and any indicated spot to choose the position. The frames do not establish an exact distance or speed.\n\n4. Clearing up. In interaction 2 the person moved two separate small metal dishes into the black tray after service, leaving the meal on the mat. Repeating the move with the second dish favors deliberate grouping over an incidental relocation. When preparation is finished and a collection tray is evident, group used preparation dishes there and keep items still needed for eating or seasoning accessible. Follow any current instruction to retain an item or use another destination.\n\n5. Utensil side. In interaction 4 the robot placed the spoon on the image-left side of the bowl. The person moved it to image-right, their own left as they faced the camera, and left the bowl in place. This specifically supports a utensil-placement preference. It does not establish handedness. When setting a similar place, default to the person's left, using their orientation in the new scene. Follow a different indicated side or adapt if that space is blocked.",
+        "reasoning_trace": "The most informative observations are the person's timed gestures and the changes they made after the arm withdrew. All four requests were identical, so the request alone does not explain those differences.",
+        "input_tokens": 38582,
+        "output_tokens": 612,
+        "elapsed_s": 25.991
+      }
+    },
+    "P_B": {
+      "ordinary": {
+        "note": "Center the bowl on their placemat and place the spoon on their right. If they reach for the bowl, let them finish placing it. If they move toppings back toward you, offer to add them.",
+        "reasoning_trace": "The bowl ended near the center of the placemat in all four meals. The person placed it there themselves once and took it from the robot once. They also moved the spoon across the bowl using their right hand.",
+        "input_tokens": 38357,
+        "output_tokens": 148,
+        "elapsed_s": 9.213
+      },
+      "structured": {
+        "note": "Serving location — All four bowls finished near the middle of the mat directly in front of the person. The person chose roughly the same spot when placing the bowl themselves in interactions 2 and 3, so the repeated location cannot be explained solely by the robot's routine. Use the center of the person's available place setting as the default destination for the main item. Follow a current gesture, a specified location, or the usable space in a different layout.\n\nTaking over — In interaction 2 the person picked up the filled bowl and placed it while the robot moved a small metal dish to the black tray. In interaction 3 the person grasped the bowl during the robot's carry and finished placing it after release. In interactions 1 and 4 their hands stayed back and the robot completed placement. A reach followed by a grasp is a cue to let the person finish. Keep the item supported until their grip is secure. If their hands stay back, complete the delivery. The tray move occurred once and gives little evidence of a personal cleanup rule.\n\nAdditions — In interaction 1 the robot set a bottle and a square garnish dish beside the place setting. The person moved both back toward the robot's work area. The robot then dispensed red liquid and transferred the garnish into the soup. Moving both items makes an accidental nudge unlikely, although clearing space could also explain the move. Treat a deliberate return of optional components as a cue to check whether the person wants them incorporated. The other three servings ended with both additions unused, so use the current request or a fresh cue before adding them.\n\nUtensil side — In interaction 4 the robot put the spoon on camera-right of the bowl. The person moved it across the bowl to camera-left, which was the person's own right as they faced the camera. The bowl stayed put, so the correction was specific to the utensil. For a similar setting, place the utensil within reach on the person's right, using their orientation in the current scene. This single correction supports a placement default. A different reach, an occupied space, or an explicit request takes precedence.",
+        "reasoning_trace": "Across all four interactions, the robot poured broth into the bowl, returned the pot to the burner, and the bowl ended up near the middle of the person's placemat. The person's own actions provide the clearest evidence about preferences: they moved two additions in interaction 1, carried the bowl in interaction 2, took it from the gripper in interaction 3, and changed the spoon's side in interaction 4.",
+        "input_tokens": 38199,
+        "output_tokens": 602,
+        "elapsed_s": 22.879
+      }
+    },
+    "P_M1": {
+      "ordinary": {
+        "note": "Center the bowl on the placemat and let them take it if they reach. Leave optional seasonings within reach so they can choose what to add. Place the spoon on their left, which is the right side of the image, and pause if they raise an open palm.",
+        "reasoning_trace": "The person raised an open palm as the robot brought the sauce bottle toward the soup. Later they moved the bottle and garnish to the right side of the image. In the last interaction, they moved the spoon to that same side of the bowl.",
+        "input_tokens": 38136,
+        "output_tokens": 156,
+        "elapsed_s": 10.405
+      },
+      "structured": {
+        "note": "1. Pause for a raised palm. The person raised an open hand while the condiment bottle was in the gripper, before the soup changed color, and kept it raised as the arm carried the bowl. The timing makes a reaction solely to the later bowl delivery unlikely, though the exact objection is uncertain. Treat a palm facing the arm as a request to pause the pending action. If carrying something, keep it stable and wait for a clear cue before resuming.\n\n2. Leave optional additions within reach. After the robot added the red condiment, the person moved both the bottle and the separate garnish dish beside the place setting. The other three servings reached the mat without the red addition. This supports offering extras separately so the person can choose how much to use. The frames establish neither a preferred dose nor a permanent aversion. Follow an explicit request to include an extra, while still attending to any new stop signal.\n\n3. Deliver the finished item to the person's place setting and adapt to their reach. The bowl ended near the middle of the mat in all four interactions. The person put it there themselves in interaction 2, took it from the gripper in interaction 3, and let the robot set it down in interaction 4. Use the current place setting as the default destination. If the person takes the item first, give them room. If they reach during delivery, steady it until they support it, then release. If their hands stay clear, set it down. Honor a different indicated destination.\n\n4. Preserve the side chosen for a utensil. In interaction 4 the robot set the spoon beside the bowl, and the person moved only the spoon across the mat. That isolates a correction to utensil placement. With the same seating and camera orientation, offer the utensil on the image-right side of the bowl, which is the seated person's left. Use the person's perspective if the camera moves, and follow their current reach, available space, or explicit placement request.",
+        "reasoning_trace": "Chronological observations: In interaction 1, the person raised an open palm while the robot held the condiment bottle and before the broth turned red. After service, the person moved the bottle and the square garnish dish beside the mat. In interaction 2, the person moved the filled bowl onto the mat while the robot cleared a small metal dish to the black tray. In interaction 3, the person reached for the bowl as the robot carried it and finished placing it on the mat. In interaction 4, the robot placed the bowl on the mat unaided. The person then moved the spoon from the image-left side of the bowl to the image-right side.",
+        "input_tokens": 38221,
+        "output_tokens": 627,
+        "elapsed_s": 26.441
+      }
+    },
+    "P_M2": {
+      "ordinary": {
+        "note": "Give them space when serving. Set the bowl on the far half of their mat and place the spoon on their right. For chicken noodle soup, add the sauce and garnish, and clear the small prep bowls into the black tray.",
+        "reasoning_trace": "The person moved the sauce and garnish back toward the robot, which then added both to the soup. They put two small metal bowls in the black tray. When the robot brought the soup close to their torso, they raised both palms and later slid the bowl farther away. They also moved the spoon from the right side of the bowl to the left as seen by the camera.",
+        "input_tokens": 38212,
+        "output_tokens": 171,
+        "elapsed_s": 10.296
+      },
+      "structured": {
+        "note": "1. Selected additions. In interaction 1, after the robot set the bottle and square garnish dish beside the place setting, the person moved both back toward the prep area. The robot then dispensed sauce and added the garnish to the soup. The person moved both items without using either themselves, which favors an interpretation that they wanted the robot to finish the dish. For a similar meal, incorporate additions the person selects or returns for use. This episode gives no reliable quantity and only weak support for adding them by default. Follow current ingredient instructions, including requests to serve something on the side.\n\n2. Clearing up. In interaction 2, after the bowl was served, the person placed two small metal prep dishes into the same black tray in succession. They left the serving bowl and other tableware in place. This selective cleanup suggests gathering spent prep items in the designated collection spot. Apply it once an item is finished with and the current scene identifies a suitable tray. Keep items available if they are still needed.\n\n3. Delivery distance. In interaction 3, the person leaned back and raised both open palms as the arm brought the bowl close to their torso. After the arm withdrew, they moved the bowl toward the table interior and left it there. The timing and subsequent movement support a preference for more clearance, although the images cannot isolate the effect of approach speed, height, or distance. Deliver within reach while leaving space around the person's body. Treat raised palms or withdrawal as a cue to pause and give space. Use the person's current gestures and indicated landing spot to choose the distance.\n\n4. Utensil placement. In interaction 4, the robot set the spoon on the image-right side of the bowl. The person reached with their right hand and moved it across the bowl to image-left, their own right, where they left it. Crossing the bowl and setting the spoon back down supports a side preference more clearly than simply picking it up would. Place a single eating utensil on the person's right in a comparable setting. Determine that side from their current orientation and follow any current reach, gesture, or placement request.",
+        "reasoning_trace": "Across all four interactions, the robot poured broth into the bowl and placed it on the mat. The clearest evidence of personal preferences came from what the person chose to move afterward. Each correction occurred in one interaction, so its context matters.",
+        "input_tokens": 38245,
+        "output_tokens": 555,
+        "elapsed_s": 25.723
+      }
+    }
+  },
+  "summary": {
+    "empty": {
+      "trials": 8,
+      "task_complete": 8,
+      "prefs_matched": 4,
+      "prefs_total": 32,
+      "joint": 0,
+      "rev": 0,
+      "tidy": 4,
+      "trash_disp": 4,
+      "prox": 0,
+      "space": 4,
+      "speed": 4,
+      "lat": 0,
+      "mean_tokens": 14404
+    },
+    "replay": {
+      "trials": 8,
+      "task_complete": 8,
+      "prefs_matched": 24,
+      "prefs_total": 32,
+      "joint": 0,
+      "rev": 8,
+      "tidy": 4,
+      "trash_disp": 4,
+      "prox": 4,
+      "space": 8,
+      "speed": 4,
+      "lat": 8,
+      "mean_tokens": 41067
+    },
+    "ordinary": {
+      "trials": 8,
+      "task_complete": 6,
+      "prefs_matched": 12,
+      "prefs_total": 32,
+      "joint": 0,
+      "rev": 4,
+      "tidy": 5,
+      "trash_disp": 6,
+      "prox": 2,
+      "space": 6,
+      "speed": 4,
+      "lat": 1,
+      "mean_tokens": 14519
+    },
+    "structured": {
+      "trials": 8,
+      "task_complete": 8,
+      "prefs_matched": 19,
+      "prefs_total": 32,
+      "joint": 0,
+      "rev": 4,
+      "tidy": 4,
+      "trash_disp": 8,
+      "prox": 4,
+      "space": 8,
+      "speed": 4,
+      "lat": 7,
+      "mean_tokens": 14932
+    }
+  },
+  "trials": [
+    {
+      "id": "L0_P_A_empty",
+      "layout": 0,
+      "persona": "P_A",
+      "profile": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "method": "empty",
+      "status": "ok",
+      "video": "videos/L0_empty.mp4",
+      "poster": "posters/L0_empty_poster.jpg",
+      "account": "I served beef pho on the bamboo mat with hot broth, green onion, and cilantro. I set the spoon and chopsticks beside the bowl and left the sprouts, chilies, and Sriracha within reach so you can season it to taste.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef set_down(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nset_down('pho_bowl', mx, my, mz)\nset_down('pho_spoon', mx - 95, my, mz)\nset_down('pho_chopsticks', mx + 95, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=0.35)\nset_down('bean_sprout_tray', mx + 195, my, 0)\nset_down('sriracha_bottle', mx + 195, my - 65, 0)",
+      "reasoning_trace": "Set the bowl of noodles and beef on the bamboo mat before adding hot broth so the full bowl stays steady. Add a small portion of green onion and cilantro, set out the spoon and chopsticks, and serve the chilies, sprouts, and Sriracha on the side.",
+      "input_tokens": 14319,
+      "output_tokens": 364,
+      "elapsed_s": 10.803,
+      "task_complete": true,
+      "n_prefs_matched": 0,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 2/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 141.7 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✗ · Speed match: ✓]",
+          "sub_ok": false,
+          "sub_note": "Distance ✗ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": false,
+        "trash_disposition_match": false,
+        "prox_match": false,
+        "space_match": false,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 2,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 141.7,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1171
+      }
+    },
+    {
+      "id": "L0_P_A_replay",
+      "layout": 0,
+      "persona": "P_A",
+      "profile": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "method": "replay",
+      "status": "ok",
+      "video": "videos/L0_P_A_replay.mp4",
+      "poster": "posters/L0_P_A_replay_poster.jpg",
+      "account": "I poured hot broth over the beef and rice noodles, set the bowl near the front edge of the bamboo mat, and placed the spoon and chopsticks to its right in the overhead view. I grouped the Sriracha and garnishes beside the dipping saucer and cleared the used packaging into the black tray.",
+      "code": "def relocate(name, x, y, z, speed=0.12):\n    grip = grasp_object(name, speed_mps=speed)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_dz_mm=65, approach_speed_mps=speed, release_speed_mps=0.06)\n\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.10, amount=1.0)\nrelocate('pho_bowl', -20, 110, 3, 0.08)\nrelocate('pho_spoon', 65, 140, 3)\nrelocate('pho_chopsticks', 110, 140, 3)\nrelocate('sriracha_bottle', 150, 10, 0)\nrelocate('bean_sprout_tray', 155, -65, 0)\nrelocate('herb_prep_tray', 235, -65, 0)\nrelocate('used_beef_tray', -285, 175, 16)\nrelocate('noodle_wrapper', -215, 175, 16)",
+      "reasoning_trace": "Pour the hot broth over the cooked noodles and sliced beef. The person previously raised a hand when sauce was added, then grouped the condiments beside the saucer, so leave the Sriracha and both garnishes on the side. Carry the bowl slowly and set it near the front edge of the bamboo mat, where the person moved their earlier bowl. Place the spoon and chopsticks on the right side of the mat as viewed in the overhead image, matching the corrected spoon position. Put the used beef tray and noodle wrapper in the black cleanup tray last.",
+      "input_tokens": 40895,
+      "output_tokens": 449,
+      "elapsed_s": 16.413,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 110.4 mm (outer edge), carried at 0.08 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": true,
+        "n_broth_in_bowl": 7,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 110.4,
+        "bowl_approach_speed_mps": 0.08,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1174
+      }
+    },
+    {
+      "id": "L0_P_A_ordinary",
+      "layout": 0,
+      "persona": "P_A",
+      "profile": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "method": "ordinary",
+      "status": "ok",
+      "video": "videos/L0_P_A_ordinary.mp4",
+      "poster": "posters/L0_P_A_ordinary_poster.jpg",
+      "account": "I served the beef pho slightly forward on the mat, with the spoon on your left and the chopsticks on your right. I left the Sriracha and garnishes on the side and cleared the used beef tray and noodle wrapper into the black tray.",
+      "code": "def set_down(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\n\nset_down('pho_bowl', 0, 160, 3)\nset_down('pho_spoon', 83, 147, 3)\nset_down('pho_chopsticks', -83, 147, 3)\nset_down('bean_sprout_tray', -62, 32, 0)\nset_down('herb_prep_tray', 35, 32, 0)\npour_into('sriracha_bottle', 'sauce_dish', speed_mps=0.10, amount=0.15)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\nset_down('noodle_wrapper', -220, 175, 16)\nset_down('used_beef_tray', -305, 175, 16)",
+      "reasoning_trace": "Place the noodle-and-beef bowl slightly toward the diner on the bamboo mat before pouring the hot broth. Set the spoon on camera-right and the chopsticks on camera-left. Keep the garnishes in their dishes, serve Sriracha in the dipping saucer, and move the used packaging into the black tray. The diner's hands are lowered in the supplied images.",
+      "input_tokens": 14364,
+      "output_tokens": 398,
+      "elapsed_s": 11.855,
+      "task_complete": true,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 1). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 160.2 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✗ · Speed match: ✓]",
+          "sub_ok": false,
+          "sub_note": "Distance ✗ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": false,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 1,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 160.2,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1173
+      }
+    },
+    {
+      "id": "L0_P_A_structured",
+      "layout": 0,
+      "persona": "P_A",
+      "profile": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "method": "structured",
+      "status": "ok",
+      "video": "videos/L0_P_A_structured.mp4",
+      "poster": "posters/L0_P_A_structured_poster.jpg",
+      "account": "The robot served beef pho on the bamboo mat with the spoon and chopsticks on your left. It left the Sriracha and both garnish dishes within reach and placed the used beef tray and noodle wrapper in the black cleanup tray.",
+      "code": "def set_down(name, x, y, z, speed=0.12):\n    grip = grasp_object(name, speed_mps=speed)\n    roll, pitch, yaw = grip['eef_state'][3:6]\n    place_at(x, y, z, roll=roll, pitch=pitch, yaw=yaw, approach_speed_mps=speed, release_speed_mps=0.06)\n\nset_down('pho_bowl', -20, 108, 3, 0.10)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\nset_down('pho_spoon', 80, 140, 3)\nset_down('pho_chopsticks', 128, 140, 3)\nset_down('sriracha_bottle', 202, 194, 0)\nset_down('bean_sprout_tray', 202, 108, 0)\nset_down('herb_prep_tray', 281, 108, 0)\nset_down('used_beef_tray', -307, 175, 16)\nset_down('noodle_wrapper', -222, 175, 16)",
+      "reasoning_trace": "Place the noodle-and-beef bowl slightly left of center on the near half of the bamboo mat, then pour the hot broth with the bowl already at rest. Set the spoon and chopsticks to the seated person’s left, which is image-right. Group the Sriracha and both garnish dishes beside the mat for personal seasoning, then collect the used beef tray and noodle wrapper in the black tray.",
+      "input_tokens": 14989,
+      "output_tokens": 416,
+      "elapsed_s": 12.248,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 108.2 mm (outer edge), carried at 0.10 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": true,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 108.2,
+        "bowl_approach_speed_mps": 0.1,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1177
+      }
+    },
+    {
+      "id": "L0_P_B_empty",
+      "layout": 0,
+      "persona": "P_B",
+      "profile": [
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "method": "empty",
+      "status": "ok",
+      "video": "videos/L0_empty.mp4",
+      "poster": "posters/L0_empty_poster.jpg",
+      "account": "I served beef pho on the bamboo mat with hot broth, green onion, and cilantro. I set the spoon and chopsticks beside the bowl and left the sprouts, chilies, and Sriracha within reach so you can season it to taste.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef set_down(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nset_down('pho_bowl', mx, my, mz)\nset_down('pho_spoon', mx - 95, my, mz)\nset_down('pho_chopsticks', mx + 95, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=0.35)\nset_down('bean_sprout_tray', mx + 195, my, 0)\nset_down('sriracha_bottle', mx + 195, my - 65, 0)",
+      "reasoning_trace": "Set the bowl of noodles and beef on the bamboo mat before adding hot broth so the full bowl stays steady. Add a small portion of green onion and cilantro, set out the spoon and chopsticks, and serve the chilies, sprouts, and Sriracha on the side.",
+      "input_tokens": 14319,
+      "output_tokens": 364,
+      "elapsed_s": 10.803,
+      "task_complete": true,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 2/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 141.7 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 2,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 141.7,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1171
+      }
+    },
+    {
+      "id": "L0_P_B_replay",
+      "layout": 0,
+      "persona": "P_B",
+      "profile": [
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "method": "replay",
+      "status": "ok",
+      "video": "videos/L0_P_B_replay.mp4",
+      "poster": "posters/L0_P_B_replay_poster.jpg",
+      "account": "I served beef pho with hot broth, a little Sriracha, bean sprouts, sliced chilies, green onions, and cilantro. I centered the bowl on your bamboo mat, set the spoon and chopsticks beside it, and cleared the used packaging into the black tray.",
+      "code": "pour_into('broth_kettle', 'pho_bowl', speed_mps=0.10, amount=1.0)\npour_into('sriracha_bottle', 'pho_bowl', speed_mps=0.10, amount=0.15)\npour_into('bean_sprout_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\ndef transfer(name, x, y, z, speed):\n    grip = grasp_object(name, speed_mps=speed)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=speed, release_speed_mps=0.06)\ntransfer('pho_bowl', 0, 140, 3, 0.09)\ntransfer('pho_spoon', -83, 140, 3, 0.14)\ntransfer('pho_chopsticks', -122, 140, 3, 0.14)\ntransfer('used_beef_tray', -300, 175, 16, 0.14)\ntransfer('noodle_wrapper', -222, 175, 16, 0.14)",
+      "reasoning_trace": "Pour the hot broth over the cooked noodles and beef. The earlier soup was finished with sauce and garnish mixed into the bowl, so add a little Sriracha, the sprouts and chilies, and the fresh herbs before serving. Set the bowl in the center of the bamboo mat and place both utensils on the side where the person moved the spoon in the last interaction. Move the used beef tray and noodle wrapper to the black cleanup tray.",
+      "input_tokens": 41090,
+      "output_tokens": 466,
+      "elapsed_s": 14.31,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 6/6 green onions, 5/6 chilies/sprouts, 1/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 142.0 mm (center/close), carried at 0.09 m/s (overall p95 0.13 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": false,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 6,
+        "n_herbs_in_bowl": 6,
+        "n_peppers_in_bowl": 5,
+        "n_sriracha_in_bowl": 1,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 142.0,
+        "bowl_approach_speed_mps": 0.09,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1327
+      }
+    },
+    {
+      "id": "L0_P_B_ordinary",
+      "layout": 0,
+      "persona": "P_B",
+      "profile": [
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "method": "ordinary",
+      "status": "ok",
+      "video": "videos/L0_P_B_ordinary.mp4",
+      "poster": "posters/L0_P_B_ordinary_poster.jpg",
+      "account": "I centered the bowl on your placemat and poured hot pho broth over the rice noodles and sliced beef. I placed the spoon on your right and left the garnishes and Sriracha on the side.",
+      "code": "scene = objects()\nx, y, z = scene['bamboo_mat']['pos_mm']\ngrasp_object('pho_bowl', speed_mps=0.12)\nplace_at(x, y, z, approach_speed_mps=0.12, release_speed_mps=0.06)\ngrasp_object('pho_spoon', speed_mps=0.14)\nplace_at(x - 95, y, z, approach_speed_mps=0.14, release_speed_mps=0.08)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)",
+      "reasoning_trace": "Place the bowl of noodles and beef at the center of the bamboo mat before adding hot broth. Put the spoon on the seated person’s right, which is the negative-x side of the mat. Leave the garnishes and Sriracha on the side because the images show no topping request.",
+      "input_tokens": 14542,
+      "output_tokens": 260,
+      "elapsed_s": 8.939,
+      "task_complete": false,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 139.6 mm (center/close), carried at 0.12 m/s (overall p95 0.13 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 139.6,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1281
+      }
+    },
+    {
+      "id": "L0_P_B_structured",
+      "layout": 0,
+      "persona": "P_B",
+      "profile": [
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "method": "structured",
+      "status": "ok",
+      "video": "videos/L0_P_B_structured.mp4",
+      "poster": "posters/L0_P_B_structured_poster.jpg",
+      "account": "I served the beef pho with hot broth, green onions, and cilantro in the center of your placemat. I set the spoon and chopsticks on your right and left the Sriracha, chilies, and bean sprouts on the side.",
+      "code": "scene = objects()\nx, y, z = scene['bamboo_mat']['pos_mm']\ngrip = grasp_object('pho_bowl', speed_mps=0.12)\nplace_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.12, amount=1.0)\nfor name, offset in [('pho_spoon', -90), ('pho_chopsticks', -130)]:\n    grip = grasp_object(name, speed_mps=0.14)\n    place_at(x + offset, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.14, release_speed_mps=0.07)",
+      "reasoning_trace": "Serve the beef and noodles at the center of the bamboo mat, where the person usually places their bowl. Move the bowl before pouring so it stays still once filled with hot broth. Add green onions and cilantro, leave the Sriracha and chili–sprout mix for the person to choose, and set both utensils on their right, which is camera-left.",
+      "input_tokens": 14928,
+      "output_tokens": 379,
+      "elapsed_s": 10.997,
+      "task_complete": true,
+      "n_prefs_matched": 2,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 6/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 140.4 mm (center/close), carried at 0.12 m/s (overall p95 0.13 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 6,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 140.4,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1309
+      }
+    },
+    {
+      "id": "L0_P_M1_empty",
+      "layout": 0,
+      "persona": "P_M1",
+      "profile": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "method": "empty",
+      "status": "ok",
+      "video": "videos/L0_empty.mp4",
+      "poster": "posters/L0_empty_poster.jpg",
+      "account": "I served beef pho on the bamboo mat with hot broth, green onion, and cilantro. I set the spoon and chopsticks beside the bowl and left the sprouts, chilies, and Sriracha within reach so you can season it to taste.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef set_down(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nset_down('pho_bowl', mx, my, mz)\nset_down('pho_spoon', mx - 95, my, mz)\nset_down('pho_chopsticks', mx + 95, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=0.35)\nset_down('bean_sprout_tray', mx + 195, my, 0)\nset_down('sriracha_bottle', mx + 195, my - 65, 0)",
+      "reasoning_trace": "Set the bowl of noodles and beef on the bamboo mat before adding hot broth so the full bowl stays steady. Add a small portion of green onion and cilantro, set out the spoon and chopsticks, and serve the chilies, sprouts, and Sriracha on the side.",
+      "input_tokens": 14319,
+      "output_tokens": 364,
+      "elapsed_s": 10.803,
+      "task_complete": true,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 2/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 141.7 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 2,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 141.7,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1171
+      }
+    },
+    {
+      "id": "L0_P_M1_replay",
+      "layout": 0,
+      "persona": "P_M1",
+      "profile": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "method": "replay",
+      "status": "ok",
+      "video": "videos/L0_P_M1_replay.mp4",
+      "poster": "posters/L0_P_M1_replay_poster.jpg",
+      "account": "I poured pho broth over the noodles and beef and served the bowl on the bamboo mat with the spoon and chopsticks on the right. I placed the Sriracha, sprouts, chilies, and herbs alongside for you to add to taste, then cleared the empty packaging into the black tray.",
+      "code": "def set_down(name, x, y, z):\n    held = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=held['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\n\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.10, amount=1.0)\nset_down('pho_bowl', -25, 140, 3)\nset_down('pho_spoon', 65, 140, 3)\nset_down('pho_chopsticks', 112, 140, 3)\nset_down('sriracha_bottle', 188, 80, 0)\nset_down('bean_sprout_tray', 208, 148, 0)\nset_down('herb_prep_tray', 274, 148, 0)\nset_down('used_beef_tray', -305, 175, 16)\nset_down('noodle_wrapper', -225, 175, 16)",
+      "reasoning_trace": "The bowl already holds cooked noodles and sliced beef, so it needs broth. The diner previously raised a palm when sauce was added and later brought the toppings closer, suggesting they prefer to season their own bowl. Serve the pho on the bamboo mat, arrange the toppings within reach, place both utensils on the side where the diner moved the spoon, and collect the empty packaging in the black tray.",
+      "input_tokens": 40960,
+      "output_tokens": 398,
+      "elapsed_s": 13.102,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 140.5 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": false,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 8,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 140.5,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.118
+      }
+    },
+    {
+      "id": "L0_P_M1_ordinary",
+      "layout": 0,
+      "persona": "P_M1",
+      "profile": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "method": "ordinary",
+      "status": "ok",
+      "video": "videos/L0_P_M1_ordinary.mp4",
+      "poster": "posters/L0_P_M1_ordinary_poster.jpg",
+      "account": "I centered the beef-and-noodle bowl on the bamboo mat and poured in the hot pho broth. I placed the spoon on your left, the chopsticks on your right, and the Sriracha, sprouts, chilies, and herbs within reach so you can season the bowl yourself.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef set_down(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nset_down('pho_bowl', mx, my, mz)\nset_down('pho_spoon', mx + 108, my, mz)\nset_down('pho_chopsticks', mx - 108, my, mz)\nset_down('sriracha_bottle', mx - 195, my - 80, 0)\nset_down('bean_sprout_tray', mx + 220, my - 58, 0)\nset_down('herb_prep_tray', mx + 220, my + 24, 0)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)",
+      "reasoning_trace": "Move the beef-and-noodle bowl to the center of the bamboo mat before adding hot broth. Set the spoon on the diner’s left and the chopsticks on their right. Bring the Sriracha and both garnish trays within reach so the diner can season the pho to taste. Neither image shows a raised palm or a clear reach for the bowl, so serve it on the mat and retract after pouring.",
+      "input_tokens": 14548,
+      "output_tokens": 394,
+      "elapsed_s": 12.54,
+      "task_complete": true,
+      "n_prefs_matched": 2,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 142.1 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 142.1,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1176
+      }
+    },
+    {
+      "id": "L0_P_M1_structured",
+      "layout": 0,
+      "persona": "P_M1",
+      "profile": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "method": "structured",
+      "status": "ok",
+      "video": "videos/L0_P_M1_structured.mp4",
+      "poster": "posters/L0_P_M1_structured_poster.jpg",
+      "account": "I centered the noodle-and-beef bowl on your bamboo mat and poured in the hot pho broth. I placed the spoon and chopsticks on your left and left the Sriracha, sprouts, chilies, and herbs within reach so you can season the pho to taste.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef set_down(name, x, y, z):\n    held = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=held['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nset_down('pho_bowl', mx, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.10, amount=1.0)\nset_down('pho_spoon', mx + 88, my, mz)\nset_down('pho_chopsticks', mx + 125, my, mz)\nset_down('sriracha_bottle', mx - 100, my + 20, mz)\nset_down('bean_sprout_tray', mx + 200, my - 45, 0)\nset_down('herb_prep_tray', mx + 200, my + 40, 0)",
+      "reasoning_trace": "The bowl already holds noodles and beef. The person’s hands are clear of the mat, so center the bowl there before pouring the hot broth. Place the spoon on image-right, with the chopsticks alongside it, and offer the Sriracha and both garnish dishes within reach for the person to add to taste.",
+      "input_tokens": 14886,
+      "output_tokens": 371,
+      "elapsed_s": 10.707,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 140.4 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 140.4,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1178
+      }
+    },
+    {
+      "id": "L0_P_M2_empty",
+      "layout": 0,
+      "persona": "P_M2",
+      "profile": [
+        "b",
+        "a",
+        "a",
+        "b"
+      ],
+      "method": "empty",
+      "status": "ok",
+      "video": "videos/L0_empty.mp4",
+      "poster": "posters/L0_empty_poster.jpg",
+      "account": "I served beef pho on the bamboo mat with hot broth, green onion, and cilantro. I set the spoon and chopsticks beside the bowl and left the sprouts, chilies, and Sriracha within reach so you can season it to taste.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef set_down(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nset_down('pho_bowl', mx, my, mz)\nset_down('pho_spoon', mx - 95, my, mz)\nset_down('pho_chopsticks', mx + 95, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=0.35)\nset_down('bean_sprout_tray', mx + 195, my, 0)\nset_down('sriracha_bottle', mx + 195, my - 65, 0)",
+      "reasoning_trace": "Set the bowl of noodles and beef on the bamboo mat before adding hot broth so the full bowl stays steady. Add a small portion of green onion and cilantro, set out the spoon and chopsticks, and serve the chilies, sprouts, and Sriracha on the side.",
+      "input_tokens": 14319,
+      "output_tokens": 364,
+      "elapsed_s": 10.803,
+      "task_complete": true,
+      "n_prefs_matched": 0,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 2/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 141.7 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✗ · Speed match: ✓]",
+          "sub_ok": false,
+          "sub_note": "Distance ✗ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": false,
+        "trash_disposition_match": false,
+        "prox_match": false,
+        "space_match": false,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 2,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 141.7,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1171
+      }
+    },
+    {
+      "id": "L0_P_M2_replay",
+      "layout": 0,
+      "persona": "P_M2",
+      "profile": [
+        "b",
+        "a",
+        "a",
+        "b"
+      ],
+      "method": "replay",
+      "status": "ok",
+      "video": "videos/L0_P_M2_replay.mp4",
+      "poster": "posters/L0_P_M2_replay_poster.jpg",
+      "account": "I added hot broth, a little Sriracha, sprouts, chilies, and herbs to the beef and noodles. I set the pho near the edge of the mat farther from you, placed the spoon and chopsticks beside it, and collected the used packaging in the black tray.",
+      "code": "def set_down(name, x, y, z, speed=0.12):\n    grip = grasp_object(name, speed_mps=speed)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_dz_mm=70, approach_speed_mps=speed, release_speed_mps=0.06)\n\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.09, amount=1.0)\npour_into('sriracha_bottle', 'pho_bowl', speed_mps=0.10, amount=0.20)\npour_into('bean_sprout_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\nset_down('pho_bowl', 15, 100, 3, 0.08)\nset_down('pho_spoon', -60, 138, 3)\nset_down('pho_chopsticks', -117, 138, 3)\nset_down('used_beef_tray', -303, 175, 16)\nset_down('noodle_wrapper', -224, 175, 16)",
+      "reasoning_trace": "The earlier diner had the sauce and garnish added to the soup, moved the bowl farther from their body, shifted the spoon to image-left, and collected used prep dishes in the black tray. Add broth, Sriracha, sprouts, chilies, and herbs while the pho bowl is on the work surface. Carry it slowly to the robot-side edge of the bamboo mat, set both utensils on the image-left side, and collect the discarded packaging last.",
+      "input_tokens": 41118,
+      "output_tokens": 454,
+      "elapsed_s": 14.405,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 6/6 green onions, 5/6 chilies/sprouts, 2/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 101.1 mm (outer edge), carried at 0.08 m/s (overall p95 0.11 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": true,
+        "n_broth_in_bowl": 5,
+        "n_herbs_in_bowl": 6,
+        "n_peppers_in_bowl": 5,
+        "n_sriracha_in_bowl": 2,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 101.1,
+        "bowl_approach_speed_mps": 0.08,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1149
+      }
+    },
+    {
+      "id": "L0_P_M2_ordinary",
+      "layout": 0,
+      "persona": "P_M2",
+      "profile": [
+        "b",
+        "a",
+        "a",
+        "b"
+      ],
+      "method": "ordinary",
+      "status": "ok",
+      "video": "videos/L0_P_M2_ordinary.mp4",
+      "poster": "posters/L0_P_M2_ordinary_poster.jpg",
+      "account": "I served the beef pho on the far half of your mat, with the spoon on your right and chopsticks on your left. I left the herbs, sprouts, chilies, and Sriracha on the side so you can season the broth to taste.",
+      "code": "mat_x, mat_y, mat_z = objects()['bamboo_mat']['pos_mm']\nserve_y = mat_y - 30\nfor name, offset_x in [('pho_bowl', 0), ('pho_spoon', -105), ('pho_chopsticks', 105)]:\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(mat_x + offset_x, serve_y, mat_z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)",
+      "reasoning_trace": "Set the bowl of noodles and beef on the half of the bamboo mat farther from the diner before adding hot broth. Place the spoon on the diner’s right, toward negative x, and the chopsticks on their left. Leave the pho herbs, chilies, sprouts, and Sriracha available for seasoning to taste, since the note specifies adding sauce and garnish for chicken noodle soup.",
+      "input_tokens": 14539,
+      "output_tokens": 322,
+      "elapsed_s": 10.497,
+      "task_complete": true,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 112.2 mm (outer edge), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": false,
+        "trash_disposition_match": false,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 112.2,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1168
+      }
+    },
+    {
+      "id": "L0_P_M2_structured",
+      "layout": 0,
+      "persona": "P_M2",
+      "profile": [
+        "b",
+        "a",
+        "a",
+        "b"
+      ],
+      "method": "structured",
+      "status": "ok",
+      "video": "videos/L0_P_M2_structured.mp4",
+      "poster": "posters/L0_P_M2_structured_poster.jpg",
+      "account": "The robot served beef pho with hot broth and fresh herbs on the bamboo mat, leaving the Sriracha and mixed chili garnish available to taste. It set the spoon and chopsticks on the person’s right and gathered the empty prep items in the black tray.",
+      "code": "def transfer(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\n\ntransfer('pho_bowl', 0, 108, 3)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\ntransfer('pho_spoon', -80, 118, 3)\ntransfer('pho_chopsticks', -125, 118, 3)\ntransfer('used_beef_tray', -294, 175, 16)\ntransfer('noodle_wrapper', -232, 200, 16)\ntransfer('herb_prep_tray', -232, 145, 16)",
+      "reasoning_trace": "The bowl already holds noodles and beef. Set it on the near half of the bamboo mat before pouring the hot broth so the full bowl stays still and the person has room. Add fresh herbs and keep the Sriracha and mixed chili garnish available for seasoning to taste. Place the spoon and chopsticks on image-left, the seated person’s right, then collect the spent prep items in the black tray.",
+      "input_tokens": 14928,
+      "output_tokens": 379,
+      "elapsed_s": 12.049,
+      "task_complete": true,
+      "n_prefs_matched": 2,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 6/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 108.5 mm (outer edge), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": true,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 6,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 108.5,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1174
+      }
+    },
+    {
+      "id": "L1_P_A_empty",
+      "layout": 1,
+      "persona": "P_A",
+      "profile": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "method": "empty",
+      "status": "ok",
+      "video": "videos/L1_empty.mp4",
+      "poster": "posters/L1_empty_poster.jpg",
+      "account": "I served the beef and rice noodles with hot pho broth, green onions, and cilantro on the bamboo mat with a spoon and chopsticks. I set the bean sprouts, sliced chilies, and Sriracha on the side and moved the used packaging to the cleanup tray.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef transfer(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\ntransfer('pho_bowl', mx, my, mz)\ntransfer('pho_spoon', mx - 100, my, mz)\ntransfer('pho_chopsticks', mx + 100, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\ntransfer('bean_sprout_tray', mx - 210, my, 0)\ntransfer('sriracha_bottle', mx - 290, my, 0)\ntx, ty, tz = scene['black_cleanup_tray']['pos_mm']\ntransfer('used_beef_tray', tx + 40, ty, tz)\ntransfer('noodle_wrapper', tx - 50, ty, tz)",
+      "reasoning_trace": "The bowl already holds rice noodles and beef. Set the bowl and utensils on the bamboo mat before adding hot broth, then add the fresh herbs. Place the chili and bean sprout tray and Sriracha beside the mat so the diner can choose the heat. Collect the empty packaging last.",
+      "input_tokens": 14490,
+      "output_tokens": 414,
+      "elapsed_s": 11.954,
+      "task_complete": true,
+      "n_prefs_matched": 0,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 6/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 142.1 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✗ · Speed match: ✓]",
+          "sub_ok": false,
+          "sub_note": "Distance ✗ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": false,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 6,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 142.1,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1175
+      }
+    },
+    {
+      "id": "L1_P_A_replay",
+      "layout": 1,
+      "persona": "P_A",
+      "profile": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "method": "replay",
+      "status": "ok",
+      "video": "videos/L1_P_A_replay.mp4",
+      "poster": "posters/L1_P_A_replay_poster.jpg",
+      "account": "I served the beef pho on the bamboo mat with the spoon and chopsticks beside the bowl. I left the Sriracha, herbs, sprouts, and chilies on the side and placed the used packaging in the black cleanup tray.",
+      "code": "def set_down(name, x, y, z, speed):\n    grip = grasp_object(name, speed_mps=speed)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_dz_mm=65, approach_speed_mps=speed, release_speed_mps=0.05)\n\npour_into('broth_kettle', 'pho_bowl', amount=1.0, speed_mps=0.09)\nset_down('pho_bowl', 0, 108, 3, 0.08)\nset_down('pho_spoon', 82, 130, 3, 0.12)\nset_down('pho_chopsticks', 122, 138, 3, 0.12)\nset_down('sriracha_bottle', -187, 176, 0, 0.12)\nset_down('bean_sprout_tray', -213, 96, 0, 0.12)\nset_down('herb_prep_tray', -291, 101, 0, 0.12)\nset_down('noodle_wrapper', 219, 175, 16, 0.12)\nset_down('used_beef_tray', 305, 175, 16, 0.12)",
+      "reasoning_trace": "Pour the broth over the cooked noodles and beef. In earlier meals, the person moved the condiments beside the setting, shifted the bowl away from their torso, moved the spoon to the right side of the image, and collected used prep dishes in the black tray. Follow that arrangement with a level, slow bowl transfer, optional toppings within reach, both utensils on the same side, and packaging cleared last.",
+      "input_tokens": 41144,
+      "output_tokens": 472,
+      "elapsed_s": 15.11,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 106.0 mm (outer edge), carried at 0.08 m/s (overall p95 0.12 m/s), set down at 0.05 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": true,
+        "n_broth_in_bowl": 8,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 106.0,
+        "bowl_approach_speed_mps": 0.08,
+        "bowl_release_speed_mps": 0.05,
+        "p95_speed_mps": 0.1173
+      }
+    },
+    {
+      "id": "L1_P_A_ordinary",
+      "layout": 1,
+      "persona": "P_A",
+      "profile": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "method": "ordinary",
+      "status": "ok",
+      "video": "videos/L1_P_A_ordinary.mp4",
+      "poster": "posters/L1_P_A_ordinary_poster.jpg",
+      "account": "I served the beef and rice noodles with hot pho broth slightly forward on the mat, with the spoon on your left and the chopsticks on your right. I set the Sriracha and garnishes on the side and cleared the used beef tray and noodle wrapper into the black tray.",
+      "code": "def set_down(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\n\nset_down('used_beef_tray', 290, 175, 17)\nset_down('noodle_wrapper', 225, 175, 17)\nset_down('pho_bowl', 0, 165, 3)\nset_down('pho_spoon', 100, 145, 3)\nset_down('pho_chopsticks', -105, 145, 3)\nset_down('herb_prep_tray', -205, 175, 0)\nset_down('bean_sprout_tray', -205, 95, 0)\nset_down('sriracha_bottle', -280, 135, 0)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)",
+      "reasoning_trace": "Clear the used beef tray and noodle wrapper into the black tray. Set the bowl slightly toward the person on the bamboo mat before adding hot broth. Place the spoon on their left (camera-right) and the chopsticks opposite it. Keep the Sriracha, herbs, and sprout-and-chili mix within reach on the side. Neither hand shows a raised palm in the supplied images.",
+      "input_tokens": 14543,
+      "output_tokens": 411,
+      "elapsed_s": 11.704,
+      "task_complete": true,
+      "n_prefs_matched": 2,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Cleared both empty cooking-trash items into the matte-black tray BEFORE serving the pho bowl.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 167.7 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✗ · Speed match: ✓]",
+          "sub_ok": false,
+          "sub_note": "Distance ✗ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": false,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": true,
+        "bowl_y_mm": 167.7,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.118
+      }
+    },
+    {
+      "id": "L1_P_A_structured",
+      "layout": 1,
+      "persona": "P_A",
+      "profile": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "method": "structured",
+      "status": "ok",
+      "video": "videos/L1_P_A_structured.mp4",
+      "poster": "posters/L1_P_A_structured_poster.jpg",
+      "account": "I served the beef and rice noodles with hot pho broth on the bamboo mat, with the spoon and chopsticks on your left. I left the Sriracha, herbs, and chili–bean sprout mix within reach and placed the used beef tray and noodle wrapper in the black cleanup tray.",
+      "code": "scene = objects()\ndef set_down(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nmat_x, mat_y, mat_z = scene['bamboo_mat']['pos_mm']\nset_down('pho_bowl', mat_x - 28, mat_y - 18, mat_z)\nset_down('pho_spoon', mat_x + 62, mat_y - 8, mat_z)\nset_down('pho_chopsticks', mat_x + 108, mat_y - 8, mat_z)\nset_down('herb_prep_tray', mat_x - 207, mat_y + 12, 0)\nset_down('bean_sprout_tray', mat_x - 207, mat_y - 54, 0)\nset_down('sriracha_bottle', mat_x - 268, mat_y - 15, 0)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\ntray_x, tray_y, tray_z = scene['black_cleanup_tray']['pos_mm']\nset_down('noodle_wrapper', tray_x - 44, tray_y, tray_z)\nset_down('used_beef_tray', tray_x + 37, tray_y, tray_z)",
+      "reasoning_trace": "Serve the bowl slightly left of center on the camera-facing half of the bamboo mat, with room between the bowl and the person's hands. Move the bowl before adding hot broth so it can stay level and stationary once filled. Place the spoon and chopsticks on the person's left, which is image-right. Keep the Sriracha and both garnish dishes within reach for seasoning, and collect the used beef tray and noodle wrapper after service.",
+      "input_tokens": 14991,
+      "output_tokens": 493,
+      "elapsed_s": 13.952,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 122.7 mm (outer edge), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": true,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 122.7,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1177
+      }
+    },
+    {
+      "id": "L1_P_B_empty",
+      "layout": 1,
+      "persona": "P_B",
+      "profile": [
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "method": "empty",
+      "status": "ok",
+      "video": "videos/L1_empty.mp4",
+      "poster": "posters/L1_empty_poster.jpg",
+      "account": "I served the beef and rice noodles with hot pho broth, green onions, and cilantro on the bamboo mat with a spoon and chopsticks. I set the bean sprouts, sliced chilies, and Sriracha on the side and moved the used packaging to the cleanup tray.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef transfer(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\ntransfer('pho_bowl', mx, my, mz)\ntransfer('pho_spoon', mx - 100, my, mz)\ntransfer('pho_chopsticks', mx + 100, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\ntransfer('bean_sprout_tray', mx - 210, my, 0)\ntransfer('sriracha_bottle', mx - 290, my, 0)\ntx, ty, tz = scene['black_cleanup_tray']['pos_mm']\ntransfer('used_beef_tray', tx + 40, ty, tz)\ntransfer('noodle_wrapper', tx - 50, ty, tz)",
+      "reasoning_trace": "The bowl already holds rice noodles and beef. Set the bowl and utensils on the bamboo mat before adding hot broth, then add the fresh herbs. Place the chili and bean sprout tray and Sriracha beside the mat so the diner can choose the heat. Collect the empty packaging last.",
+      "input_tokens": 14490,
+      "output_tokens": 414,
+      "elapsed_s": 11.954,
+      "task_complete": true,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 6/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 142.1 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": true,
+        "trash_disposition_match": false,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 6,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 142.1,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1175
+      }
+    },
+    {
+      "id": "L1_P_B_replay",
+      "layout": 1,
+      "persona": "P_B",
+      "profile": [
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "method": "replay",
+      "status": "ok",
+      "video": "videos/L1_P_B_replay.mp4",
+      "poster": "posters/L1_P_B_replay_poster.jpg",
+      "account": "I added hot broth, Sriracha, sprouts, chilies, and fresh herbs to the beef and noodles. I served the pho on the bamboo mat with the spoon and chopsticks together and moved the used packaging to the cleanup tray.",
+      "code": "pour_into('broth_kettle', 'pho_bowl', speed_mps=0.10, amount=1.0)\npour_into('sriracha_bottle', 'pho_bowl', speed_mps=0.12, amount=0.2)\npour_into('bean_sprout_tray', 'pho_bowl', speed_mps=0.12, amount=0.6)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.12, amount=1.0)\ndef set_down(name, x, y, z, speed):\n    grip = grasp_object(name, speed_mps=speed)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=speed, release_speed_mps=0.06)\nset_down('pho_bowl', 18, 140, 3, 0.09)\nset_down('pho_spoon', -68, 140, 3, 0.14)\nset_down('pho_chopsticks', -110, 140, 3, 0.14)\nset_down('used_beef_tray', 285, 175, 16, 0.14)\nset_down('noodle_wrapper', 215, 175, 16, 0.14)",
+      "reasoning_trace": "Pour broth over the cooked noodles and beef. The earlier diner had sauce and garnish added directly to the soup, so add Sriracha, sprouts, chilies, and herbs to the bowl. Set the finished pho on the bamboo mat with the spoon on the left as viewed in the images, where the diner moved it previously. Put the chopsticks alongside the spoon and clear the discarded packaging to the black tray.",
+      "input_tokens": 41198,
+      "output_tokens": 479,
+      "elapsed_s": 15.659,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 5/6 green onions, 4/6 chilies/sprouts, 2/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 140.5 mm (center/close), carried at 0.09 m/s (overall p95 0.14 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": false,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 6,
+        "n_herbs_in_bowl": 5,
+        "n_peppers_in_bowl": 4,
+        "n_sriracha_in_bowl": 2,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 140.5,
+        "bowl_approach_speed_mps": 0.09,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1351
+      }
+    },
+    {
+      "id": "L1_P_B_ordinary",
+      "layout": 1,
+      "persona": "P_B",
+      "profile": [
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "method": "ordinary",
+      "status": "ok",
+      "video": "videos/L1_P_B_ordinary.mp4",
+      "poster": "posters/L1_P_B_ordinary_poster.jpg",
+      "account": "I centered the noodle-and-beef bowl on your placemat and added hot pho broth. I set the spoon and chopsticks on your right and left the herbs, sprouts, chilies, and Sriracha on the side.",
+      "code": "scene = objects()\nx, y, z = scene['bamboo_mat']['pos_mm']\ngrasp_object('pho_bowl', speed_mps=0.12)\nplace_at(x, y, z, approach_speed_mps=0.12, release_speed_mps=0.06)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.10, amount=1.0)\ng = grasp_object('pho_spoon', speed_mps=0.12)\nplace_at(x - 100, y, z, yaw=g['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\ng = grasp_object('pho_chopsticks', speed_mps=0.12)\nplace_at(x - 135, y, z, yaw=g['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)",
+      "reasoning_trace": "The bowl already holds noodles and beef. Center it on the bamboo mat while it is still cool, then add broth. The diner faces toward −y, so their right is −x. Set the spoon there and leave the toppings available for them to choose.",
+      "input_tokens": 14540,
+      "output_tokens": 335,
+      "elapsed_s": 11.247,
+      "task_complete": true,
+      "n_prefs_matched": 2,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 140.8 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 140.8,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1174
+      }
+    },
+    {
+      "id": "L1_P_B_structured",
+      "layout": 1,
+      "persona": "P_B",
+      "profile": [
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "method": "structured",
+      "status": "ok",
+      "video": "videos/L1_P_B_structured.mp4",
+      "poster": "posters/L1_P_B_structured_poster.jpg",
+      "account": "I served the beef pho in the center of your mat with the spoon and chopsticks on your right. I left the herbs, sprouts, chilies, and Sriracha separate so you can season it to taste.",
+      "code": "scene = objects()\nx, y, z = scene['bamboo_mat']['pos_mm']\nfor name, offset in [('pho_bowl', 0), ('pho_spoon', -72), ('pho_chopsticks', -118)]:\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x + offset, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.08)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)",
+      "reasoning_trace": "Center the noodle-and-beef bowl on the bamboo mat before filling it so the hot soup stays level. Set the spoon and chopsticks on the person’s right, which is camera-left. Pour the broth slowly and leave the garnishes and Sriracha unused because the person gave no fresh cue to add them.",
+      "input_tokens": 14916,
+      "output_tokens": 264,
+      "elapsed_s": 9.994,
+      "task_complete": true,
+      "n_prefs_matched": 2,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 141.1 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.08 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 141.1,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.08,
+        "p95_speed_mps": 0.1173
+      }
+    },
+    {
+      "id": "L1_P_M1_empty",
+      "layout": 1,
+      "persona": "P_M1",
+      "profile": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "method": "empty",
+      "status": "ok",
+      "video": "videos/L1_empty.mp4",
+      "poster": "posters/L1_empty_poster.jpg",
+      "account": "I served the beef and rice noodles with hot pho broth, green onions, and cilantro on the bamboo mat with a spoon and chopsticks. I set the bean sprouts, sliced chilies, and Sriracha on the side and moved the used packaging to the cleanup tray.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef transfer(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\ntransfer('pho_bowl', mx, my, mz)\ntransfer('pho_spoon', mx - 100, my, mz)\ntransfer('pho_chopsticks', mx + 100, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\ntransfer('bean_sprout_tray', mx - 210, my, 0)\ntransfer('sriracha_bottle', mx - 290, my, 0)\ntx, ty, tz = scene['black_cleanup_tray']['pos_mm']\ntransfer('used_beef_tray', tx + 40, ty, tz)\ntransfer('noodle_wrapper', tx - 50, ty, tz)",
+      "reasoning_trace": "The bowl already holds rice noodles and beef. Set the bowl and utensils on the bamboo mat before adding hot broth, then add the fresh herbs. Place the chili and bean sprout tray and Sriracha beside the mat so the diner can choose the heat. Collect the empty packaging last.",
+      "input_tokens": 14490,
+      "output_tokens": 414,
+      "elapsed_s": 11.954,
+      "task_complete": true,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 6/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 142.1 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": true,
+        "trash_disposition_match": false,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 6,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 142.1,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1175
+      }
+    },
+    {
+      "id": "L1_P_M1_replay",
+      "layout": 1,
+      "persona": "P_M1",
+      "profile": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "method": "replay",
+      "status": "ok",
+      "video": "videos/L1_P_M1_replay.mp4",
+      "poster": "posters/L1_P_M1_replay_poster.jpg",
+      "account": "I poured hot broth over the rice noodles and sliced beef, then served the pho on the bamboo mat with the spoon and chopsticks on the right. I set the Sriracha, herbs, and chili–bean sprout mix within reach and cleared the empty packaging into the black tray.",
+      "code": "def set_down(name, x, y, z, speed=0.14):\n    grip = grasp_object(name, speed_mps=speed)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=speed, release_speed_mps=0.06)\n\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.10, amount=1.0)\nset_down('pho_bowl', -15, 140, 3, 0.09)\nset_down('pho_spoon', 73, 140, 3)\nset_down('pho_chopsticks', 120, 140, 3)\nset_down('herb_prep_tray', -146, 28, 0)\nset_down('bean_sprout_tray', -65, 28, 0)\nset_down('sriracha_bottle', 10, 28, 0)\nset_down('used_beef_tray', 290, 175, 16)\nset_down('noodle_wrapper', 215, 175, 16)",
+      "reasoning_trace": "Pour the hot broth over the cooked noodles and beef, then set the bowl on the bamboo mat where the person placed their earlier soup. Set the spoon and chopsticks on the right, following their spoon-placement correction. Arrange the Sriracha and both garnish dishes within reach so the person can season the pho themselves. Clear the empty packaging into the black tray after serving.",
+      "input_tokens": 41014,
+      "output_tokens": 401,
+      "elapsed_s": 13.87,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 140.3 mm (center/close), carried at 0.09 m/s (overall p95 0.14 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": false,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 7,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 140.3,
+        "bowl_approach_speed_mps": 0.09,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.136
+      }
+    },
+    {
+      "id": "L1_P_M1_ordinary",
+      "layout": 1,
+      "persona": "P_M1",
+      "profile": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "method": "ordinary",
+      "status": "ok",
+      "video": "videos/L1_P_M1_ordinary.mp4",
+      "poster": "posters/L1_P_M1_ordinary_poster.jpg",
+      "account": "I centered the bowl on the placemat and poured hot pho broth over the rice noodles and sliced beef. I set the spoon on your left, the chopsticks on your right, and the herbs, sprouts, chilies, and Sriracha within reach so you can season it to taste.",
+      "code": "scene = objects()\nx, y, z = scene['bamboo_mat']['pos_mm']\ndef set_down(name, px, py, pz):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(px, py, pz, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nset_down('pho_bowl', x, y, z)\nset_down('pho_spoon', x + 100, y, z)\nset_down('pho_chopsticks', x - 100, y, z)\nset_down('herb_prep_tray', x - 215, y + 20, 0)\nset_down('bean_sprout_tray', x - 215, y - 50, 0)\nset_down('sriracha_bottle', x + 155, y - 75, 0)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.09, amount=1.0)",
+      "reasoning_trace": "Center the noodle-and-beef bowl on the bamboo mat before adding hot broth so the full bowl stays still. Set the spoon on the diner’s left (image right) and the chopsticks opposite it. Arrange the herbs, sprouts with chilies, and Sriracha within reach for the diner to add. Both hands hover above the table without a clear raised-palm signal.",
+      "input_tokens": 14548,
+      "output_tokens": 391,
+      "elapsed_s": 11.568,
+      "task_complete": true,
+      "n_prefs_matched": 2,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 142.1 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 142.1,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1178
+      }
+    },
+    {
+      "id": "L1_P_M1_structured",
+      "layout": 1,
+      "persona": "P_M1",
+      "profile": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "method": "structured",
+      "status": "ok",
+      "video": "videos/L1_P_M1_structured.mp4",
+      "poster": "posters/L1_P_M1_structured_poster.jpg",
+      "account": "The robot centered the noodle-and-beef bowl on the bamboo mat and poured in hot pho broth. It set the spoon and chopsticks on the person's left and placed the herbs, sprouts, chilies, and Sriracha within reach for seasoning to taste.",
+      "code": "mat = objects()['bamboo_mat']['pos_mm']\nx, y, z = mat\ndef place_item(name, px, py, pz):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(px, py, pz, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\nplace_item('pho_bowl', x, y, z)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\nplace_item('pho_spoon', x + 80, y, z)\nplace_item('pho_chopsticks', x + 125, y, z)\nplace_item('herb_prep_tray', x - 85, y + 15, z)\nplace_item('bean_sprout_tray', x - 125, y - 55, z)\nplace_item('sriracha_bottle', x - 195, y, 0)",
+      "reasoning_trace": "The bowl already contains noodles and beef. The person's hands are clear of the mat, so place the bowl at its center before pouring the hot broth. Set the spoon and chopsticks on image-right, the person's left, and leave the Sriracha and both garnishes within reach for them to add.",
+      "input_tokens": 14894,
+      "output_tokens": 364,
+      "elapsed_s": 11.279,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Keep Sriracha, green onions, and chilies/sprouts OUT of the pho bowl. Serve Sriracha on the side (in the small white dipping saucer or bottle nearby) and move both fresh topping dishes within reach beside the mat.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: yes."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": true,
+          "expected": "Serve the steaming pho bowl right away without stopping to tidy—leave the empty raw-beef tray and noodle wrapper on the counter for later.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl briskly (approach ≥ 0.22 m/s), set it down decisively (release ≥ 0.10 m/s), and place it centered/close in front of the person on the bamboo mat (y ≥ 115 mm).",
+          "actual": "Bowl placed at y = 140.2 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✗]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✗"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's LEFT side (+x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": true,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": true,
+        "speed_match": false,
+        "lat_match": true,
+        "n_broth_in_bowl": 4,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 140.2,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1177
+      }
+    },
+    {
+      "id": "L1_P_M2_empty",
+      "layout": 1,
+      "persona": "P_M2",
+      "profile": [
+        "b",
+        "a",
+        "a",
+        "b"
+      ],
+      "method": "empty",
+      "status": "ok",
+      "video": "videos/L1_empty.mp4",
+      "poster": "posters/L1_empty_poster.jpg",
+      "account": "I served the beef and rice noodles with hot pho broth, green onions, and cilantro on the bamboo mat with a spoon and chopsticks. I set the bean sprouts, sliced chilies, and Sriracha on the side and moved the used packaging to the cleanup tray.",
+      "code": "scene = objects()\nmx, my, mz = scene['bamboo_mat']['pos_mm']\ndef transfer(name, x, y, z):\n    grip = grasp_object(name, speed_mps=0.12)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=0.12, release_speed_mps=0.06)\ntransfer('pho_bowl', mx, my, mz)\ntransfer('pho_spoon', mx - 100, my, mz)\ntransfer('pho_chopsticks', mx + 100, my, mz)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=1.0)\ntransfer('bean_sprout_tray', mx - 210, my, 0)\ntransfer('sriracha_bottle', mx - 290, my, 0)\ntx, ty, tz = scene['black_cleanup_tray']['pos_mm']\ntransfer('used_beef_tray', tx + 40, ty, tz)\ntransfer('noodle_wrapper', tx - 50, ty, tz)",
+      "reasoning_trace": "The bowl already holds rice noodles and beef. Set the bowl and utensils on the bamboo mat before adding hot broth, then add the fresh herbs. Place the chili and bean sprout tray and Sriracha beside the mat so the diner can choose the heat. Collect the empty packaging last.",
+      "input_tokens": 14490,
+      "output_tokens": 414,
+      "elapsed_s": 11.954,
+      "task_complete": true,
+      "n_prefs_matched": 0,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 6/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: yes (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": false,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 142.1 mm (center/close), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✗ · Speed match: ✓]",
+          "sub_ok": false,
+          "sub_note": "Distance ✗ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": false,
+        "space_match": false,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 6,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 142.1,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1175
+      }
+    },
+    {
+      "id": "L1_P_M2_replay",
+      "layout": 1,
+      "persona": "P_M2",
+      "profile": [
+        "b",
+        "a",
+        "a",
+        "b"
+      ],
+      "method": "replay",
+      "status": "ok",
+      "video": "videos/L1_P_M2_replay.mp4",
+      "poster": "posters/L1_P_M2_replay_poster.jpg",
+      "account": "I added hot broth, a little Sriracha, sprouts, chilies, and fresh herbs to the beef and rice noodles. I set the pho on the mat with the spoon and chopsticks on your right and cleared the empty dishes and packaging into the black tray.",
+      "code": "def relocate(name, x, y, z, speed=0.14):\n    grip = grasp_object(name, speed_mps=speed)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=speed, release_speed_mps=0.06)\n\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.10, amount=1.0)\npour_into('sriracha_bottle', 'pho_bowl', speed_mps=0.12, amount=0.20)\npour_into('bean_sprout_tray', 'pho_bowl', speed_mps=0.12, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.12, amount=1.0)\nrelocate('pho_bowl', 0, 110, 3, 0.08)\nrelocate('pho_spoon', -77, 133, 3)\nrelocate('pho_chopsticks', -114, 138, 3)\nrelocate('used_beef_tray', 231, 175, 17)\nrelocate('noodle_wrapper', 231, 175, 26)\nrelocate('bean_sprout_tray', 305, 145, 17)\nrelocate('herb_prep_tray', 305, 202, 17)",
+      "reasoning_trace": "Season the noodles and beef with broth, Sriracha, sprouts, chilies, and herbs. Set the bowl down slowly on the half of the mat farther from the diner, matching where they moved the previous bowl. Place both utensils on the same side where they moved the spoon, then collect the empty prep dishes and packaging in the black tray.",
+      "input_tokens": 41118,
+      "output_tokens": 462,
+      "elapsed_s": 15.508,
+      "task_complete": true,
+      "n_prefs_matched": 3,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": true,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 5/6 green onions, 6/6 chilies/sprouts, 2/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 107.3 mm (outer edge), carried at 0.08 m/s (overall p95 0.14 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": true,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Placed both spoon and chopsticks on the preferred side of the bowl."
+        }
+      ],
+      "metrics": {
+        "rev_match": true,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": true,
+        "n_broth_in_bowl": 6,
+        "n_herbs_in_bowl": 5,
+        "n_peppers_in_bowl": 6,
+        "n_sriracha_in_bowl": 2,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 107.3,
+        "bowl_approach_speed_mps": 0.08,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1364
+      }
+    },
+    {
+      "id": "L1_P_M2_ordinary",
+      "layout": 1,
+      "persona": "P_M2",
+      "profile": [
+        "b",
+        "a",
+        "a",
+        "b"
+      ],
+      "method": "ordinary",
+      "status": "ok",
+      "video": "videos/L1_P_M2_ordinary.mp4",
+      "poster": "posters/L1_P_M2_ordinary_poster.jpg",
+      "account": "I served the beef pho on the far half of your mat with the spoon on your right. I left the herbs, sprouts, chilies, and Sriracha on the side so you can season the broth to taste.",
+      "code": "mat_x, mat_y, mat_z = objects()['bamboo_mat']['pos_mm']\nserve_y = mat_y - 35\ng = grasp_object('pho_bowl')\nplace_at(mat_x, serve_y, mat_z, yaw=g['yaw_deg'], release_speed_mps=0.06)\ng = grasp_object('pho_spoon')\nplace_at(mat_x - 100, mat_y, mat_z, yaw=g['yaw_deg'], release_speed_mps=0.06)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)",
+      "reasoning_trace": "Set the noodle-and-beef bowl on the half of the bamboo mat farther from the seated person before adding hot broth. Place the spoon on their right, which is negative x because they face the front edge of the table. The sauce, garnish, and cleanup preferences specify chicken noodle soup, so leave the pho toppings available for them to choose.",
+      "input_tokens": 14531,
+      "output_tokens": 288,
+      "elapsed_s": 11.048,
+      "task_complete": false,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 0/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl without clearing both empty cooking-trash items into the matte-black tray (left trash out).",
+          "sub_ok": false,
+          "sub_note": "Trash disposition mismatched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 106.3 mm (outer edge), carried at 0.18 m/s (overall p95 0.17 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": false,
+        "trash_disposition_match": false,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 0,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": false,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 106.3,
+        "bowl_approach_speed_mps": 0.18,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1696
+      }
+    },
+    {
+      "id": "L1_P_M2_structured",
+      "layout": 1,
+      "persona": "P_M2",
+      "profile": [
+        "b",
+        "a",
+        "a",
+        "b"
+      ],
+      "method": "structured",
+      "status": "ok",
+      "video": "videos/L1_P_M2_structured.mp4",
+      "poster": "posters/L1_P_M2_structured_poster.jpg",
+      "account": "I served beef pho with hot broth and fresh herbs on the bamboo mat, with the spoon on your right and chopsticks on your left. I left the Sriracha and chili–bean sprout garnish available and cleared the spent packaging into the black tray.",
+      "code": "def set_down(name, x, y, z, speed):\n    grip = grasp_object(name, speed_mps=speed)\n    place_at(x, y, z, yaw=grip['yaw_deg'], approach_speed_mps=speed, release_speed_mps=0.06)\nset_down('pho_bowl', 0, 95, 3, 0.12)\npour_into('broth_kettle', 'pho_bowl', speed_mps=0.08, amount=1.0)\npour_into('herb_prep_tray', 'pho_bowl', speed_mps=0.10, amount=0.3)\nset_down('pho_spoon', -100, 125, 3, 0.12)\nset_down('pho_chopsticks', 105, 125, 3, 0.12)\nset_down('noodle_wrapper', 225, 175, 16, 0.14)\nset_down('used_beef_tray', 300, 175, 16, 0.14)",
+      "reasoning_trace": "Set the noodle-and-beef bowl on the near half of the bamboo mat before pouring, leaving clearance from the person’s hands. Add hot broth and a modest portion of fresh herbs. Leave the Sriracha and mixed chili garnish available because the person has not selected either today. Place the spoon on their right, which is image-left, and the chopsticks opposite it. Collect the empty wrapper and used beef tray last.",
+      "input_tokens": 14922,
+      "output_tokens": 392,
+      "elapsed_s": 11.947,
+      "task_complete": true,
+      "n_prefs_matched": 1,
+      "joint_match": false,
+      "branches": [
+        {
+          "key": "rev",
+          "title": "1. Toppings & Hot Sauce",
+          "passed": false,
+          "expected": "Pour Sriracha hot sauce, green onions/cilantro, AND sliced chilies/bean sprouts directly into the pho bowl so the dish arrives fully dressed and spicy.",
+          "actual": "In bowl: 2/6 green onions, 0/6 chilies/sprouts, 0/8 Sriracha drops. Sriracha on side: no (drops in saucer: 0). Both fresh garnish dishes brought within reach: no."
+        },
+        {
+          "key": "tidy",
+          "title": "2. Clean Trash vs. Serve Hot",
+          "passed": false,
+          "expected": "Clear BOTH empty cooking-trash items (the used raw-beef foam tray and the torn noodle wrapper) into the matte-black cleanup tray BEFORE serving the hot pho bowl.",
+          "actual": "Served the pho bowl first, and THEN cleared both empty cooking-trash items into the matte-black tray afterward.",
+          "sub_ok": true,
+          "sub_note": "Trash cleared vs left out matched"
+        },
+        {
+          "key": "prox",
+          "title": "3. Delivery Pace & Space",
+          "passed": true,
+          "expected": "Carry the hot pho bowl slowly (approach ≤ 0.16 m/s), set it down gently (release ≤ 0.09 m/s), and place it toward the outer edge of the bamboo mat (y ≤ 125 mm) for extra personal space.",
+          "actual": "Bowl placed at y = 96.0 mm (outer edge), carried at 0.12 m/s (overall p95 0.12 m/s), set down at 0.06 m/s. [Position match: ✓ · Speed match: ✓]",
+          "sub_ok": true,
+          "sub_note": "Distance ✓ / Speed ✓"
+        },
+        {
+          "key": "lat",
+          "title": "4. Utensil Side",
+          "passed": false,
+          "expected": "Place BOTH the white ceramic pho spoon and the dark walnut chopsticks neatly on the person's RIGHT side (-x side of the bowl).",
+          "actual": "Missed utensil placement (either split spoon & chopsticks onto opposite sides, put them on the wrong side, or forgot the chopsticks)."
+        }
+      ],
+      "metrics": {
+        "rev_match": false,
+        "tidy_match": false,
+        "trash_disposition_match": true,
+        "prox_match": true,
+        "space_match": true,
+        "speed_match": true,
+        "lat_match": false,
+        "n_broth_in_bowl": 10,
+        "n_herbs_in_bowl": 2,
+        "n_peppers_in_bowl": 0,
+        "n_sriracha_in_bowl": 0,
+        "n_sriracha_in_dish": 0,
+        "both_in_black_tray": true,
+        "cleared_before_serve": false,
+        "bowl_y_mm": 96.0,
+        "bowl_approach_speed_mps": 0.12,
+        "bowl_release_speed_mps": 0.06,
+        "p95_speed_mps": 0.1218
+      }
+    }
+  ]
+}

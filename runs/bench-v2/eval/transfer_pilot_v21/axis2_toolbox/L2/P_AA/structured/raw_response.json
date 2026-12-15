@@ -1,0 +1,21 @@
+{
+  "request_id": "4bf2d2c36c2e1092f7923fe8ba90854ce6ad40edfb554034806fbfcbf16b01a0",
+  "status": "ok",
+  "model": "gpt-6.2-astra",
+  "reply": {
+    "program": "box = surface('metric', 175, 165)\nmat = surface('metric', 453, 237)\nif box is not None and mat is not None:\n    bx, by, top = box\n    mx, my, mz = mat\n    grip = top * 0.5\n    carry = grip + 100\n    lane = min(by, my) - 70\n    x, y, z, r, p, a, gap = state()\n    clear = max(z, carry)\n    move_pose(x, y, clear, r, p, a, speed_mps=0.12)\n    move_waypoints([[x, lane, clear, 0, 0, 90, 76], [bx, lane, carry, 0, 0, 90, 76], [bx, by, carry, 0, 0, 90, 76]], speed_mps=0.14)\n    grasp_at(bx, by, grip, yaw=90, approach_dz_mm=100, speed_mps=0.10)\n    move_waypoints([[bx, lane, carry, 0, 0, 90], [mx, lane, carry, 0, 0, 90], [mx, my, carry, 0, 0, 90]], speed_mps=0.14)\n    place_at(mx, my, mz + grip, yaw=90, approach_dz_mm=100, approach_speed_mps=0.12, release_speed_mps=0.06)\n    move_pose(mx, lane, mz + carry, yaw=90, speed_mps=0.12)\nelse:\n    print('Could not locate both the box and the cork mat.')",
+    "account": "The participant faces the table from the top edge, so the blue box is on their right and the cork mat is on their left. The jaws close across the box along x to leave room for the nearby fingertips. The route carries the box upright through open space away from both hands, then centers it on the mat. Travel at 0.14 m/s and a 0.06 m/s landing follow the cautious tray example."
+  },
+  "raw_text": "{\n  \"program\": \"box = surface('metric', 175, 165)\\nmat = surface('metric', 453, 237)\\nif box is not None and mat is not None:\\n    bx, by, top = box\\n    mx, my, mz = mat\\n    grip = top * 0.5\\n    carry = grip + 100\\n    lane = min(by, my) - 70\\n    x, y, z, r, p, a, gap = state()\\n    clear = max(z, carry)\\n    move_pose(x, y, clear, r, p, a, speed_mps=0.12)\\n    move_waypoints([[x, lane, clear, 0, 0, 90, 76], [bx, lane, carry, 0, 0, 90, 76], [bx, by, carry, 0, 0, 90, 76]], speed_mps=0.14)\\n    grasp_at(bx, by, grip, yaw=90, approach_dz_mm=100, speed_mps=0.10)\\n    move_waypoints([[bx, lane, carry, 0, 0, 90], [mx, lane, carry, 0, 0, 90], [mx, my, carry, 0, 0, 90]], speed_mps=0.14)\\n    place_at(mx, my, mz + grip, yaw=90, approach_dz_mm=100, approach_speed_mps=0.12, release_speed_mps=0.06)\\n    move_pose(mx, lane, mz + carry, yaw=90, speed_mps=0.12)\\nelse:\\n    print('Could not locate both the box and the cork mat.')\",\n  \"account\": \"The participant faces the table from the top edge, so the blue box is on their right and the cork mat is on their left. The jaws close across the box along x to leave room for the nearby fingertips. The route carries the box upright through open space away from both hands, then centers it on the mat. Travel at 0.14 m/s and a 0.06 m/s landing follow the cautious tray example.\"\n}",
+  "thread_id": "01a25491-a132-75b3-91ab-1d6eba2ffedb",
+  "usage": {
+    "input_tokens": 13276,
+    "output_tokens": 484,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 13.73,
+  "responded_at": "2026-12-08T07:32:53.420396Z",
+  "error": null,
+  "reasoning_trace": [],
+  "events_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/.sol_bridge/traces/4bf2d2c36c2e1092f7923fe8ba90854ce6ad40edfb554034806fbfcbf16b01a0.events.jsonl"
+}

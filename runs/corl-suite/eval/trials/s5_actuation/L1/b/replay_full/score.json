@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L1/b/replay_full",
+  "scenario_id": "s5_actuation",
+  "layout": 1,
+  "profile": "b",
+  "method": "replay_full",
+  "request_id": "d87e4bf944eb082ff0c3745ec3f78e04d4806ed397f790a99c5d1492f5143b1e",
+  "status": "ok",
+  "account": "I placed the clear water carafe upright on the left side of your desk mat. I set the clear organizer box on the right, with room between them.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 307,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L1/b/replay_full/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L1/b/replay_full/rollout_strip.jpg",
+  "media": {
+    "frames": 691,
+    "duration_s": 27.57,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L1/b/replay_full/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 84654,
+    "output_tokens": 240,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 12.063,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

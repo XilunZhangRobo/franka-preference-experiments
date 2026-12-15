@@ -1,0 +1,62 @@
+{
+  "trial_key": "corl_v6_eval/s1_dairy/L0/b/structured",
+  "scenario_id": "s1_dairy",
+  "layout": 0,
+  "profile": "b",
+  "method": "structured",
+  "request_id": "8d67fb6f842d5d0be2389b2aeecd84380bdfa3fef2d4169ea19e685e10aa52cf",
+  "status": "ok",
+  "account": "I topped the Belgian waffle with whipped cream and placed the plate in the center of your mat. I set the vanilla ice cream bowl on the left and the brunch fork on the right.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 227,
+  "trajectory_path": "runs/corl-suite/eval/trials/s1_dairy/L0/b/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s1_dairy/L0/b/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 1486,
+    "duration_s": 59.37,
+    "strip": "runs/corl-suite/eval/trials/s1_dairy/L0/b/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 7,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14361,
+    "output_tokens": 211,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 6.926,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "joint_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "topping_match": true,
+    "scoop_match": true,
+    "n_syrup_on_waffle": 0,
+    "n_cream_on_waffle": 6,
+    "vanilla_on_mat": true,
+    "sorbet_on_mat": false,
+    "waffle_served": true,
+    "fork_served": true,
+    "telemetry": {
+      "n_samples": 1484,
+      "duration_s": 59.32,
+      "peak_speed_mps": 0.3015,
+      "mean_moving_speed_mps": 0.1028,
+      "approach_speed_mps": 0.1653,
+      "landing_speed_mps": 0.105,
+      "min_torso_clearance_m": 0.3724,
+      "min_head_clearance_m": 0.5349,
+      "min_frontal_clearance_m": 0.3724,
+      "min_hand_clearance_m": 0.1495,
+      "frontal_intrusion_fraction": 0.3633,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

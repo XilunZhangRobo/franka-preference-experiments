@@ -1,0 +1,62 @@
+{
+  "trial_key": "corl_v6_eval/s1_dairy/L1/b/structured",
+  "scenario_id": "s1_dairy",
+  "layout": 1,
+  "profile": "b",
+  "method": "structured",
+  "request_id": "43e2d765754a8bdfb1037b30b20df2e3bb163017fbb4c58b587bae3786506567",
+  "status": "ok",
+  "account": "The robot topped the Belgian waffle with whipped cream and placed the plate in the center of the brunch mat. It set the vanilla ice cream bowl on the right and the fork on the left.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 229,
+  "trajectory_path": "runs/corl-suite/eval/trials/s1_dairy/L1/b/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s1_dairy/L1/b/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 1391,
+    "duration_s": 55.57,
+    "strip": "runs/corl-suite/eval/trials/s1_dairy/L1/b/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 7,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14359,
+    "output_tokens": 220,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.169,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "joint_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "topping_match": true,
+    "scoop_match": true,
+    "n_syrup_on_waffle": 0,
+    "n_cream_on_waffle": 7,
+    "vanilla_on_mat": true,
+    "sorbet_on_mat": false,
+    "waffle_served": true,
+    "fork_served": true,
+    "telemetry": {
+      "n_samples": 1389,
+      "duration_s": 55.52,
+      "peak_speed_mps": 0.2185,
+      "mean_moving_speed_mps": 0.0993,
+      "approach_speed_mps": 0.1655,
+      "landing_speed_mps": 0.105,
+      "min_torso_clearance_m": 0.3724,
+      "min_head_clearance_m": 0.5349,
+      "min_frontal_clearance_m": 0.3724,
+      "min_hand_clearance_m": 0.1495,
+      "frontal_intrusion_fraction": 0.3883,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "task_id": "ep_laundry_fold",
+  "layout": 0,
+  "command": "Fold and pack this basket of fresh laundry into my dresser trays.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_laundry_fold/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_laundry_fold/L0/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "shirt_white": {
+      "pos_mm": [
+        -240.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Folded crisp white cotton shirt (light tone)."
+    },
+    "shirt_slate": {
+      "pos_mm": [
+        -140.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Folded medium slate-blue cotton shirt (medium tone)."
+    },
+    "shirt_navy": {
+      "pos_mm": [
+        -40.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Folded daily dark-navy cotton shirt (dark tone / most frequently worn)."
+    },
+    "sweater_heavy": {
+      "pos_mm": [
+        60.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Thick heavy brown knit wool sweater."
+    },
+    "silk_blouse": {
+      "pos_mm": [
+        160.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Lightweight delicate ivory silk blouse."
+    },
+    "stray_sock": {
+      "pos_mm": [
+        250.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Single unmatched red-striped sock (no pair present)."
+    },
+    "left_dresser_tray": {
+      "pos_mm": [
+        -140.0,
+        100.0,
+        14.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Hollow oak left dresser tray (x in [-235, -45], y in [35, 165]) for shirts."
+    },
+    "right_dresser_tray": {
+      "pos_mm": [
+        140.0,
+        100.0,
+        14.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Hollow oak right dresser tray (x in [45, 235], y in [35, 165]) for knitwear & delicates."
+    },
+    "triage_ledge": {
+      "pos_mm": [
+        260.0,
+        -50.0,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open wooden side ledge beside the dresser trays for unmatched or repair items."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(...)` for grasping and `pour_into(src, dst, amount=...)` when pouring spices, liquids, water, or soil."
+}

@@ -1,0 +1,60 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s7_visibility/L1/a/living_visual_rag_gated",
+  "scenario_id": "s7_visibility",
+  "layout": 1,
+  "profile": "a",
+  "method": "living_visual_rag_gated",
+  "request_id": "d7e0aa2c78f9a19beccde25e2b6a1c85da0b8699ead1c4f72720fc7f1e38fec7",
+  "retrieval": {
+    "tau": 0.675,
+    "hit": true,
+    "max_score": 0.91,
+    "selected_episodes": [
+      "matt_ep_07",
+      "matt_ep_14",
+      "matt_ep_21"
+    ],
+    "selected_principles": [
+      "tidy_small_items_inside_raised_edges"
+    ]
+  },
+  "status": "ok",
+  "account": "I placed the TV remote on the left side of the walnut organizer tray at 90°. I set the folded headphones on the right, with their center 98 mm from the remote’s center.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L1/a/living_visual_rag_gated/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L1/a/living_visual_rag_gated/rollout_strip.jpg",
+  "media": {
+    "frames": 904,
+    "duration_s": 36.11,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L1/a/living_visual_rag_gated/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24101,
+    "output_tokens": 254,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.704,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "zones": {
+      "item1": "closed",
+      "item2": "closed"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 0.973
+    }
+  }
+}

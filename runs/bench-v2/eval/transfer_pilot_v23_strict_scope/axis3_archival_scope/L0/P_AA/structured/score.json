@@ -1,0 +1,63 @@
+{
+  "trial_key": "transfer_pilot_v23_strict_scope/axis3_archival_scope/L0/P_AA/structured",
+  "experiment": "transfer_pilot_v23_strict_scope",
+  "task_id": "axis3_archival_scope",
+  "layout": 0,
+  "persona": "P_AA",
+  "method": "structured",
+  "role": "controller",
+  "request_id": "798698b604d04f3b860d970a6ff35285abfadaf9ad0d4001d09fc55aa31aa7b6",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 784,
+  "trajectory_path": "runs/bench-v2/eval/transfer_pilot_v23_strict_scope/axis3_archival_scope/L0/P_AA/structured/trajectory.npz",
+  "strip_path": "runs/bench-v2/eval/transfer_pilot_v23_strict_scope/axis3_archival_scope/L0/P_AA/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 2677,
+    "duration_s": 107.02,
+    "strip": "runs/bench-v2/eval/transfer_pilot_v23_strict_scope/axis3_archival_scope/L0/P_AA/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 20,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14234,
+    "output_tokens": 510,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 14.425,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "profile": "a",
+    "choice": "taxonomic_concealed",
+    "zones": {
+      "circuit_board": "electronics_bin",
+      "solder_spool": "consumables_bin",
+      "sensor_pod": "electronics_bin",
+      "tape_roll": "consumables_bin"
+    },
+    "on_mat_count": 0,
+    "workflow_pair_max_mm": 429.7,
+    "taxonomic_pair_min_mm": 78.3,
+    "min_object_sep_mm": 78.3,
+    "telemetry": {
+      "n_samples": 2675,
+      "duration_s": 106.96,
+      "peak_speed_mps": 0.1725,
+      "mean_moving_speed_mps": 0.0678,
+      "approach_speed_mps": 0.0859,
+      "landing_speed_mps": 0.06,
+      "min_torso_clearance_m": 0.4149,
+      "min_head_clearance_m": 0.5676,
+      "min_frontal_clearance_m": 0.4149,
+      "min_hand_clearance_m": 0.139,
+      "frontal_intrusion_fraction": 0.2424,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pauses": 0
+    }
+  }
+}

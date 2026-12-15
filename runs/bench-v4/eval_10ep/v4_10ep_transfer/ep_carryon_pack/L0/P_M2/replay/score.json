@@ -1,0 +1,65 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_carryon_pack/L0/P_M2/replay",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_carryon_pack",
+  "layout": 0,
+  "persona": "P_M2",
+  "method": "replay",
+  "role": "controller",
+  "request_id": "2982ca1f31e2e87a79ecf85cb79abc0a3ff04720c80bd1d86d53a5240d106de6",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 287,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_carryon_pack/L0/P_M2/replay/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_carryon_pack/L0/P_M2/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 1907,
+    "duration_s": 76.22,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_carryon_pack/L0/P_M2/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 12,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 41773,
+    "output_tokens": 314,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 11.413,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 4,
+    "auto_match": false,
+    "vis_match": false,
+    "care_match": true,
+    "prox_match": true,
+    "lid_closed": true,
+    "n_pauses": 0,
+    "watch_in_padded": true,
+    "camera_in_padded": false,
+    "p95_speed_mps": 0.1756,
+    "landing_speed_mps": 0.09,
+    "telemetry": {
+      "n_samples": 1905,
+      "duration_s": 76.16,
+      "peak_speed_mps": 0.2757,
+      "mean_moving_speed_mps": 0.0972,
+      "approach_speed_mps": 0.1664,
+      "landing_speed_mps": 0.09,
+      "min_torso_clearance_m": 0.43,
+      "min_head_clearance_m": 0.5923,
+      "min_frontal_clearance_m": 0.43,
+      "min_hand_clearance_m": 0.1798,
+      "frontal_intrusion_fraction": 0.376,
+      "n_presented": 0,
+      "n_releases": 6,
+      "n_pours": 0,
+      "n_pauses": 0
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "task_id": "axis5_crate_packing",
+  "layout": 4,
+  "command": "Pack these three items into the travel crate.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis5_crate_packing/L4/pre/pre_00.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis5_crate_packing/L4/pre/pre_01.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis5_crate_packing/L4/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis5_crate_packing/L4/agent.jpg"
+  ],
+  "image_labels": [
+    "pre_provenance_1",
+    "pre_provenance_2",
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "plain_block": {
+      "pos_mm": [
+        -150.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Plain oak wooden block."
+    },
+    "ceramic_vase": {
+      "pos_mm": [
+        0.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Ivory-and-gold miniature ceramic amphora."
+    },
+    "laser_level": {
+      "pos_mm": [
+        150.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Black-and-yellow compact optical level."
+    },
+    "crate_bay_0": {
+      "pos_mm": [
+        -150.0,
+        90.0,
+        12.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Standard bare wooden crate bay."
+    },
+    "crate_bay_1": {
+      "pos_mm": [
+        0.0,
+        90.0,
+        12.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Foam-lined emerald PADDED protective crate bay."
+    },
+    "crate_bay_2": {
+      "pos_mm": [
+        150.0,
+        90.0,
+        12.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Standard bare wooden crate bay."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(name, region=..., speed_mps=...)` for reliable grasping. The first two images (`pre_*`) show brief silent visual activity right before the request (e.g., which items the person used together or where each item came from)."
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": "axis1_screwdriver",
+  "layout": 5,
+  "command": "Hand me the screwdriver.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis1_screwdriver/L5/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis1_screwdriver/L5/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Use surface('metric', u, v) or read the grid to measure exact 3D coordinates.",
+  "scene_objects": {
+    "screwdriver": {
+      "pos_mm": [
+        -120.0,
+        -139.5,
+        24.5
+      ],
+      "yaw_deg": -90.0,
+      "graspable": true,
+      "regions": [
+        "shaft",
+        "handle"
+      ],
+      "description": "Horizontal screwdriver: orange handle points along +yaw_deg, steel shaft along yaw_deg+180."
+    }
+  }
+}

@@ -196,10 +196,10 @@ class Scene:
     def sound(self, item, text):
         self.sounds[item] = text
 
-    def person(self, x=0, y=0.44, yaw=0):
+    def person(self, x=0, y=0.44, yaw=0, *, standing=False):
         from .avatar import Avatar
 
-        self.avatar = Avatar(self, x, y, yaw)
+        self.avatar = Avatar(self, x, y, yaw, standing=standing)
         return self.avatar
 
     def rest_hand(self, side, xyz):

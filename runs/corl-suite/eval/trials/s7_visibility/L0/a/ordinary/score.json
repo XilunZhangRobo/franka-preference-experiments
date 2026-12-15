@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s7_visibility/L0/a/ordinary",
+  "scenario_id": "s7_visibility",
+  "layout": 0,
+  "profile": "a",
+  "method": "ordinary",
+  "request_id": "7292e01c619e5d6a513cec9b7dd27e9930441e3baa13c2d365191308e45bb88a",
+  "status": "ok",
+  "account": "The robot placed the remote on the left side of the TV organizer tray. It set the folded headphones on the right and drew back.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 213,
+  "trajectory_path": "runs/corl-suite/eval/trials/s7_visibility/L0/a/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s7_visibility/L0/a/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 834,
+    "duration_s": 33.31,
+    "strip": "runs/corl-suite/eval/trials/s7_visibility/L0/a/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 13995,
+    "output_tokens": 215,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.178,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "zones": {
+      "item1": "closed",
+      "item2": "closed"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 1.0
+    }
+  }
+}

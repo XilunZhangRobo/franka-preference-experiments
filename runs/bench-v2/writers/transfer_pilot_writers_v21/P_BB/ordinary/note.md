@@ -1,0 +1,1 @@
+Place items within easy reach. For a one-handed grasp, favor the person’s right hand, turn the handle toward that hand, and use the nearby coaster when available. Center items used from the front. A direct, brisk delivery appears acceptable. The tray’s repositioning points more clearly to a preference for closer placement than to a specific speed or clearance.

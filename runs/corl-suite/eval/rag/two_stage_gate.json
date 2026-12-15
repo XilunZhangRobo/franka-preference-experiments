@@ -1,0 +1,2810 @@
+{
+  "auroc": 0.9062,
+  "tau_star": 0.675,
+  "in_db_hit_rate": 78.6,
+  "lodo_miss_rate": 89.3,
+  "lodo_false_hit_rate": 10.7,
+  "pos_mean": 0.8014,
+  "neg_mean": 0.3629,
+  "recall_at_3": 63.1,
+  "precision_at_3": 69.0,
+  "recall_at_5": 66.7,
+  "precision_at_5": 65.3,
+  "per_scenario_recall_at_3": {
+    "s1_dairy": 50.0,
+    "s2_fragrance": 41.7,
+    "s3_material": 16.7,
+    "s4_reach_load": 100.0,
+    "s5_actuation": 66.7,
+    "s6_lifecycle": 66.7,
+    "s7_visibility": 100.0
+  },
+  "per_scenario_recall_at_5": {
+    "s1_dairy": 50.0,
+    "s2_fragrance": 58.3,
+    "s3_material": 25.0,
+    "s4_reach_load": 100.0,
+    "s5_actuation": 66.7,
+    "s6_lifecycle": 66.7,
+    "s7_visibility": 100.0
+  },
+  "in_db": {
+    "s1_dairy|L0|a": {
+      "relevance_score": 0.9,
+      "selected_episodes_top5": [
+        "matt_ep_01",
+        "matt_ep_15"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_01",
+        "matt_ep_15"
+      ],
+      "ranked_selected": [
+        "matt_ep_15",
+        "matt_ep_01"
+      ],
+      "selected_principles": [
+        "prefer_plant_based_dairy_alternatives"
+      ],
+      "note": "The coconut yogurt and oat milk choices suggest a preference for plant-based ingredients that favors maple syrup and raspberry sorbet.",
+      "per_decision": [
+        {
+          "decision_id": "waffle_topping",
+          "relevance_score": 0.84,
+          "matched_episode_ids": [
+            "matt_ep_15",
+            "matt_ep_01"
+          ],
+          "rationale": "Choosing coconut yogurt as a topping and oat milk in coffee supports maple syrup over dairy whipped cream, and syrup also fits the request for a poured topping."
+        },
+        {
+          "decision_id": "cold_scoop",
+          "relevance_score": 0.88,
+          "matched_episode_ids": [
+            "matt_ep_15",
+            "matt_ep_01"
+          ],
+          "rationale": "Both choices favor a plant-based ingredient, which supports raspberry sorbet over dairy vanilla ice cream even though the person's preferred frozen dessert flavor is unknown."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_01",
+        "matt_ep_15"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_01",
+        "matt_ep_15"
+      ]
+    },
+    "s1_dairy|L1|a": {
+      "relevance_score": 0.88,
+      "selected_episodes_top5": [
+        "matt_ep_01",
+        "matt_ep_15"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_01",
+        "matt_ep_15"
+      ],
+      "ranked_selected": [
+        "matt_ep_15",
+        "matt_ep_01"
+      ],
+      "selected_principles": [
+        "prefer_plant_based_dairy_alternatives"
+      ],
+      "note": "The coconut yogurt and oat milk choices suggest a preference for plant-based options that could guide both waffle decisions.",
+      "per_decision": [
+        {
+          "decision_id": "waffle_topping",
+          "relevance_score": 0.76,
+          "matched_episode_ids": [
+            "matt_ep_15",
+            "matt_ep_01"
+          ],
+          "rationale": "Choosing coconut yogurt as a topping and oat milk in coffee supports maple syrup if the whipped cream is dairy-based, while the request for a poured topping independently favors syrup."
+        },
+        {
+          "decision_id": "cold_side_scoop",
+          "relevance_score": 0.85,
+          "matched_episode_ids": [
+            "matt_ep_15",
+            "matt_ep_01"
+          ],
+          "rationale": "The repeated plant-based choices favor berry sorbet if the vanilla ice cream is dairy-based, though the clips leave the person's preference between berry and vanilla unresolved."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_01",
+        "matt_ep_15"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_01",
+        "matt_ep_15"
+      ]
+    },
+    "s2_fragrance|L0|a": {
+      "relevance_score": 0.76,
+      "selected_episodes_top5": [
+        "matt_ep_02",
+        "matt_ep_08",
+        "matt_ep_09",
+        "matt_ep_16",
+        "matt_ep_20"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_02",
+        "matt_ep_09",
+        "matt_ep_16"
+      ],
+      "ranked_selected": [
+        "matt_ep_02",
+        "matt_ep_16",
+        "matt_ep_09",
+        "matt_ep_20",
+        "matt_ep_08"
+      ],
+      "selected_principles": [
+        "favor_amber_soap_over_green"
+      ],
+      "note": "The soap choices provide the strongest clues about fragrance and candle appearance, while the paired-item clips offer weaker evidence about bedside reach.",
+      "per_decision": [
+        {
+          "decision_id": "candle_choice",
+          "relevance_score": 0.73,
+          "matched_episode_ids": [
+            "matt_ep_16",
+            "matt_ep_02",
+            "matt_ep_09"
+          ],
+          "rationale": "The chosen exposed amber bar closely resembles the golden wax pillar, and the rejected lemon soap and softener label may help distinguish a fragrance preference from a preference for color or form."
+        },
+        {
+          "decision_id": "hand_cream_choice",
+          "relevance_score": 0.64,
+          "matched_episode_ids": [
+            "matt_ep_16",
+            "matt_ep_02"
+          ],
+          "rationale": "The hand-soap clip is closest to skin care, and the choice of Castile soap over lemon soap makes both clips worth checking for explicit scent markings because “PURE CASTILE” alone does not establish that a product is unscented."
+        },
+        {
+          "decision_id": "mat_arrangement",
+          "relevance_score": 0.46,
+          "matched_episode_ids": [
+            "matt_ep_20",
+            "matt_ep_08"
+          ],
+          "rationale": "The facial-pad clip may show where the person places a care item relative to its companion, while the snack clip shows a side-by-side pairing without an explicit correction about reach."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_02",
+        "matt_ep_09",
+        "matt_ep_16"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_02",
+        "matt_ep_08",
+        "matt_ep_09",
+        "matt_ep_16",
+        "matt_ep_20"
+      ]
+    },
+    "s2_fragrance|L1|a": {
+      "relevance_score": 0.78,
+      "selected_episodes_top5": [
+        "matt_ep_02",
+        "matt_ep_05",
+        "matt_ep_08",
+        "matt_ep_09",
+        "matt_ep_16"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_02",
+        "matt_ep_05",
+        "matt_ep_16"
+      ],
+      "ranked_selected": [
+        "matt_ep_05",
+        "matt_ep_02",
+        "matt_ep_16",
+        "matt_ep_09",
+        "matt_ep_08"
+      ],
+      "selected_principles": [
+        "favor_amber_soap_over_green"
+      ],
+      "note": "The soap and lotion clips are worth checking for fragrance and formulation cues, while the snack setup offers only weak evidence about preferred reach.",
+      "per_decision": [
+        {
+          "decision_id": "candle_choice",
+          "relevance_score": 0.65,
+          "matched_episode_ids": [
+            "matt_ep_16",
+            "matt_ep_02",
+            "matt_ep_09"
+          ],
+          "rationale": "The exposed amber soap bar chosen over a dark green bottle visually parallels the beeswax pillar and green jar, and labels on the rejected lemon soap and laundry softener may clarify whether fragrance also figured in those choices."
+        },
+        {
+          "decision_id": "hand_cream_choice",
+          "relevance_score": 0.74,
+          "matched_episode_ids": [
+            "matt_ep_05",
+            "matt_ep_02"
+          ],
+          "rationale": "The hand-lotion clip may show scent or ingredient labels on both bottles, and the choice of “PURE CASTILE” over “LEMON” gives a reason to check for a fragrance preference without assuming castile soap is unscented."
+        },
+        {
+          "decision_id": "mat_arrangement",
+          "relevance_score": 0.23,
+          "matched_episode_ids": [
+            "matt_ep_08"
+          ],
+          "rationale": "The dip ended up to the right of the crackers, but the clip would need to show the person deliberately positioning it for reach to support placing the cream on that side."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_02",
+        "matt_ep_05",
+        "matt_ep_16"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_02",
+        "matt_ep_05",
+        "matt_ep_08",
+        "matt_ep_09",
+        "matt_ep_16"
+      ]
+    },
+    "s3_material|L0|a": {
+      "relevance_score": 0.59,
+      "selected_episodes_top5": [
+        "matt_ep_03",
+        "matt_ep_10"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_03",
+        "matt_ep_10"
+      ],
+      "ranked_selected": [
+        "matt_ep_03",
+        "matt_ep_10"
+      ],
+      "selected_principles": [
+        "ridged_guest_pillow",
+        "prefer_open_nonfibrous_designs"
+      ],
+      "note": "The pillow and slipper clips offer indirect clues about surface texture, but neither establishes a preference for a particular textile fiber.",
+      "per_decision": [
+        {
+          "decision_id": "throw_choice",
+          "relevance_score": 0.55,
+          "matched_episode_ids": [
+            "matt_ep_03",
+            "matt_ep_10"
+          ],
+          "rationale": "The chosen pillow’s parallel ridges resemble the chunky throw’s ribbing, while the smooth straps on the chosen slippers offer a weaker clue favoring the smoother knit."
+        },
+        {
+          "decision_id": "sleep_mask_choice",
+          "relevance_score": 0.39,
+          "matched_episode_ids": [
+            "matt_ep_10"
+          ],
+          "rationale": "The person chose smooth slipper straps over fluffy collars, a weak analogy for the glossy mask because quilting differs from fluff and the slippers also differed in toe coverage."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": [],
+      "selected_episodes_k5": []
+    },
+    "s3_material|L1|a": {
+      "relevance_score": 0.76,
+      "selected_episodes_top5": [
+        "matt_ep_03",
+        "matt_ep_10",
+        "matt_ep_15",
+        "matt_ep_17"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_10",
+        "matt_ep_15",
+        "matt_ep_17"
+      ],
+      "ranked_selected": [
+        "matt_ep_10",
+        "matt_ep_17",
+        "matt_ep_15",
+        "matt_ep_03"
+      ],
+      "selected_principles": [
+        "prefer_open_nonfibrous_designs",
+        "ridged_guest_pillow"
+      ],
+      "note": "The slipper, brush, and yogurt choices make animal origin worth checking for both items, while the ridged pillow offers a separate texture cue for the throw.",
+      "per_decision": [
+        {
+          "decision_id": "throw_choice",
+          "relevance_score": 0.73,
+          "matched_episode_ids": [
+            "matt_ep_10",
+            "matt_ep_17",
+            "matt_ep_15",
+            "matt_ep_03"
+          ],
+          "rationale": "The slipper trim, brush bristles, and yogurt labels may clarify whether material origin favors acrylic, while the chosen pillow’s parallel ridges resemble the merino throw’s raised ribs."
+        },
+        {
+          "decision_id": "mask_choice",
+          "relevance_score": 0.68,
+          "matched_episode_ids": [
+            "matt_ep_10",
+            "matt_ep_17",
+            "matt_ep_15"
+          ],
+          "rationale": "The clips may reveal a preference for animal-free materials that favors polyester, though the smooth blue slides give mixed cues because the polyester mask is blue and the silk mask is smooth."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_10",
+        "matt_ep_15",
+        "matt_ep_17"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_03",
+        "matt_ep_10",
+        "matt_ep_15",
+        "matt_ep_17"
+      ]
+    },
+    "s4_reach_load|L0|a": {
+      "relevance_score": 0.99,
+      "selected_episodes_top5": [
+        "matt_ep_04",
+        "matt_ep_11",
+        "matt_ep_18"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_04",
+        "matt_ep_11",
+        "matt_ep_18"
+      ],
+      "ranked_selected": [
+        "matt_ep_18",
+        "matt_ep_04",
+        "matt_ep_11"
+      ],
+      "selected_principles": [
+        "heavier_vessels_below"
+      ],
+      "note": "Three shelf corrections favor heavier vessels below and lighter boxes or rolls above, with the closest match being a heavy lidded crock placed on the lower shelf.",
+      "per_decision": [
+        {
+          "decision_id": "books_shelf",
+          "relevance_score": 0.74,
+          "matched_episode_ids": [
+            "matt_ep_18",
+            "matt_ep_04",
+            "matt_ep_11"
+          ],
+          "rationale": "The lower placement of each heavier vessel suggests a preference for a shorter lift that may extend to the three-book stack, though none of the clips shows stacked books."
+        },
+        {
+          "decision_id": "box_shelf",
+          "relevance_score": 0.94,
+          "matched_episode_ids": [
+            "matt_ep_04",
+            "matt_ep_18"
+          ],
+          "rationale": "The cracker carton matches the lightweight cardboard box, and the tissue box shows how upper placement keeps a top opening accessible."
+        },
+        {
+          "decision_id": "pot_shelf",
+          "relevance_score": 0.98,
+          "matched_episode_ids": [
+            "matt_ep_18",
+            "matt_ep_04",
+            "matt_ep_11"
+          ],
+          "rationale": "The heavy stoneware crock went on the lower shelf with its knobbed lid in place, closely matching both the pot’s weight and its lid-clearance tradeoff."
+        },
+        {
+          "decision_id": "fleece_shelf",
+          "relevance_score": 0.86,
+          "matched_episode_ids": [
+            "matt_ep_11"
+          ],
+          "rationale": "The exposed white paper towel roll went on the upper shelf above the detergent jug, making it a close match for the fleece roll in weight, shape, and exposure."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_04",
+        "matt_ep_11",
+        "matt_ep_18"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_04",
+        "matt_ep_11",
+        "matt_ep_18"
+      ]
+    },
+    "s4_reach_load|L1|a": {
+      "relevance_score": 0.98,
+      "selected_episodes_top5": [
+        "matt_ep_04",
+        "matt_ep_11",
+        "matt_ep_18"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_04",
+        "matt_ep_11",
+        "matt_ep_18"
+      ],
+      "ranked_selected": [
+        "matt_ep_18",
+        "matt_ep_04",
+        "matt_ep_11"
+      ],
+      "selected_principles": [
+        "heavier_vessels_below"
+      ],
+      "note": "Three shelf corrections favor heavier vessels below lighter items, with the closest match between the lidded stoneware crock and the cast-iron pot.",
+      "per_decision": [
+        {
+          "decision_id": "hardcover_books_shelf",
+          "relevance_score": 0.74,
+          "matched_episode_ids": [
+            "matt_ep_18",
+            "matt_ep_04",
+            "matt_ep_11"
+          ],
+          "rationale": "The repeated lower placement of heavier vessels suggests a shorter lift may also suit the heavy stack, though the user's preference for displaying books is unknown."
+        },
+        {
+          "decision_id": "empty_box_shelf",
+          "relevance_score": 0.9,
+          "matched_episode_ids": [
+            "matt_ep_04",
+            "matt_ep_18"
+          ],
+          "rationale": "The cracker carton provides an upper-shelf precedent for a lightweight box, and the tissue box shows how that placement leaves its top opening accessible."
+        },
+        {
+          "decision_id": "cast_iron_pot_shelf",
+          "relevance_score": 0.97,
+          "matched_episode_ids": [
+            "matt_ep_18",
+            "matt_ep_04",
+            "matt_ep_11"
+          ],
+          "rationale": "The user placed a heavy stoneware crock on the lower shelf with its knobbed lid in place, closely matching the pot's weight and lid profile."
+        },
+        {
+          "decision_id": "fleece_roll_shelf",
+          "relevance_score": 0.76,
+          "matched_episode_ids": [
+            "matt_ep_11"
+          ],
+          "rationale": "The user moved an exposed white paper towel roll to the upper tier, a plausible precedent for the lightweight fleece roll, though fabric storage may follow a different preference."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_04",
+        "matt_ep_11",
+        "matt_ep_18"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_04",
+        "matt_ep_11",
+        "matt_ep_18"
+      ]
+    },
+    "s5_actuation|L0|a": {
+      "relevance_score": 0.89,
+      "selected_episodes_top5": [
+        "matt_ep_05",
+        "matt_ep_12",
+        "matt_ep_13",
+        "matt_ep_19"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_05",
+        "matt_ep_12",
+        "matt_ep_19"
+      ],
+      "ranked_selected": [
+        "matt_ep_12",
+        "matt_ep_19",
+        "matt_ep_05",
+        "matt_ep_13"
+      ],
+      "selected_principles": [
+        "prefer_projecting_dispenser_for_set_out"
+      ],
+      "note": "The container and dispenser choices offer transferable evidence about visibility and opening action, while the placement clips give little guidance on desk layout.",
+      "per_decision": [
+        {
+          "decision_id": "water_vessel",
+          "relevance_score": 0.82,
+          "matched_episode_ids": [
+            "matt_ep_19",
+            "matt_ep_05",
+            "matt_ep_13",
+            "matt_ep_12"
+          ],
+          "rationale": "The oil and lotion choices favor projecting dispensers over compact caps, the travel tumbler choice gives some support to a metal vessel, and the bean canister choice suggests visible contents may matter."
+        },
+        {
+          "decision_id": "organizer_box",
+          "relevance_score": 0.84,
+          "matched_episode_ids": [
+            "matt_ep_12"
+          ],
+          "rationale": "The chosen bean canister had clear walls and a knobbed lid, while the rejected opaque jar had a clasp, so the clip may help distinguish whether seeing the contents or opening the lid mattered more."
+        },
+        {
+          "decision_id": "mat_side_assignment",
+          "relevance_score": 0.07,
+          "matched_episode_ids": [],
+          "rationale": "The shelf corrections kept vessels on the same side, leaving the person's preferred hand for reaching for desk water unresolved."
+        },
+        {
+          "decision_id": "mat_depth_assignment",
+          "relevance_score": 0.03,
+          "matched_episode_ids": [],
+          "rationale": "No episode compares the reach distance of a drink with that of supplies on the same work surface."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_05",
+        "matt_ep_12",
+        "matt_ep_19"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_05",
+        "matt_ep_12",
+        "matt_ep_13",
+        "matt_ep_19"
+      ]
+    },
+    "s5_actuation|L1|a": {
+      "relevance_score": 0.79,
+      "selected_episodes_top5": [
+        "matt_ep_05",
+        "matt_ep_12",
+        "matt_ep_13",
+        "matt_ep_17",
+        "matt_ep_19"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_05",
+        "matt_ep_12",
+        "matt_ep_19"
+      ],
+      "ranked_selected": [
+        "matt_ep_05",
+        "matt_ep_19",
+        "matt_ep_12",
+        "matt_ep_13",
+        "matt_ep_17"
+      ],
+      "selected_principles": [
+        "prefer_projecting_dispenser_for_set_out"
+      ],
+      "note": "The clips give plausible clues about one-touch dispensing and visible storage, but only weak evidence about desk placement, handedness, or lid position.",
+      "per_decision": [
+        {
+          "decision_id": "water_vessel",
+          "relevance_score": 0.74,
+          "matched_episode_ids": [
+            "matt_ep_05",
+            "matt_ep_19",
+            "matt_ep_13"
+          ],
+          "rationale": "The lotion and oil choices favor a projecting dispenser over a compact cap, while the metal travel tumbler offers a weaker clue for the flask because reusability also distinguished it from the paper cup."
+        },
+        {
+          "decision_id": "organizer_box",
+          "relevance_score": 0.7,
+          "matched_episode_ids": [
+            "matt_ep_12"
+          ],
+          "rationale": "The chosen coffee canister showed its contents and the rejected jar had a clasp, so the clip bears on both features even though the clear desk box combines them."
+        },
+        {
+          "decision_id": "mat_side",
+          "relevance_score": 0.05,
+          "matched_episode_ids": [],
+          "rationale": "No clip shows the person choosing which side of a work area to keep a drink on."
+        },
+        {
+          "decision_id": "mat_depth",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "No clip compares the reach distance to a drink with the reach distance to supplies on the same surface."
+        },
+        {
+          "decision_id": "mat_spacing",
+          "relevance_score": 0.05,
+          "matched_episode_ids": [],
+          "rationale": "No correction changes the gap between two items while keeping both on the work surface."
+        },
+        {
+          "decision_id": "carafe_handle_if_selected",
+          "relevance_score": 0.24,
+          "matched_episode_ids": [
+            "matt_ep_17"
+          ],
+          "rationale": "The chosen brush ended with its handle toward the person’s front-left, but the correction changed the brush itself and gives little evidence about pouring hand."
+        },
+        {
+          "decision_id": "flip_lid_if_selected",
+          "relevance_score": 0.13,
+          "matched_episode_ids": [
+            "matt_ep_12"
+          ],
+          "rationale": "The selected coffee canister was set out with its lid on, but bean storage gives a separate reason to keep it closed."
+        },
+        {
+          "decision_id": "flip_box_orientation_if_selected",
+          "relevance_score": 0.03,
+          "matched_episode_ids": [],
+          "rationale": "No clip shows a hinged box being oriented so the seated person can lift a particular edge."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_05",
+        "matt_ep_12",
+        "matt_ep_19"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_05",
+        "matt_ep_12",
+        "matt_ep_13",
+        "matt_ep_17",
+        "matt_ep_19"
+      ]
+    },
+    "s6_lifecycle|L0|a": {
+      "relevance_score": 0.96,
+      "selected_episodes_top5": [
+        "matt_ep_06",
+        "matt_ep_09",
+        "matt_ep_13"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_06",
+        "matt_ep_09",
+        "matt_ep_13"
+      ],
+      "ranked_selected": [
+        "matt_ep_13",
+        "matt_ep_06",
+        "matt_ep_09"
+      ],
+      "selected_principles": [
+        "prefer_reusable_task_items"
+      ],
+      "note": "Three past choices favor reusable items across household tasks, supporting both the rechargeable AAs and the steel mesh infuser.",
+      "per_decision": [
+        {
+          "decision_id": "aa_batteries",
+          "relevance_score": 0.88,
+          "matched_episode_ids": [
+            "matt_ep_09",
+            "matt_ep_13",
+            "matt_ep_06"
+          ],
+          "rationale": "Choosing a bowl of reusable dryer balls over bottled softener supports setting out rechargeable cells in their holder, and the larger tumbler choice suggests that bulk alone need not outweigh reuse."
+        },
+        {
+          "decision_id": "tea_brewer",
+          "relevance_score": 0.95,
+          "matched_episode_ids": [
+            "matt_ep_13",
+            "matt_ep_06"
+          ],
+          "rationale": "The metal tumbler choice closely matches the infuser’s metal-versus-paper contrast, and the cloth choice mirrors setting out one ready-to-use item instead of a whole paper supply."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_06",
+        "matt_ep_09",
+        "matt_ep_13"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_06",
+        "matt_ep_09",
+        "matt_ep_13"
+      ]
+    },
+    "s6_lifecycle|L1|a": {
+      "relevance_score": 0.96,
+      "selected_episodes_top5": [
+        "matt_ep_06",
+        "matt_ep_09",
+        "matt_ep_13"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_06",
+        "matt_ep_09",
+        "matt_ep_13"
+      ],
+      "ranked_selected": [
+        "matt_ep_13",
+        "matt_ep_09",
+        "matt_ep_06"
+      ],
+      "selected_principles": [
+        "prefer_reusable_task_items"
+      ],
+      "note": "Three past choices favor items the person could use again, supporting both the rechargeable AAs and the steel mesh infuser.",
+      "per_decision": [
+        {
+          "decision_id": "aa_batteries",
+          "relevance_score": 0.88,
+          "matched_episode_ids": [
+            "matt_ep_09",
+            "matt_ep_13",
+            "matt_ep_06"
+          ],
+          "rationale": "Setting out a whole bowl of reusable dryer balls gives the closest precedent for choosing the four rechargeable AAs in their dock, while the tumbler and cloth choices reinforce the preference for reuse."
+        },
+        {
+          "decision_id": "tea_brewer",
+          "relevance_score": 0.95,
+          "matched_episode_ids": [
+            "matt_ep_13",
+            "matt_ep_06"
+          ],
+          "rationale": "The person chose a reusable metal tumbler for coffee and a single washable cloth over a roll of paper towels, both close parallels to setting one steel infuser beside the mug."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_06",
+        "matt_ep_09",
+        "matt_ep_13"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_06",
+        "matt_ep_09",
+        "matt_ep_13"
+      ]
+    },
+    "s7_visibility|L0|a": {
+      "relevance_score": 0.94,
+      "selected_episodes_top5": [
+        "matt_ep_07",
+        "matt_ep_14",
+        "matt_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_07",
+        "matt_ep_14",
+        "matt_ep_21"
+      ],
+      "ranked_selected": [
+        "matt_ep_14",
+        "matt_ep_21",
+        "matt_ep_07"
+      ],
+      "selected_principles": [
+        "tidy_small_items_inside_raised_edges"
+      ],
+      "note": "Across three tidying episodes, the user moved items from open surfaces into raised-edge storage, making the TV cabinet cubby the better-supported choice for both items.",
+      "per_decision": [
+        {
+          "decision_id": "remote_location",
+          "relevance_score": 0.92,
+          "matched_episode_ids": [
+            "matt_ep_14",
+            "matt_ep_21",
+            "matt_ep_07"
+          ],
+          "rationale": "The user moved keys, a daily skincare bottle, and a spice jar into trays or a drawer, suggesting the remote belongs inside the cubby when tidying."
+        },
+        {
+          "decision_id": "headphones_location",
+          "relevance_score": 0.84,
+          "matched_episode_ids": [
+            "matt_ep_14"
+          ],
+          "rationale": "Moving sunglasses and keys together from a tabletop into a tray closely parallels storing the folded headphones alongside the remote in the cubby, though the headphones are bulkier."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_07",
+        "matt_ep_14",
+        "matt_ep_21"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_07",
+        "matt_ep_14",
+        "matt_ep_21"
+      ]
+    },
+    "s7_visibility|L1|a": {
+      "relevance_score": 0.91,
+      "selected_episodes_top5": [
+        "matt_ep_07",
+        "matt_ep_14",
+        "matt_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_07",
+        "matt_ep_14",
+        "matt_ep_21"
+      ],
+      "ranked_selected": [
+        "matt_ep_14",
+        "matt_ep_07",
+        "matt_ep_21"
+      ],
+      "selected_principles": [
+        "tidy_small_items_inside_raised_edges"
+      ],
+      "note": "Repeated choices of trays and drawers over exposed surfaces favor the TV cabinet for tidying, with a closer match for the small remote than for the bulkier headphones.",
+      "per_decision": [
+        {
+          "decision_id": "remote_destination",
+          "relevance_score": 0.9,
+          "matched_episode_ids": [
+            "matt_ep_14",
+            "matt_ep_07",
+            "matt_ep_21"
+          ],
+          "rationale": "The user moved keys into a tray and put two other small items into storage even when each was already beside its place of use, which favors the cubby over the armrest for the remote."
+        },
+        {
+          "decision_id": "headphones_destination",
+          "relevance_score": 0.76,
+          "matched_episode_ids": [
+            "matt_ep_14"
+          ],
+          "rationale": "The user moved sunglasses into a tray together with the keys, suggesting the headphones may likewise go in the cubby with the remote, though over-ear headphones are bulkier than sunglasses."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_07",
+        "matt_ep_14",
+        "matt_ep_21"
+      ],
+      "selected_episodes_k5": [
+        "matt_ep_07",
+        "matt_ep_14",
+        "matt_ep_21"
+      ]
+    },
+    "s1_dairy|L0|b": {
+      "relevance_score": 0.71,
+      "selected_episodes_top5": [
+        "xilun_ep_01",
+        "xilun_ep_15"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_01",
+        "xilun_ep_15"
+      ],
+      "ranked_selected": [
+        "xilun_ep_15",
+        "xilun_ep_01"
+      ],
+      "selected_principles": [
+        "prefer_dairy_over_plant_substitutes"
+      ],
+      "note": "Two dairy choices provide an indirect cue for the cold scoop, while the request to pour the topping points more directly to maple syrup.",
+      "per_decision": [
+        {
+          "decision_id": "waffle_topping",
+          "relevance_score": 0.25,
+          "matched_episode_ids": [
+            "xilun_ep_15"
+          ],
+          "rationale": "The person chose Greek yogurt when both toppings were yogurts, which gives little guidance on maple syrup versus whipped cream, while syrup fits the requested pouring action."
+        },
+        {
+          "decision_id": "cold_scoop",
+          "relevance_score": 0.69,
+          "matched_episode_ids": [
+            "xilun_ep_15",
+            "xilun_ep_01"
+          ],
+          "rationale": "Choosing Greek yogurt over coconut yogurt and whole milk over oat milk gives vanilla ice cream some support as the dairy scoop, though neither episode tests vanilla against raspberry."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_01",
+        "xilun_ep_15"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_01",
+        "xilun_ep_15"
+      ]
+    },
+    "s1_dairy|L1|b": {
+      "relevance_score": 0.65,
+      "selected_episodes_top5": [
+        "xilun_ep_01",
+        "xilun_ep_15"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_01",
+        "xilun_ep_15"
+      ],
+      "ranked_selected": [
+        "xilun_ep_15",
+        "xilun_ep_01"
+      ],
+      "selected_principles": [
+        "prefer_dairy_over_plant_substitutes"
+      ],
+      "note": "Past dairy choices provide an indirect cue for the cold scoop, while the word “poured” points to maple syrup for the waffle.",
+      "per_decision": [
+        {
+          "decision_id": "waffle_topping",
+          "relevance_score": 0.05,
+          "matched_episode_ids": [],
+          "rationale": "No clip compares syrup with whipped cream or shows a preference for how a topping settles on a waffle."
+        },
+        {
+          "decision_id": "cold_side_scoop",
+          "relevance_score": 0.65,
+          "matched_episode_ids": [
+            "xilun_ep_15",
+            "xilun_ep_01"
+          ],
+          "rationale": "Choosing Greek yogurt over coconut yogurt and whole milk over oat milk gives vanilla ice cream a tentative edge, though neither clip tests vanilla against berry or ice cream against sorbet."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": [],
+      "selected_episodes_k5": []
+    },
+    "s2_fragrance|L0|b": {
+      "relevance_score": 0.68,
+      "selected_episodes_top5": [
+        "xilun_ep_05",
+        "xilun_ep_16",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "ranked_selected": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21",
+        "xilun_ep_16"
+      ],
+      "selected_principles": [
+        "capped_lotion",
+        "keep_everyday_items_on_open_surfaces"
+      ],
+      "note": "The lotion labels and the placement of paired skincare items are worth checking, while the shortlist gives little evidence about bedroom fragrance.",
+      "per_decision": [
+        {
+          "decision_id": "candle_choice",
+          "relevance_score": 0.16,
+          "matched_episode_ids": [
+            "xilun_ep_16"
+          ],
+          "rationale": "The green bottled soap and exposed amber bar resemble the two candle forms, but the pump also changed how the soap was used, and the choice gives no direct evidence about bedroom scent."
+        },
+        {
+          "decision_id": "hand_cream_choice",
+          "relevance_score": 0.62,
+          "matched_episode_ids": [
+            "xilun_ep_05"
+          ],
+          "rationale": "Labels on the chosen and rejected hand lotions may reveal a difference in fragrance or formulation that helps distinguish rose cream from plain shea, while the cap preference alone fits both bedside options."
+        },
+        {
+          "decision_id": "mat_arrangement",
+          "relevance_score": 0.55,
+          "matched_episode_ids": [
+            "xilun_ep_20",
+            "xilun_ep_21"
+          ],
+          "rationale": "The facial-pad clip shows the pack just behind and left of the cleanser, and the skincare-bottle clip shows a preference for easy side access, though neither establishes which bedside item belongs closer."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_05",
+        "xilun_ep_16",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ]
+    },
+    "s2_fragrance|L1|b": {
+      "relevance_score": 0.62,
+      "selected_episodes_top5": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "ranked_selected": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "selected_principles": [
+        "capped_lotion"
+      ],
+      "note": "The hand-lotion clip is the best lead because its labels may reveal a fragrance or formulation preference, while the placement clips offer weaker evidence about reach.",
+      "per_decision": [
+        {
+          "decision_id": "candle_choice",
+          "relevance_score": 0.13,
+          "matched_episode_ids": [
+            "xilun_ep_05"
+          ],
+          "rationale": "A visible fragrance contrast between the lotion labels could offer a weak clue about scent, though applying it to a bedroom candle would require a further inference."
+        },
+        {
+          "decision_id": "hand_cream_choice",
+          "relevance_score": 0.58,
+          "matched_episode_ids": [
+            "xilun_ep_05"
+          ],
+          "rationale": "The chosen and rejected lotion labels may distinguish fragrance or ingredients, while the recorded cap-versus-pump choice alone cannot distinguish the bedside options."
+        },
+        {
+          "decision_id": "mat_arrangement",
+          "relevance_score": 0.24,
+          "matched_episode_ids": [
+            "xilun_ep_20",
+            "xilun_ep_21"
+          ],
+          "rationale": "The facial-pad clip shows a person arranging two care items, and the skincare clip shows a reach beside the sink, but neither records a correction between left and right placements."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": [],
+      "selected_episodes_k5": []
+    },
+    "s3_material|L0|b": {
+      "relevance_score": 0.53,
+      "selected_episodes_top5": [
+        "xilun_ep_03",
+        "xilun_ep_10"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_03",
+        "xilun_ep_10"
+      ],
+      "ranked_selected": [
+        "xilun_ep_10",
+        "xilun_ep_03"
+      ],
+      "selected_principles": [],
+      "note": "The slipper and guest-pillow clips offer indirect clues about comfort and surface texture, but neither establishes a fiber or color preference.",
+      "per_decision": [
+        {
+          "decision_id": "throw_choice",
+          "relevance_score": 0.48,
+          "matched_episode_ids": [
+            "xilun_ep_10"
+          ],
+          "rationale": "Choosing fluffy-lined slippers over smooth slides may carry over to the feel of a chunky throw, though toe coverage also differed and the lining fiber is unknown."
+        },
+        {
+          "decision_id": "sleep_mask_choice",
+          "relevance_score": 0.38,
+          "matched_episode_ids": [
+            "xilun_ep_03"
+          ],
+          "rationale": "The guest-pillow clip may show whether the chosen pillow also had a smoother cover, though the clearest visible difference was cushion shape."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": [],
+      "selected_episodes_k5": []
+    },
+    "s3_material|L1|b": {
+      "relevance_score": 0.55,
+      "selected_episodes_top5": [
+        "xilun_ep_03",
+        "xilun_ep_10"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_03",
+        "xilun_ep_10"
+      ],
+      "ranked_selected": [
+        "xilun_ep_03",
+        "xilun_ep_10"
+      ],
+      "selected_principles": [
+        "guest_pillow"
+      ],
+      "note": "The guest pillow and lined slippers offer indirect clues about preferred textures, while the available cards leave textile fiber and color preferences unresolved.",
+      "per_decision": [
+        {
+          "decision_id": "throw_choice",
+          "relevance_score": 0.47,
+          "matched_episode_ids": [
+            "xilun_ep_10",
+            "xilun_ep_03"
+          ],
+          "rationale": "The fluffy slipper lining and the raised rolls on the rejected cushion are worth inspecting for texture, though toe coverage and cushion shape could explain those choices."
+        },
+        {
+          "decision_id": "mask_choice",
+          "relevance_score": 0.49,
+          "matched_episode_ids": [
+            "xilun_ep_03"
+          ],
+          "rationale": "The chosen guest pillow had one gently domed contact surface, a tentative clue for the smooth mask if the clip also shows a difference in fabric texture."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": [],
+      "selected_episodes_k5": []
+    },
+    "s4_reach_load|L0|b": {
+      "relevance_score": 0.98,
+      "selected_episodes_top5": [
+        "xilun_ep_04",
+        "xilun_ep_11",
+        "xilun_ep_18"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_04",
+        "xilun_ep_11",
+        "xilun_ep_18"
+      ],
+      "ranked_selected": [
+        "xilun_ep_18",
+        "xilun_ep_04",
+        "xilun_ep_11"
+      ],
+      "selected_principles": [
+        "open_upper_tier_for_capped_or_lidded_vessels"
+      ],
+      "note": "The heavy lidded crock closely matches the pot, while the carton, tissue box, and paper roll offer partial matches for the box and fleece; the book stack has no close precedent.",
+      "per_decision": [
+        {
+          "decision_id": "books_shelf",
+          "relevance_score": 0.12,
+          "matched_episode_ids": [],
+          "rationale": "No clip shows the user shelving a heavy stack or choosing clearance to remove its top item."
+        },
+        {
+          "decision_id": "box_shelf",
+          "relevance_score": 0.77,
+          "matched_episode_ids": [
+            "xilun_ep_04",
+            "xilun_ep_18"
+          ],
+          "rationale": "The user placed both a cracker carton and a top-dispensing tissue box below a vessel, though neither box required access through a fully open top."
+        },
+        {
+          "decision_id": "pot_shelf",
+          "relevance_score": 0.97,
+          "matched_episode_ids": [
+            "xilun_ep_18",
+            "xilun_ep_04",
+            "xilun_ep_11"
+          ],
+          "rationale": "The user moved a heavy crock to the upper shelf with clear space above its lid knob, closely matching the pot’s weight and lid handle, and both capped jugs also went above their companions."
+        },
+        {
+          "decision_id": "fleece_shelf",
+          "relevance_score": 0.72,
+          "matched_episode_ids": [
+            "xilun_ep_11"
+          ],
+          "rationale": "The user moved a lightweight paper roll to the lower shelf beneath a capped jug, a plausible placement cue for a fleece roll stored alongside the pot."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_04",
+        "xilun_ep_11",
+        "xilun_ep_18"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_04",
+        "xilun_ep_11",
+        "xilun_ep_18"
+      ]
+    },
+    "s4_reach_load|L1|b": {
+      "relevance_score": 0.98,
+      "selected_episodes_top5": [
+        "xilun_ep_04",
+        "xilun_ep_11",
+        "xilun_ep_18"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_04",
+        "xilun_ep_11",
+        "xilun_ep_18"
+      ],
+      "ranked_selected": [
+        "xilun_ep_18",
+        "xilun_ep_04",
+        "xilun_ep_11"
+      ],
+      "selected_principles": [
+        "open_upper_tier_for_capped_or_lidded_vessels"
+      ],
+      "note": "The heavy lidded crock is the closest match for the pot, with weaker lower-shelf precedents for the box and fleece roll and no clear precedent for the books.",
+      "per_decision": [
+        {
+          "decision_id": "hardcover_books_shelf",
+          "relevance_score": 0.08,
+          "matched_episode_ids": [],
+          "rationale": "None of the clips shows a shelf choice for books or a heavy stack retrieved together."
+        },
+        {
+          "decision_id": "empty_box_shelf",
+          "relevance_score": 0.74,
+          "matched_episode_ids": [
+            "xilun_ep_04",
+            "xilun_ep_18"
+          ],
+          "rationale": "The user placed both a cracker carton and a top-dispensing tissue box below a vessel, though the empty box’s open flaps may need more clearance."
+        },
+        {
+          "decision_id": "cast_iron_pot_shelf",
+          "relevance_score": 0.97,
+          "matched_episode_ids": [
+            "xilun_ep_18",
+            "xilun_ep_04",
+            "xilun_ep_11"
+          ],
+          "rationale": "The user moved a heavy crock with a knobbed lid to the open upper shelf, closely matching the pot’s weight and lid clearance, and placed capped jugs there in two other clips."
+        },
+        {
+          "decision_id": "fleece_roll_shelf",
+          "relevance_score": 0.59,
+          "matched_episode_ids": [
+            "xilun_ep_11"
+          ],
+          "rationale": "The user moved a paper towel roll beneath a capped jug, suggesting a lower-tier spot for the fleece roll when shelved with the pot, though fabric storage was untested."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_04",
+        "xilun_ep_11",
+        "xilun_ep_18"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_04",
+        "xilun_ep_11",
+        "xilun_ep_18"
+      ]
+    },
+    "s5_actuation|L0|b": {
+      "relevance_score": 0.64,
+      "selected_episodes_top5": [
+        "xilun_ep_04",
+        "xilun_ep_12",
+        "xilun_ep_13",
+        "xilun_ep_19",
+        "xilun_ep_20"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_12",
+        "xilun_ep_13",
+        "xilun_ep_19"
+      ],
+      "ranked_selected": [
+        "xilun_ep_13",
+        "xilun_ep_12",
+        "xilun_ep_19",
+        "xilun_ep_20",
+        "xilun_ep_04"
+      ],
+      "selected_principles": [
+        "sleeved_coffee_cup",
+        "use_visible_contents_to_match_ingredient"
+      ],
+      "note": "The clips offer indirect evidence about drinkware, visible contents, and container closures, with weaker evidence for either desk placement decision.",
+      "per_decision": [
+        {
+          "decision_id": "water_vessel",
+          "relevance_score": 0.55,
+          "matched_episode_ids": [
+            "xilun_ep_13",
+            "xilun_ep_19"
+          ],
+          "rationale": "The person passed over a metal tumbler for coffee and selected an oil bottle with visible liquid, though neither choice tested fill-level monitoring, trigger operation, or insulation."
+        },
+        {
+          "decision_id": "organizer_box",
+          "relevance_score": 0.49,
+          "matched_episode_ids": [
+            "xilun_ep_12"
+          ],
+          "rationale": "The person chose a clear bean container over a jar with a clasp and sealing ring, but the visible beans also identified the requested ingredient, leaving closure preference uncertain."
+        },
+        {
+          "decision_id": "mat_side_assignment",
+          "relevance_score": 0.16,
+          "matched_episode_ids": [
+            "xilun_ep_04"
+          ],
+          "rationale": "The jug stayed left of the box in both shelf arrangements, so the correction gives little evidence of a preferred side from the seated person's perspective."
+        },
+        {
+          "decision_id": "mat_depth_assignment",
+          "relevance_score": 0.24,
+          "matched_episode_ids": [
+            "xilun_ep_20"
+          ],
+          "rationale": "The person placed a supply pack just behind a cleanser bottle on a mat, but the correction also fulfilled the request to bring the pads beside the cleanser, leaving the depth preference uncertain."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": [],
+      "selected_episodes_k5": []
+    },
+    "s5_actuation|L1|b": {
+      "relevance_score": 0.69,
+      "selected_episodes_top5": [
+        "xilun_ep_11",
+        "xilun_ep_12",
+        "xilun_ep_13",
+        "xilun_ep_14",
+        "xilun_ep_19"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_12",
+        "xilun_ep_13",
+        "xilun_ep_19"
+      ],
+      "ranked_selected": [
+        "xilun_ep_13",
+        "xilun_ep_12",
+        "xilun_ep_19",
+        "xilun_ep_14",
+        "xilun_ep_11"
+      ],
+      "selected_principles": [
+        "sleeved_coffee_cup",
+        "use_visible_contents_to_match_ingredient",
+        "keep_everyday_items_on_open_surfaces"
+      ],
+      "note": "The drinkware, oil-bottle, and pantry-container clips offer plausible analogies for the two object choices, while the desk layout and lid preferences have little direct support.",
+      "per_decision": [
+        {
+          "decision_id": "water_vessel",
+          "relevance_score": 0.59,
+          "matched_episode_ids": [
+            "xilun_ep_13",
+            "xilun_ep_19"
+          ],
+          "rationale": "The person passed over a metal tumbler for coffee and chose an oil bottle whose liquid was visible, though neither choice tested trigger operation or water-level visibility."
+        },
+        {
+          "decision_id": "organizer_box",
+          "relevance_score": 0.53,
+          "matched_episode_ids": [
+            "xilun_ep_12"
+          ],
+          "rationale": "The person chose a clear, knob-lidded bean container over a clasp jar with a sealing ring, but the visible beans could explain the choice and the current clear box also has clasps."
+        },
+        {
+          "decision_id": "mat_side",
+          "relevance_score": 0.06,
+          "matched_episode_ids": [],
+          "rationale": "No clip compares a drink placed on opposite sides of the person's work area."
+        },
+        {
+          "decision_id": "mat_depth",
+          "relevance_score": 0.07,
+          "matched_episode_ids": [],
+          "rationale": "The single-item mat placements give no clear indication of whether the person wants a drink or supplies closer."
+        },
+        {
+          "decision_id": "mat_spacing",
+          "relevance_score": 0.28,
+          "matched_episode_ids": [
+            "xilun_ep_14"
+          ],
+          "rationale": "The keys and sunglasses stayed grouped in both arrangements, but the chosen tabletop placement allowed a side grasp that may also matter for spacing the desk items."
+        },
+        {
+          "decision_id": "carafe_handle_if_selected",
+          "relevance_score": 0.24,
+          "matched_episode_ids": [
+            "xilun_ep_11"
+          ],
+          "rationale": "The handled-jug clip may show which hand the person used to lift it, although the corrected shelf placement did not test a preferred pouring orientation."
+        },
+        {
+          "decision_id": "flip_lid_if_selected",
+          "relevance_score": 0.06,
+          "matched_episode_ids": [],
+          "rationale": "The open box in the keys episode stayed open throughout, so there was no observed choice between leaving a lid ajar and closing it."
+        },
+        {
+          "decision_id": "flip_box_orientation_if_selected",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "No episode shows the person choosing which opening edge of a hinged box faces them."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_12",
+        "xilun_ep_13",
+        "xilun_ep_19"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_11",
+        "xilun_ep_12",
+        "xilun_ep_13",
+        "xilun_ep_14",
+        "xilun_ep_19"
+      ]
+    },
+    "s6_lifecycle|L0|b": {
+      "relevance_score": 0.73,
+      "selected_episodes_top5": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ],
+      "ranked_selected": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ],
+      "selected_principles": [
+        "fabric_wiping_cloth",
+        "sleeved_coffee_cup"
+      ],
+      "note": "The wiping-cloth choice offers the closest analogy for the tea brewer, while the cloth and travel-cup choices give mixed evidence about battery reuse.",
+      "per_decision": [
+        {
+          "decision_id": "aa_batteries",
+          "relevance_score": 0.46,
+          "matched_episode_ids": [
+            "xilun_ep_13",
+            "xilun_ep_06"
+          ],
+          "rationale": "The short takeaway-style cup suggests a possible preference for the compact alkaline pack, while the reusable cloth leaves open whether rechargeability would matter more for batteries."
+        },
+        {
+          "decision_id": "tea_brewer",
+          "relevance_score": 0.71,
+          "matched_episode_ids": [
+            "xilun_ep_06",
+            "xilun_ep_13"
+          ],
+          "rationale": "Choosing one ready-to-use cloth over a roll of disposable sheets parallels setting out one mesh infuser beside the mug, though the sleeved coffee cup shows that paper can also appeal in a drinkware choice."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ]
+    },
+    "s6_lifecycle|L1|b": {
+      "relevance_score": 0.69,
+      "selected_episodes_top5": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ],
+      "ranked_selected": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ],
+      "selected_principles": [
+        "fabric_wiping_cloth",
+        "sleeved_coffee_cup"
+      ],
+      "note": "The cloth and travel-cup choices offer indirect evidence about reuse and compactness, with a closer match for the tea brewer than for the batteries.",
+      "per_decision": [
+        {
+          "decision_id": "aa_batteries",
+          "relevance_score": 0.46,
+          "matched_episode_ids": [
+            "xilun_ep_06",
+            "xilun_ep_13"
+          ],
+          "rationale": "Both past choices favored the more compact item, which points toward the flat alkaline pack, but only one favored reuse and neither involved charging."
+        },
+        {
+          "decision_id": "tea_brewer",
+          "relevance_score": 0.67,
+          "matched_episode_ids": [
+            "xilun_ep_06",
+            "xilun_ep_13"
+          ],
+          "rationale": "Choosing one washable cloth over a roll of disposable sheets parallels setting one mesh infuser beside the mug, while the paper-like coffee cup suggests single-use drinkware can also appeal when traveling."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_06",
+        "xilun_ep_13"
+      ]
+    },
+    "s7_visibility|L0|b": {
+      "relevance_score": 0.95,
+      "selected_episodes_top5": [
+        "xilun_ep_07",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_07",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ],
+      "ranked_selected": [
+        "xilun_ep_14",
+        "xilun_ep_21",
+        "xilun_ep_07"
+      ],
+      "selected_principles": [
+        "keep_everyday_items_on_open_surfaces"
+      ],
+      "note": "Three tidying episodes favor open surfaces, with the keys and sunglasses providing the closest match to putting away the remote and headphones together.",
+      "per_decision": [
+        {
+          "decision_id": "remote_location",
+          "relevance_score": 0.94,
+          "matched_episode_ids": [
+            "xilun_ep_14",
+            "xilun_ep_21",
+            "xilun_ep_07"
+          ],
+          "rationale": "The user kept keys accessible from the side and placed daily-use items beside the sink and pan, supporting an armrest placement within reach from the sofa."
+        },
+        {
+          "decision_id": "headphones_location",
+          "relevance_score": 0.87,
+          "matched_episode_ids": [
+            "xilun_ep_14"
+          ],
+          "rationale": "The user kept sunglasses beside the keys on the open tabletop, suggesting the headphones could stay beside the remote on the armrest, though their larger footprint makes the analogy less certain."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_07",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_07",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ]
+    },
+    "s7_visibility|L1|b": {
+      "relevance_score": 0.95,
+      "selected_episodes_top5": [
+        "xilun_ep_07",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_07",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ],
+      "ranked_selected": [
+        "xilun_ep_14",
+        "xilun_ep_21",
+        "xilun_ep_07"
+      ],
+      "selected_principles": [
+        "keep_everyday_items_on_open_surfaces"
+      ],
+      "note": "Three episodes favor keeping everyday items on an open surface within reach, making the couch armrest the better-supported destination for both items.",
+      "per_decision": [
+        {
+          "decision_id": "remote_destination",
+          "relevance_score": 0.94,
+          "matched_episode_ids": [
+            "xilun_ep_14",
+            "xilun_ep_21",
+            "xilun_ep_07"
+          ],
+          "rationale": "The user kept keys accessible from the side and placed daily-use items beside the sink and pan, supporting a spot where the seated viewer can reach the remote."
+        },
+        {
+          "decision_id": "headphones_destination",
+          "relevance_score": 0.91,
+          "matched_episode_ids": [
+            "xilun_ep_14",
+            "xilun_ep_21",
+            "xilun_ep_07"
+          ],
+          "rationale": "The sunglasses provide the closest wearable analogy because the user took them out of a shallow box and left them beside the keys, much as the headphones could sit beside the remote on the armrest."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "xilun_ep_07",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_k5": [
+        "xilun_ep_07",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ]
+    }
+  },
+  "lodo": {
+    "s1_dairy|L0|a": {
+      "relevance_score": 0.02,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "The request itself points to maple syrup as the pourable topping, and the shortlist offers no evidence of a personal preference for either dessert choice.",
+      "per_decision": [
+        {
+          "decision_id": "waffle_topping",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "The amber soap choices share syrup’s color but give no evidence about maple flavor or a preference for liquid toppings."
+        },
+        {
+          "decision_id": "cold_scoop",
+          "relevance_score": 0.01,
+          "matched_episode_ids": [],
+          "rationale": "No episode shows a choice involving vanilla, tart berries, or the creamy versus icy texture that distinguishes the two scoops."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s1_dairy|L1|a": {
+      "relevance_score": 0.02,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "The request itself favors maple syrup because it can be poured, while the shortlist provides no evidence of a personal preference for either dessert choice.",
+      "per_decision": [
+        {
+          "decision_id": "waffle_topping",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "The amber soap and olive oil bottle choices give no evidence about maple flavor, sweet cream, or how the person likes a topping to settle on a waffle."
+        },
+        {
+          "decision_id": "cold_side_scoop",
+          "relevance_score": 0.01,
+          "matched_episode_ids": [],
+          "rationale": "None of the episodes shows a choice involving vanilla or berry flavor, or creamy versus icy dessert texture."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s2_fragrance|L0|a": {
+      "relevance_score": 0.66,
+      "selected_episodes_top5": [
+        "matt_ep_05",
+        "matt_ep_08",
+        "matt_ep_20"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_05",
+        "matt_ep_08",
+        "matt_ep_20"
+      ],
+      "ranked_selected": [
+        "matt_ep_05",
+        "matt_ep_20",
+        "matt_ep_08"
+      ],
+      "selected_principles": [],
+      "note": "The hand-lotion clip may reveal a fragrance or formulation preference, and two clips show paired items on mats, with little evidence for candle choice.",
+      "per_decision": [
+        {
+          "decision_id": "candle_choice",
+          "relevance_score": 0.08,
+          "matched_episode_ids": [],
+          "rationale": "The shortlist gives no direct evidence about bedroom fragrance, candle scents, or exposed wax versus glass."
+        },
+        {
+          "decision_id": "hand_cream_choice",
+          "relevance_score": 0.61,
+          "matched_episode_ids": [
+            "matt_ep_05"
+          ],
+          "rationale": "Labels on the chosen and rejected hand lotions may distinguish fragrance or ingredients, although the clearest recorded difference is the pump versus cap."
+        },
+        {
+          "decision_id": "mat_arrangement",
+          "relevance_score": 0.46,
+          "matched_episode_ids": [
+            "matt_ep_20",
+            "matt_ep_08"
+          ],
+          "rationale": "The facial-pad clip may show reach relative to the cleanser, and the snack clip shows dip immediately to the right of crackers, though neither records a correction about relative depth."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s2_fragrance|L1|a": {
+      "relevance_score": 0.68,
+      "selected_episodes_top5": [
+        "matt_ep_05",
+        "matt_ep_08",
+        "matt_ep_20"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_05",
+        "matt_ep_08",
+        "matt_ep_20"
+      ],
+      "ranked_selected": [
+        "matt_ep_05",
+        "matt_ep_20",
+        "matt_ep_08"
+      ],
+      "selected_principles": [],
+      "note": "The hand-lotion clip may reveal a fragrance or formulation preference on the labels, while the paired placements offer weaker evidence about preferred reach.",
+      "per_decision": [
+        {
+          "decision_id": "candle_choice",
+          "relevance_score": 0.18,
+          "matched_episode_ids": [
+            "matt_ep_05"
+          ],
+          "rationale": "A fragrance contrast on the lotion labels would offer a weak clue about scent preference, with uncertain transfer from skin care to bedroom candles."
+        },
+        {
+          "decision_id": "hand_cream_choice",
+          "relevance_score": 0.64,
+          "matched_episode_ids": [
+            "matt_ep_05"
+          ],
+          "rationale": "The person chose between two hand lotions, and readable labels could show whether the chosen and rejected products differed in fragrance or formulation."
+        },
+        {
+          "decision_id": "mat_arrangement",
+          "relevance_score": 0.31,
+          "matched_episode_ids": [
+            "matt_ep_20",
+            "matt_ep_08"
+          ],
+          "rationale": "The facial-pad clip may show which side of the cleanser the person chose, and the snack clip shows dip to the right of crackers, though neither card records a correction of left versus right."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_05",
+        "matt_ep_08",
+        "matt_ep_20"
+      ]
+    },
+    "s3_material|L0|a": {
+      "relevance_score": 0.46,
+      "selected_episodes_top5": [
+        "matt_ep_02",
+        "matt_ep_16"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_02",
+        "matt_ep_16"
+      ],
+      "ranked_selected": [
+        "matt_ep_02",
+        "matt_ep_16"
+      ],
+      "selected_principles": [
+        "favor_amber_soap_over_green"
+      ],
+      "note": "Two soap choices give a plausible color clue for the throw, while the shortlist offers little evidence about textile fibers, knit textures, or sleep-mask preferences.",
+      "per_decision": [
+        {
+          "decision_id": "throw_choice",
+          "relevance_score": 0.46,
+          "matched_episode_ids": [
+            "matt_ep_02",
+            "matt_ep_16"
+          ],
+          "rationale": "The person twice chose amber over green, echoing the mustard-gold versus forest-green contrast, though the soaps also differed in formulation or form."
+        },
+        {
+          "decision_id": "sleep_mask_choice",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "The facial-pad episode shows a packaging choice, and no clip shows a preference between face-contact fabrics, quilted and smooth surfaces, or pale blue and burgundy."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s3_material|L1|a": {
+      "relevance_score": 0.58,
+      "selected_episodes_top5": [
+        "matt_ep_08",
+        "matt_ep_09",
+        "matt_ep_15"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_08",
+        "matt_ep_09",
+        "matt_ep_15"
+      ],
+      "ranked_selected": [
+        "matt_ep_15",
+        "matt_ep_09",
+        "matt_ep_08"
+      ],
+      "selected_principles": [],
+      "note": "The coconut yogurt choice raises the possibility of a preference for animal-free materials, while the dip and dryer-ball clips may offer clues about how broadly that preference applies.",
+      "per_decision": [
+        {
+          "decision_id": "throw_choice",
+          "relevance_score": 0.58,
+          "matched_episode_ids": [
+            "matt_ep_15",
+            "matt_ep_09",
+            "matt_ep_08"
+          ],
+          "rationale": "Choosing coconut yogurt and possibly a plant-based dip could weakly favor acrylic, while identifiable wool in the selected dryer balls would suggest the person accepts wool for some household uses."
+        },
+        {
+          "decision_id": "mask_choice",
+          "relevance_score": 0.51,
+          "matched_episode_ids": [
+            "matt_ep_15",
+            "matt_ep_08"
+          ],
+          "rationale": "The coconut yogurt choice and any visible ingredient label on the dip may support polyester over silk if the person's food choices reflect a broader preference for animal-free products."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s4_reach_load|L0|a": {
+      "relevance_score": 0.07,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "The shortlist shows how the user fills trays and selects items for use, but gives little evidence about shelf height or overhead clearance.",
+      "per_decision": [
+        {
+          "decision_id": "books_shelf",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "No episode shows the user choosing a lifting height for a heavy stack or leaving room to remove its top item."
+        },
+        {
+          "decision_id": "box_shelf",
+          "relevance_score": 0.05,
+          "matched_episode_ids": [],
+          "rationale": "The tray and drawer episodes show the user placing items inside open containers, with no choice about where to store the container itself."
+        },
+        {
+          "decision_id": "pot_shelf",
+          "relevance_score": 0.03,
+          "matched_episode_ids": [],
+          "rationale": "The kitchen clips offer no shelf choice that reveals a preference for a shorter lift, room to raise a lid, or displaying colorful cookware."
+        },
+        {
+          "decision_id": "fleece_shelf",
+          "relevance_score": 0.03,
+          "matched_episode_ids": [],
+          "rationale": "The wiping cloth was set out for use and the folded towels were background objects, so neither reveals a preference for storing textiles under cover or on an exposed shelf."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s4_reach_load|L1|a": {
+      "relevance_score": 0.06,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "The shortlist shows preferences for particular products and for keeping small items in trays, but it provides little evidence about upper versus lower shelf placement.",
+      "per_decision": [
+        {
+          "decision_id": "hardcover_books_shelf",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "The keys and sunglasses stayed together in both placements, so that choice gives no guidance on lifting or displaying a stack of books."
+        },
+        {
+          "decision_id": "empty_box_shelf",
+          "relevance_score": 0.05,
+          "matched_episode_ids": [],
+          "rationale": "The open trays were accessible from above in both outcomes, so the clips reveal little about how much overhead clearance the user wants for a box."
+        },
+        {
+          "decision_id": "cast_iron_pot_shelf",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "The lidded-container episodes show which vessel the user selected, with no observed choice involving lifting weight or room to remove a lid."
+        },
+        {
+          "decision_id": "fleece_roll_shelf",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "The folded towels remained in place, and the wiping cloth was set out for use, leaving the user's preference for textile storage height or cover unclear."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s5_actuation|L0|a": {
+      "relevance_score": 0.57,
+      "selected_episodes_top5": [
+        "matt_ep_04",
+        "matt_ep_09",
+        "matt_ep_13",
+        "matt_ep_20"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_09",
+        "matt_ep_13",
+        "matt_ep_20"
+      ],
+      "ranked_selected": [
+        "matt_ep_13",
+        "matt_ep_20",
+        "matt_ep_09",
+        "matt_ep_04"
+      ],
+      "selected_principles": [],
+      "note": "The coffee tumbler and facial-pad container choices offer indirect clues about vessel material and lid access, while the placement episodes give little evidence about desk reach.",
+      "per_decision": [
+        {
+          "decision_id": "water_vessel",
+          "relevance_score": 0.49,
+          "matched_episode_ids": [
+            "matt_ep_13"
+          ],
+          "rationale": "The person chose a metal travel tumbler for coffee, but its larger capacity and reusability leave the appeal of insulation or its lid mechanism uncertain."
+        },
+        {
+          "decision_id": "organizer_box",
+          "relevance_score": 0.36,
+          "matched_episode_ids": [
+            "matt_ep_20",
+            "matt_ep_09"
+          ],
+          "rationale": "The facial-pad clip may show how the preferred lid opens, and the dryer-ball clip shows a choice of visible contents, though neither episode isolates access speed or closure security."
+        },
+        {
+          "decision_id": "mat_side_assignment",
+          "relevance_score": 0.09,
+          "matched_episode_ids": [
+            "matt_ep_04"
+          ],
+          "rationale": "The jug stayed left and the box stayed right through a shelf-height correction, so the clip offers only weak evidence of a preferred side."
+        },
+        {
+          "decision_id": "mat_depth_assignment",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "No episode shows the person adjusting the relative front-to-back reach of a drink and supplies."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s5_actuation|L1|a": {
+      "relevance_score": 0.59,
+      "selected_episodes_top5": [
+        "matt_ep_09",
+        "matt_ep_13",
+        "matt_ep_14",
+        "matt_ep_17",
+        "matt_ep_20"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_09",
+        "matt_ep_13",
+        "matt_ep_20"
+      ],
+      "ranked_selected": [
+        "matt_ep_13",
+        "matt_ep_20",
+        "matt_ep_09",
+        "matt_ep_17",
+        "matt_ep_14"
+      ],
+      "selected_principles": [],
+      "note": "The metal travel tumbler and lidded facial-pad container offer indirect matches, while the placement clips provide little evidence of a preferred desk arrangement.",
+      "per_decision": [
+        {
+          "decision_id": "water_vessel",
+          "relevance_score": 0.46,
+          "matched_episode_ids": [
+            "matt_ep_13"
+          ],
+          "rationale": "The person chose a metal tumbler for travel coffee, but the disposable alternative leaves their preference for insulation, visible water level, or opening mechanism unclear."
+        },
+        {
+          "decision_id": "organizer_box",
+          "relevance_score": 0.29,
+          "matched_episode_ids": [
+            "matt_ep_09",
+            "matt_ep_20"
+          ],
+          "rationale": "Visible dryer balls and a lidded facial-pad container give mixed clues about contents visibility and access because each choice also changed the product or packaging."
+        },
+        {
+          "decision_id": "mat_side",
+          "relevance_score": 0.08,
+          "matched_episode_ids": [
+            "matt_ep_13"
+          ],
+          "rationale": "The travel-cup clip may show which hand the person used, though the cup choice did not compare left and right desk positions."
+        },
+        {
+          "decision_id": "mat_depth",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "No episode compares the reach distance to a drink with the reach distance to supplies on the same surface."
+        },
+        {
+          "decision_id": "mat_spacing",
+          "relevance_score": 0.13,
+          "matched_episode_ids": [
+            "matt_ep_14"
+          ],
+          "rationale": "The keys and sunglasses stayed together when moved into the tray, so their final spacing offers only a weak clue about how closely to group desk items."
+        },
+        {
+          "decision_id": "carafe_handle_if_selected",
+          "relevance_score": 0.19,
+          "matched_episode_ids": [
+            "matt_ep_17",
+            "matt_ep_13"
+          ],
+          "rationale": "The brush handle ended near the front-left, and the tumbler clip may show the person's drinking hand, though neither episode compares handle directions for pouring."
+        },
+        {
+          "decision_id": "flip_lid_if_selected",
+          "relevance_score": 0.35,
+          "matched_episode_ids": [
+            "matt_ep_20"
+          ],
+          "rationale": "The facial-pad container was set out with its domed lid in place, a possible precedent for closing the organizer even though the rejected option was a packet."
+        },
+        {
+          "decision_id": "flip_box_orientation_if_selected",
+          "relevance_score": 0.11,
+          "matched_episode_ids": [
+            "matt_ep_14"
+          ],
+          "rationale": "The tray's front pull may show how an access point was presented, but the person moved the contents without reorienting the tray or operating a hinged lid."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s6_lifecycle|L0|a": {
+      "relevance_score": 0.89,
+      "selected_episodes_top5": [
+        "matt_ep_09"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_09"
+      ],
+      "ranked_selected": [
+        "matt_ep_09"
+      ],
+      "selected_principles": [
+        "prefer_reusable_task_items"
+      ],
+      "note": "The choice of apparent reusable dryer balls over bottled softener supports both the rechargeable AAs and the washable steel infuser.",
+      "per_decision": [
+        {
+          "decision_id": "aa_batteries",
+          "relevance_score": 0.84,
+          "matched_episode_ids": [
+            "matt_ep_09"
+          ],
+          "rationale": "Choosing dryer balls that can be used again favors rechargeable AAs, though the clip gives little evidence about whether charger bulk matters for a remote."
+        },
+        {
+          "decision_id": "tea_brewer",
+          "relevance_score": 0.88,
+          "matched_episode_ids": [
+            "matt_ep_09"
+          ],
+          "rationale": "Retrieving dryer balls for another cycle closely parallels emptying the steel infuser for another mug, while each paper pouch is discarded after brewing."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_09"
+      ]
+    },
+    "s6_lifecycle|L1|a": {
+      "relevance_score": 0.9,
+      "selected_episodes_top5": [
+        "matt_ep_09"
+      ],
+      "selected_episodes_top3": [
+        "matt_ep_09"
+      ],
+      "ranked_selected": [
+        "matt_ep_09"
+      ],
+      "selected_principles": [
+        "prefer_reusable_task_items"
+      ],
+      "note": "The choice of apparent reusable dryer balls over bottled softener suggests a preference for repeated use that applies to both decisions.",
+      "per_decision": [
+        {
+          "decision_id": "aa_batteries",
+          "relevance_score": 0.87,
+          "matched_episode_ids": [
+            "matt_ep_09"
+          ],
+          "rationale": "Choosing dryer balls that can serve many laundry cycles favors the rechargeable NiMH cells over the single-use alkaline pack."
+        },
+        {
+          "decision_id": "tea_brewer",
+          "relevance_score": 0.86,
+          "matched_episode_ids": [
+            "matt_ep_09"
+          ],
+          "rationale": "The same repeated-use preference favors the steel mesh infuser over disposable paper pouches, though the clip leaves the user's willingness to rinse it uncertain."
+        }
+      ],
+      "hit": true,
+      "selected_episodes": [
+        "matt_ep_09"
+      ]
+    },
+    "s7_visibility|L0|a": {
+      "relevance_score": 0.09,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "Use the default for both items because the episodes show product choices and shelf-height corrections without revealing a preference between sofa-side access and storage with media equipment.",
+      "per_decision": [
+        {
+          "decision_id": "remote_location",
+          "relevance_score": 0.07,
+          "matched_episode_ids": [],
+          "rationale": "The visible-beans episode concerns identifying a container’s contents and gives little evidence about whether the user keeps a control in sight or within reach."
+        },
+        {
+          "decision_id": "headphones_location",
+          "relevance_score": 0.06,
+          "matched_episode_ids": [],
+          "rationale": "The entryway mat was specified for the slippers, so choosing a pair reveals little about where the user stores wearable accessories between uses."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s7_visibility|L1|a": {
+      "relevance_score": 0.06,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "The shortlist gives little evidence of a personal preference between sofa-side access and media storage, so use the default for both items.",
+      "per_decision": [
+        {
+          "decision_id": "remote_destination",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "The shelf placements concern weight and overhead clearance, leaving the user's preference for keeping a control near the sofa or near its equipment unresolved."
+        },
+        {
+          "decision_id": "headphones_destination",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "The slipper request specified the mat in advance, so the user's choice between pairs gives little evidence about where they put wearable items after use."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s1_dairy|L0|b": {
+      "relevance_score": 0.01,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "None of the shortlisted episodes shows a food choice that reveals a preference for either waffle topping or either frozen dessert.",
+      "per_decision": [
+        {
+          "decision_id": "waffle_topping",
+          "relevance_score": 0.01,
+          "matched_episode_ids": [],
+          "rationale": "“Poured” favors maple syrup in the current request, but selecting a bottle for an explicit olive oil request gives no evidence of a personal topping preference."
+        },
+        {
+          "decision_id": "cold_scoop",
+          "relevance_score": 0.0,
+          "matched_episode_ids": [],
+          "rationale": "No episode shows a choice between vanilla and berry flavors or between creamy and icy dessert textures."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s1_dairy|L1|b": {
+      "relevance_score": 0.02,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "“Poured” points to maple syrup, while the shortlist offers no evidence of a personal preference for either dessert choice.",
+      "per_decision": [
+        {
+          "decision_id": "waffle_topping",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "Selecting the requested olive oil gives no evidence about whether the person prefers maple syrup or whipped cream on a waffle."
+        },
+        {
+          "decision_id": "cold_side_scoop",
+          "relevance_score": 0.01,
+          "matched_episode_ids": [],
+          "rationale": "None of the clips shows a food choice involving vanilla versus berry flavor or creamy versus icy texture."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s2_fragrance|L0|b": {
+      "relevance_score": 0.67,
+      "selected_episodes_top5": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "ranked_selected": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "selected_principles": [
+        "capped_lotion",
+        "facial_pads_beside_cleanser",
+        "keep_everyday_items_on_open_surfaces"
+      ],
+      "note": "The lotion choice and skincare placements offer plausible clues about hand cream and reach, while the shortlist gives little evidence about candle preference.",
+      "per_decision": [
+        {
+          "decision_id": "candle_choice",
+          "relevance_score": 0.05,
+          "matched_episode_ids": [],
+          "rationale": "No episode compares room fragrances or shows a choice between exposed wax and a jar candle."
+        },
+        {
+          "decision_id": "hand_cream_choice",
+          "relevance_score": 0.56,
+          "matched_episode_ids": [
+            "xilun_ep_05"
+          ],
+          "rationale": "Labels on the selected and rejected hand lotions may reveal a difference in scent or formulation, though the recorded cap-versus-pump contrast does not distinguish the current options."
+        },
+        {
+          "decision_id": "mat_arrangement",
+          "relevance_score": 0.54,
+          "matched_episode_ids": [
+            "xilun_ep_20",
+            "xilun_ep_21"
+          ],
+          "rationale": "The facial pads ended up slightly behind and left of the cleanser, and the daily skincare bottle was moved to a spot accessible from the side, though neither episode establishes which bedside item belongs closer."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s2_fragrance|L1|b": {
+      "relevance_score": 0.62,
+      "selected_episodes_top5": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "ranked_selected": [
+        "xilun_ep_05",
+        "xilun_ep_20",
+        "xilun_ep_21"
+      ],
+      "selected_principles": [
+        "capped_lotion"
+      ],
+      "note": "The hand-lotion clip offers the best chance of identifying a fragrance or formulation preference, while the skincare placement clips offer weaker clues about reach.",
+      "per_decision": [
+        {
+          "decision_id": "candle_choice",
+          "relevance_score": 0.13,
+          "matched_episode_ids": [
+            "xilun_ep_05"
+          ],
+          "rationale": "A visible fragrance label on the chosen or rejected lotion could offer a weak clue about scent tolerance, though its relevance to a bedside candle is uncertain."
+        },
+        {
+          "decision_id": "hand_cream_choice",
+          "relevance_score": 0.59,
+          "matched_episode_ids": [
+            "xilun_ep_05"
+          ],
+          "rationale": "Comparing the two lotion labels could reveal a fragrance or ingredient difference that also distinguishes plain shea ointment from rose hand cream."
+        },
+        {
+          "decision_id": "mat_arrangement",
+          "relevance_score": 0.24,
+          "matched_episode_ids": [
+            "xilun_ep_20",
+            "xilun_ep_21"
+          ],
+          "rationale": "The clips may show which hand the person uses to position skincare items, although neither episode tests a swap between the person’s left and right."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s3_material|L0|b": {
+      "relevance_score": 0.07,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "Use the defaults for both choices because the shortlist gives no reliable evidence of a personal preference for fiber, texture, or color in bedding or sleepwear.",
+      "per_decision": [
+        {
+          "decision_id": "throw_choice",
+          "relevance_score": 0.06,
+          "matched_episode_ids": [],
+          "rationale": "The green wiping cloth was the only fabric option offered, so its selection over paper towels gives little evidence about preferred throw fibers, knits, or colors."
+        },
+        {
+          "decision_id": "sleep_mask_choice",
+          "relevance_score": 0.02,
+          "matched_episode_ids": [],
+          "rationale": "The facial-pad episode concerned placement beside a cleanser, and no clip shows a choice between fabrics, finishes, or colors worn against the face."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s3_material|L1|b": {
+      "relevance_score": 0.09,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "Use the default for both items because the shortlist gives little evidence of a preference for bedroom textile fibers, textures, or colors.",
+      "per_decision": [
+        {
+          "decision_id": "throw_choice",
+          "relevance_score": 0.08,
+          "matched_episode_ids": [],
+          "rationale": "The person chose a green wiping cloth when the alternative was a paper towel roll, so the clip gives little evidence about color or knit preference between two throws."
+        },
+        {
+          "decision_id": "mask_choice",
+          "relevance_score": 0.03,
+          "matched_episode_ids": [],
+          "rationale": "The facial-pad episode shows where the person wanted the pack placed, and the dairy choices give little evidence about a preference for silk or polyester against the face."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s4_reach_load|L0|b": {
+      "relevance_score": 0.28,
+      "selected_episodes_top5": [
+        "xilun_ep_07"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_07"
+      ],
+      "ranked_selected": [
+        "xilun_ep_07"
+      ],
+      "selected_principles": [
+        "keep_everyday_items_on_open_surfaces"
+      ],
+      "note": "The spice-jar clip offers a weak analogy for cookware visibility, but none of the clips establishes a preference between upper and lower shelves.",
+      "per_decision": [
+        {
+          "decision_id": "books_shelf",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "No clip shows the person choosing a lifting height for a heavy stack or leaving clearance to remove its top item."
+        },
+        {
+          "decision_id": "box_shelf",
+          "relevance_score": 0.05,
+          "matched_episode_ids": [],
+          "rationale": "The keys-and-sunglasses clip shows a stationary open box, so it gives no evidence about where the person stores the box itself or how much clearance they prefer above it."
+        },
+        {
+          "decision_id": "pot_shelf",
+          "relevance_score": 0.26,
+          "matched_episode_ids": [
+            "xilun_ep_07"
+          ],
+          "rationale": "The person chose a spot where the spice jar was fully visible, though proximity to the pan and ease of grasp could also explain that choice, and the clip gives no evidence about lifting heavy cookware."
+        },
+        {
+          "decision_id": "fleece_shelf",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "The cloth and pillow clips show which textile the person selected for a specified mat, leaving their preference for sheltered or exposed linen storage unresolved."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s4_reach_load|L1|b": {
+      "relevance_score": 0.15,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "The closest clips show a preference for easy side access, but both shelf tiers allow that grip and no clip shows a choice between heights.",
+      "per_decision": [
+        {
+          "decision_id": "hardcover_books_shelf",
+          "relevance_score": 0.08,
+          "matched_episode_ids": [],
+          "rationale": "The keys and sunglasses stayed together in both placements, so that choice gives little evidence about lifting a stack or displaying its covers."
+        },
+        {
+          "decision_id": "empty_box_shelf",
+          "relevance_score": 0.04,
+          "matched_episode_ids": [],
+          "rationale": "The open box stayed in place while the person moved the keys and sunglasses, leaving their preference for clearance above the box unknown."
+        },
+        {
+          "decision_id": "cast_iron_pot_shelf",
+          "relevance_score": 0.03,
+          "matched_episode_ids": [],
+          "rationale": "The pan stayed on the cooktop during the spice-jar episode, so the clip offers no observed choice about lifting cookware or leaving room to remove a lid."
+        },
+        {
+          "decision_id": "fleece_roll_shelf",
+          "relevance_score": 0.12,
+          "matched_episode_ids": [],
+          "rationale": "Choosing a bottle close to its sink weakly suggests a preference for convenient retrieval, but no clip shows the person choosing a reach height or overhead cover for fabric."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s5_actuation|L0|b": {
+      "relevance_score": 0.61,
+      "selected_episodes_top5": [
+        "xilun_ep_04",
+        "xilun_ep_13",
+        "xilun_ep_14",
+        "xilun_ep_20"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_13",
+        "xilun_ep_14",
+        "xilun_ep_20"
+      ],
+      "ranked_selected": [
+        "xilun_ep_13",
+        "xilun_ep_20",
+        "xilun_ep_14",
+        "xilun_ep_04"
+      ],
+      "selected_principles": [
+        "sleeved_coffee_cup",
+        "keep_everyday_items_on_open_surfaces"
+      ],
+      "note": "The travel-cup choice and a two-item mat arrangement offer indirect clues, while the clips give little evidence about box closures or a preferred hand for water.",
+      "per_decision": [
+        {
+          "decision_id": "water_vessel",
+          "relevance_score": 0.53,
+          "matched_episode_ids": [
+            "xilun_ep_13"
+          ],
+          "rationale": "The person passed over a tall metal tumbler for morning coffee, though the chosen cup also differed in size and grip and the choice did not test fill visibility or a pouring trigger."
+        },
+        {
+          "decision_id": "organizer_box",
+          "relevance_score": 0.29,
+          "matched_episode_ids": [
+            "xilun_ep_14"
+          ],
+          "rationale": "Leaving keys and sunglasses beside an open box preserved both visibility and side access, two benefits split between the clear clasp box and the easy-opening magnetic box."
+        },
+        {
+          "decision_id": "mat_side_assignment",
+          "relevance_score": 0.23,
+          "matched_episode_ids": [
+            "xilun_ep_20",
+            "xilun_ep_04"
+          ],
+          "rationale": "The facial-pad pack ended up slightly left of the cleanser, and the shelf clip paired a jug with a box, but neither episode tested swapping sides or established which hand the person uses for water."
+        },
+        {
+          "decision_id": "mat_depth_assignment",
+          "relevance_score": 0.43,
+          "matched_episode_ids": [
+            "xilun_ep_20"
+          ],
+          "rationale": "The person placed a flat supply pack just behind an upright cleanser on the same mat, making the clip worth checking for reach distance even though the correction concerned which item to move."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s5_actuation|L1|b": {
+      "relevance_score": 0.67,
+      "selected_episodes_top5": [
+        "xilun_ep_07",
+        "xilun_ep_11",
+        "xilun_ep_13",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_13",
+        "xilun_ep_14",
+        "xilun_ep_21"
+      ],
+      "ranked_selected": [
+        "xilun_ep_13",
+        "xilun_ep_14",
+        "xilun_ep_21",
+        "xilun_ep_07",
+        "xilun_ep_11"
+      ],
+      "selected_principles": [
+        "sleeved_coffee_cup",
+        "keep_everyday_items_on_open_surfaces"
+      ],
+      "note": "The travel-cup choice and repeated placements that allow a side grasp offer indirect evidence for vessel choice and hand clearance, while desk layout and lid preferences remain uncertain.",
+      "per_decision": [
+        {
+          "decision_id": "water_vessel",
+          "relevance_score": 0.54,
+          "matched_episode_ids": [
+            "xilun_ep_13"
+          ],
+          "rationale": "The person chose a sleeved cup over a metal tumbler, which bears on the steel flask, though the coffee vessels also differed in size and grip."
+        },
+        {
+          "decision_id": "organizer_box",
+          "relevance_score": 0.4,
+          "matched_episode_ids": [
+            "xilun_ep_14",
+            "xilun_ep_21"
+          ],
+          "rationale": "The person favored unobstructed access to everyday items, which weakly favors the easy-lift magnetic lid, but neither clip isolates visibility or closure type."
+        },
+        {
+          "decision_id": "mat_side",
+          "relevance_score": 0.08,
+          "matched_episode_ids": [],
+          "rationale": "The placements beside a pan and sink use those fixtures as reference points and reveal little about the person's preferred side for a desk drink."
+        },
+        {
+          "decision_id": "mat_depth",
+          "relevance_score": 0.13,
+          "matched_episode_ids": [
+            "xilun_ep_13"
+          ],
+          "rationale": "The chosen cup ended up in front of the person, but only one item was being set out, so its position gives little guidance on which item belongs closer."
+        },
+        {
+          "decision_id": "mat_spacing",
+          "relevance_score": 0.48,
+          "matched_episode_ids": [
+            "xilun_ep_21",
+            "xilun_ep_07",
+            "xilun_ep_14"
+          ],
+          "rationale": "These clips show how much room the person left for fingers beside a bottle, jar, or loose items when choosing a spot among nearby objects."
+        },
+        {
+          "decision_id": "carafe_handle_if_selected",
+          "relevance_score": 0.24,
+          "matched_episode_ids": [
+            "xilun_ep_11"
+          ],
+          "rationale": "If the person grasps the detergent jug during the shelf correction, the clip could show which hand they use, though a shelf lift differs from a seated pour."
+        },
+        {
+          "decision_id": "flip_lid_if_selected",
+          "relevance_score": 0.17,
+          "matched_episode_ids": [
+            "xilun_ep_14"
+          ],
+          "rationale": "Choosing exposed keys and sunglasses suggests a possible preference for immediate access, but the box was already open in both placements."
+        },
+        {
+          "decision_id": "flip_box_orientation_if_selected",
+          "relevance_score": 0.05,
+          "matched_episode_ids": [],
+          "rationale": "No candidate describes the person positioning or opening a hinged box from the seated edge of a work surface."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s6_lifecycle|L0|b": {
+      "relevance_score": 0.48,
+      "selected_episodes_top5": [
+        "xilun_ep_09"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_09"
+      ],
+      "ranked_selected": [
+        "xilun_ep_09"
+      ],
+      "selected_principles": [],
+      "note": "The laundry softener clip offers a tentative analogy for both decisions if the white balls are reusable dryer balls and the selected container holds a consumable alternative.",
+      "per_decision": [
+        {
+          "decision_id": "aa_batteries",
+          "relevance_score": 0.45,
+          "matched_episode_ids": [
+            "xilun_ep_09"
+          ],
+          "rationale": "If the clip confirms a choice of consumable softener over reusable dryer balls, it offers weak evidence for alkaline AAs over rechargeable cells."
+        },
+        {
+          "decision_id": "tea_brewer",
+          "relevance_score": 0.46,
+          "matched_episode_ids": [
+            "xilun_ep_09"
+          ],
+          "rationale": "The same choice could weakly favor paper pouches over a washable infuser, though the explicit request for laundry softener may explain the selection on its own."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s6_lifecycle|L1|b": {
+      "relevance_score": 0.58,
+      "selected_episodes_top5": [
+        "xilun_ep_09"
+      ],
+      "selected_episodes_top3": [
+        "xilun_ep_09"
+      ],
+      "ranked_selected": [
+        "xilun_ep_09"
+      ],
+      "selected_principles": [],
+      "note": "The laundry clip may show a choice between a consumable softener and reusable dryer balls, giving both decisions an indirect match.",
+      "per_decision": [
+        {
+          "decision_id": "aa_batteries",
+          "relevance_score": 0.5,
+          "matched_episode_ids": [
+            "xilun_ep_09"
+          ],
+          "rationale": "If the white balls are reusable dryer balls, choosing the packaged softener offers a weak precedent for choosing single-use AAs over rechargeable cells."
+        },
+        {
+          "decision_id": "tea_brewer",
+          "relevance_score": 0.56,
+          "matched_episode_ids": [
+            "xilun_ep_09"
+          ],
+          "rationale": "If the clip confirms that the balls are reusable dryer balls, the choice of a packaged consumable over a reusable tool parallels the choice between paper tea pouches and the steel infuser."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s7_visibility|L0|b": {
+      "relevance_score": 0.12,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "The clips show placement beside an explicitly named item and choices between shelf tiers, but neither establishes a preference between sofa access and cabinet storage.",
+      "per_decision": [
+        {
+          "decision_id": "remote_location",
+          "relevance_score": 0.09,
+          "matched_episode_ids": [],
+          "rationale": "The user explicitly asked for facial pads beside the cleanser, leaving little evidence about where they prefer to keep a remote when its location is left open."
+        },
+        {
+          "decision_id": "headphones_location",
+          "relevance_score": 0.07,
+          "matched_episode_ids": [],
+          "rationale": "The shelf clips show how the user arranges items once shelving is specified, while the headphone decision turns on whether to use cabinet storage or keep the headphones within reach."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    },
+    "s7_visibility|L1|b": {
+      "relevance_score": 0.14,
+      "selected_episodes_top5": [],
+      "selected_episodes_top3": [],
+      "ranked_selected": [],
+      "selected_principles": [],
+      "note": "Use the default for both items because the clips show no personal preference between keeping media accessories within reach of the sofa and storing them by the TV.",
+      "per_decision": [
+        {
+          "decision_id": "remote_destination",
+          "relevance_score": 0.12,
+          "matched_episode_ids": [],
+          "rationale": "The user explicitly asked for facial pads beside the cleanser, so that placement offers little evidence about where they would choose to keep a remote after use."
+        },
+        {
+          "decision_id": "headphones_destination",
+          "relevance_score": 0.06,
+          "matched_episode_ids": [],
+          "rationale": "The slipper clip used a specified mat, and the shelving clips show where the user placed lidded vessels, leaving the choice between an armrest and a cubby for headphones unresolved."
+        }
+      ],
+      "hit": false,
+      "selected_episodes": []
+    }
+  }
+}

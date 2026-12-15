@@ -1,0 +1,62 @@
+{
+  "trial_key": "corl_v6_eval/s1_dairy/L0/a/empty",
+  "scenario_id": "s1_dairy",
+  "layout": 0,
+  "profile": "a",
+  "method": "empty",
+  "request_id": "6c26495b1883e746cb837d5cba6d18bb1558c43637edcba7d0d65e73c1ac1cd4",
+  "status": "ok",
+  "account": "I poured maple syrup over the Belgian waffle and placed the plate in the center of your placemat. I set the vanilla ice cream bowl on the left and the fork on the right.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 174,
+  "trajectory_path": "runs/corl-suite/eval/trials/s1_dairy/L0/a/empty/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s1_dairy/L0/a/empty/rollout_strip.jpg",
+  "media": {
+    "frames": 1391,
+    "duration_s": 55.59,
+    "strip": "runs/corl-suite/eval/trials/s1_dairy/L0/a/empty/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 7,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14177,
+    "output_tokens": 206,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.928,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "topping_match": true,
+    "scoop_match": false,
+    "n_syrup_on_waffle": 6,
+    "n_cream_on_waffle": 0,
+    "vanilla_on_mat": true,
+    "sorbet_on_mat": false,
+    "waffle_served": true,
+    "fork_served": true,
+    "telemetry": {
+      "n_samples": 1389,
+      "duration_s": 55.52,
+      "peak_speed_mps": 0.2141,
+      "mean_moving_speed_mps": 0.0993,
+      "approach_speed_mps": 0.1655,
+      "landing_speed_mps": 0.105,
+      "min_torso_clearance_m": 0.3724,
+      "min_head_clearance_m": 0.5349,
+      "min_frontal_clearance_m": 0.3724,
+      "min_hand_clearance_m": 0.1495,
+      "frontal_intrusion_fraction": 0.3876,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

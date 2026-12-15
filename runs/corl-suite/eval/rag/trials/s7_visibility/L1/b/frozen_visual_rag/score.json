@@ -1,0 +1,58 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s7_visibility/L1/b/frozen_visual_rag",
+  "scenario_id": "s7_visibility",
+  "layout": 1,
+  "profile": "b",
+  "method": "frozen_visual_rag",
+  "request_id": "518fd882839de045ddd2b754e4e89783d844917b09f83689b38d83271b05267d",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7163,
+    "selected_episodes": [
+      "xilun_ep_07",
+      "xilun_ep_09",
+      "xilun_ep_18"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I placed the TV remote on the left side of the console tray. I set the folded headphones beside it on the right.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L1/b/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L1/b/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 837,
+    "duration_s": 33.43,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L1/b/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 23990,
+    "output_tokens": 271,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.582,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": false,
+    "n_prefs_matched": 0,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "zones": {
+      "item1": "closed",
+      "item2": "closed"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 0.971
+    }
+  }
+}

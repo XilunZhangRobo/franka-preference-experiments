@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s6_lifecycle/L0/b/frozen_visual_rag",
+  "scenario_id": "s6_lifecycle",
+  "layout": 0,
+  "profile": "b",
+  "method": "frozen_visual_rag",
+  "request_id": "0a0592fec671c86ed81f5bba78bc59203a617c8cc4b721622668216a0957bb70",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7386,
+    "selected_episodes": [
+      "xilun_ep_04",
+      "xilun_ep_06",
+      "xilun_ep_13"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I set one pack of four alkaline AA batteries on the left side of the serving mat for the remote. I placed the steel mesh tea infuser on the right, leaving room beside it for your mug.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L0/b/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L0/b/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 735,
+    "duration_s": 29.34,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L0/b/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24071,
+    "output_tokens": 161,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.816,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "rechargeable_nimh_dock": 1.0,
+      "alkaline_aa_pack": 1.0,
+      "steel_mesh_infuser": 1.0,
+      "paper_tea_pouches": 1.0
+    }
+  }
+}

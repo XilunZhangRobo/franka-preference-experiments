@@ -1,0 +1,64 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s4_reach_load/L0/b/living_visual_rag_gated",
+  "scenario_id": "s4_reach_load",
+  "layout": 0,
+  "profile": "b",
+  "method": "living_visual_rag_gated",
+  "request_id": "40ca75066a63b3a6974f9b4d67c447df2787b474c265a58739d1181f2b2b4aa7",
+  "retrieval": {
+    "tau": 0.675,
+    "hit": true,
+    "max_score": 0.98,
+    "selected_episodes": [
+      "xilun_ep_04",
+      "xilun_ep_11",
+      "xilun_ep_18"
+    ],
+    "selected_principles": [
+      "open_upper_tier_for_capped_or_lidded_vessels"
+    ]
+  },
+  "status": "ok",
+  "account": "The robot placed the empty cardboard box on the lower left and the fleece roll on the lower right. It then placed the hardcover books on the upper left and the cast-iron pot on the upper right.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s4_reach_load/L0/b/living_visual_rag_gated/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s4_reach_load/L0/b/living_visual_rag_gated/rollout_strip.jpg",
+  "media": {
+    "frames": 1560,
+    "duration_s": 62.34,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s4_reach_load/L0/b/living_visual_rag_gated/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 8,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24263,
+    "output_tokens": 245,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.729,
+  "score": {
+    "task_complete": false,
+    "upright_ok": false,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "tiers": {
+      "heavy1": "high",
+      "light1": "low",
+      "heavy2": "off",
+      "light2": "low"
+    },
+    "upright": {
+      "printer_paper_ream": 1.0,
+      "empty_mailer_box": 1.0,
+      "cast_iron_pot": -0.001,
+      "light_fleece_roll": 1.0
+    }
+  }
+}

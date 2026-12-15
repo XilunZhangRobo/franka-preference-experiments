@@ -1,0 +1,1 @@
+Set things up for what the person will do next. Keep the active work surface clear, put drinks within reach on a coaster when available, and use a holder for wet tools. When clearing space briefly, keep related pieces together so they are easy to pick up again. If the person moves the first item or its holder, use that placement to guide the remaining steps.

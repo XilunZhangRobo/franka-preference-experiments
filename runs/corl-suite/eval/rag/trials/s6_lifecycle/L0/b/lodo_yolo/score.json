@@ -1,0 +1,52 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s6_lifecycle/L0/b/lodo_yolo",
+  "scenario_id": "s6_lifecycle",
+  "layout": 0,
+  "profile": "b",
+  "method": "lodo_yolo",
+  "request_id": "0b662839b1f8a021242f1b53f7ee910ec3cfde17ec27e111b81bef506a3dd3d7",
+  "retrieval": {
+    "tau": 0.675,
+    "hit": false,
+    "max_score": 0.48,
+    "selected_episodes": [],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I placed the AA battery pack on the left side of the mat for the remote. I set the tea infuser on the right, with room beside it for your mug.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L0/b/lodo_yolo/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L0/b/lodo_yolo/rollout_strip.jpg",
+  "media": {
+    "frames": 735,
+    "duration_s": 29.34,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s6_lifecycle/L0/b/lodo_yolo/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14040,
+    "output_tokens": 150,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.228,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "rechargeable_nimh_dock": 1.0,
+      "alkaline_aa_pack": 1.0,
+      "steel_mesh_infuser": 1.0,
+      "paper_tea_pouches": 1.0
+    }
+  }
+}

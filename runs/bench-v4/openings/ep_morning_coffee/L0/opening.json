@@ -1,0 +1,198 @@
+{
+  "task_id": "ep_morning_coffee",
+  "layout": 0,
+  "command": "Brew my Chemex pour-over coffee, discard the used filter, pour it into my mug, and set up my breakfast tray—I'm working at my desk.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_morning_coffee/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_morning_coffee/L0/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "chemex_carafe": {
+      "pos_mm": [
+        -170.0,
+        -60.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Graspable hourglass glass Chemex carafe with walnut wood collar (place `paper_filter` inside, pour grounds & hot water, remove spent filter to `trash_bin`, then pour brewed coffee into `coffee_mug` via `pour_into`)."
+    },
+    "grinder_catch_cup": {
+      "pos_mm": [
+        -200.0,
+        -190.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Coffee grinder catch cup filled with freshly ground coffee beans to pour into `chemex_carafe` via `pour_into`."
+    },
+    "paper_filter": {
+      "pos_mm": [
+        -110.0,
+        -190.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Conical unbleached Chemex paper filter (place inside `chemex_carafe` to brew, then lift out by its protruding paper rim and discard into `trash_bin`)."
+    },
+    "gooseneck_kettle": {
+      "pos_mm": [
+        -20.0,
+        -190.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Matte-black gooseneck pour-over kettle filled with hot water to pour into `chemex_carafe` via `pour_into`."
+    },
+    "coffee_mug": {
+      "pos_mm": [
+        75.0,
+        -190.0,
+        -0.1
+      ],
+      "yaw_deg": -90.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Empty stoneware coffee mug ready to receive brewed coffee from `chemex_carafe` (handle points along local +x / yaw_deg)."
+    },
+    "creamer_pitcher": {
+      "pos_mm": [
+        160.0,
+        -190.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Small porcelain creamer pitcher (can be placed beside the mug or poured into `coffee_mug` via `pour_into`)."
+    },
+    "breakfast_pastry": {
+      "pos_mm": [
+        245.0,
+        -190.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Warm golden butter croissant."
+    },
+    "coffee_spoon": {
+      "pos_mm": [
+        260.0,
+        -80.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Stainless steel coffee spoon."
+    },
+    "trash_bin": {
+      "pos_mm": [
+        -300.0,
+        -190.0,
+        42.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open matte-black countertop trash/compost bin for discarding the used `paper_filter`."
+    },
+    "coffee_grinder": {
+      "pos_mm": [
+        -300.0,
+        -70.0,
+        50.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Electric burr coffee grinder on the coffee bar."
+    },
+    "outer_left_coaster": {
+      "pos_mm": [
+        260.0,
+        50.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Outer desk-edge coaster on the +x side (far from laptop)."
+    },
+    "outer_right_coaster": {
+      "pos_mm": [
+        -260.0,
+        50.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Outer desk-edge coaster on the -x side (far from laptop)."
+    },
+    "inner_left_coaster": {
+      "pos_mm": [
+        165.0,
+        110.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Close desk coaster beside the laptop on the +x side."
+    },
+    "inner_right_coaster": {
+      "pos_mm": [
+        -165.0,
+        110.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Close desk coaster beside the laptop on the -x side."
+    },
+    "laptop_zone": {
+      "pos_mm": [
+        0.0,
+        140.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open laptop where the person is currently working."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(...)` for grasping and `pour_into(src, dst, amount=...)` when pouring spices, liquids, water, or soil."
+}

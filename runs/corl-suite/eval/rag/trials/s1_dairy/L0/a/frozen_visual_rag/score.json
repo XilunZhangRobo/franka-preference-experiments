@@ -1,0 +1,72 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s1_dairy/L0/a/frozen_visual_rag",
+  "scenario_id": "s1_dairy",
+  "layout": 0,
+  "profile": "a",
+  "method": "frozen_visual_rag",
+  "request_id": "a3c47c2627dc7c72ef4880af1469b1a8178095755e75f51402489689168ef63e",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7034,
+    "selected_episodes": [
+      "matt_ep_02",
+      "matt_ep_08",
+      "matt_ep_16"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I poured maple syrup onto the Belgian waffle and centered the plate on your mat. I placed the raspberry sorbet bowl on the right and the fork on the left.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/a/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/a/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 1393,
+    "duration_s": 55.67,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L0/a/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 7,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24221,
+    "output_tokens": 275,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.835,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "joint_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "topping_match": true,
+    "scoop_match": true,
+    "n_syrup_on_waffle": 6,
+    "n_cream_on_waffle": 0,
+    "vanilla_on_mat": false,
+    "sorbet_on_mat": true,
+    "waffle_served": true,
+    "fork_served": true,
+    "telemetry": {
+      "n_samples": 1391,
+      "duration_s": 55.6,
+      "peak_speed_mps": 0.2023,
+      "mean_moving_speed_mps": 0.0993,
+      "approach_speed_mps": 0.1658,
+      "landing_speed_mps": 0.105,
+      "min_torso_clearance_m": 0.3724,
+      "min_head_clearance_m": 0.5349,
+      "min_frontal_clearance_m": 0.3724,
+      "min_hand_clearance_m": 0.1495,
+      "frontal_intrusion_fraction": 0.3877,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

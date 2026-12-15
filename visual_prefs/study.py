@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 from contextlib import contextmanager
 from dataclasses import asdict, replace
+from functools import partial
 from hashlib import sha256
 from importlib import metadata
 from pathlib import Path
@@ -128,6 +129,7 @@ def render(
     renderer=CLASSIC,
     samples=DEFAULT_SAMPLES,
     device="CPU",
+    motion_player=None,
 ):
     folder.mkdir()
     width, height = size
@@ -137,11 +139,11 @@ def render(
     playback = Playback(scene, fps)
     events, trace, frames = [], [], []
     state_hash = StateDigest()
-    steps = (
-        playback.play(case, choice, correct=teach, visible=visible, utterance=utterance)
-        if choice is not None
-        else playback.pause(0.01)
-    )
+    if choice is None:
+        steps = playback.pause(0.01)
+    else:
+        play = playback.play if motion_player is None else partial(motion_player, playback)
+        steps = play(case, choice, correct=teach, visible=visible, utterance=utterance)
     settings = RenderSettings(camera, size, samples, device)
     with frame_reader(renderer, scene, playback, settings) as read_rgb:
         writer = None

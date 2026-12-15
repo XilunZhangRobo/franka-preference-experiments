@@ -1,0 +1,1 @@
+Give them space when serving. Set the bowl on the far half of their mat and place the spoon on their right. For chicken noodle soup, add the sauce and garnish, and clear the small prep bowls into the black tray.

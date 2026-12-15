@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s7_visibility/L1/a/structured",
+  "scenario_id": "s7_visibility",
+  "layout": 1,
+  "profile": "a",
+  "method": "structured",
+  "request_id": "a26539fd0694a34204471d052346f42abfbf81e8c9cdaba281e3c943ed4cc036",
+  "status": "ok",
+  "account": "I set the TV remote and folded headphones side by side on the sofa armrest within reach. I withdrew the gripper after each placement so the person had room to finish putting them away.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 208,
+  "trajectory_path": "runs/corl-suite/eval/trials/s7_visibility/L1/a/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s7_visibility/L1/a/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 1187,
+    "duration_s": 47.41,
+    "strip": "runs/corl-suite/eval/trials/s7_visibility/L1/a/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 6,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14135,
+    "output_tokens": 301,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.13,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": false,
+    "n_prefs_matched": 0,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "zones": {
+      "item1": "open",
+      "item2": "open"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 0.987
+    }
+  }
+}

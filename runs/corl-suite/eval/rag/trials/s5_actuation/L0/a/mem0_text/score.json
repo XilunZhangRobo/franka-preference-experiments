@@ -1,0 +1,54 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s5_actuation/L0/a/mem0_text",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "a",
+  "method": "mem0_text",
+  "request_id": "ad90013786c551764d2430d9b09dbf7e80280e90db8ae6ffd306ec18a34f3273",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.89,
+    "selected_episodes": [],
+    "selected_principles": [
+      "prefer_projecting_dispenser_for_set_out"
+    ]
+  },
+  "status": "ok",
+  "account": "I placed the trigger carafe on the right side of your desk mat. I placed the walnut organizer box on the left, 290 mm from the carafe.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/a/mem0_text/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/a/mem0_text/rollout_strip.jpg",
+  "media": {
+    "frames": 825,
+    "duration_s": 32.95,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/a/mem0_text/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14177,
+    "output_tokens": 208,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.878,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

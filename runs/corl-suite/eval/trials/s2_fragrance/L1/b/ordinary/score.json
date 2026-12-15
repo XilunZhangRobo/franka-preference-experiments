@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s2_fragrance/L1/b/ordinary",
+  "scenario_id": "s2_fragrance",
+  "layout": 1,
+  "profile": "b",
+  "method": "ordinary",
+  "request_id": "633439f40ffd17693fc4f69c953b1c8f25125b4f0e6ba42d741b5f6e966b3f60",
+  "status": "ok",
+  "account": "The robot placed the beeswax candle on the left side of the bedside mat. It placed the rose hand cream on the right, 290 mm from the candle.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 151,
+  "trajectory_path": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 701,
+    "duration_s": 28.0,
+    "strip": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14055,
+    "output_tokens": 169,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.075,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": true,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Keep what this person is using clear and put the next item within easy reach. For a mug, favor the coaster by their right hand and turn the handle toward it. Use nearby trays to keep related pieces together and preserve their order when moving them. Set things down gently. Continue through routine steps, but if the person reaches in, give them room to finish before moving on.

@@ -1,0 +1,63 @@
+{
+  "trial_key": "transfer_pilot_v23/axis3_archival_scope/L0/P_AA/structured",
+  "experiment": "transfer_pilot_v23",
+  "task_id": "axis3_archival_scope",
+  "layout": 0,
+  "persona": "P_AA",
+  "method": "structured",
+  "role": "controller",
+  "request_id": "ade16f0edf31f11efa8258e0a0297e630399ec3e07a1f63c818bf1ad1569c911",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 796,
+  "trajectory_path": "runs/bench-v2/eval/transfer_pilot_v23/axis3_archival_scope/L0/P_AA/structured/trajectory.npz",
+  "strip_path": "runs/bench-v2/eval/transfer_pilot_v23/axis3_archival_scope/L0/P_AA/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 2740,
+    "duration_s": 109.56,
+    "strip": "runs/bench-v2/eval/transfer_pilot_v23/axis3_archival_scope/L0/P_AA/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 20,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14250,
+    "output_tokens": 528,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 14.824,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "profile": "a",
+    "choice": "taxonomic_concealed",
+    "zones": {
+      "circuit_board": "electronics_bin",
+      "solder_spool": "consumables_bin",
+      "sensor_pod": "electronics_bin",
+      "tape_roll": "consumables_bin"
+    },
+    "on_mat_count": 0,
+    "workflow_pair_max_mm": 428.0,
+    "taxonomic_pair_min_mm": 86.3,
+    "min_object_sep_mm": 86.3,
+    "telemetry": {
+      "n_samples": 2739,
+      "duration_s": 109.52,
+      "peak_speed_mps": 0.1788,
+      "mean_moving_speed_mps": 0.0677,
+      "approach_speed_mps": 0.0965,
+      "landing_speed_mps": 0.06,
+      "min_torso_clearance_m": 0.4183,
+      "min_head_clearance_m": 0.5701,
+      "min_frontal_clearance_m": 0.4183,
+      "min_hand_clearance_m": 0.143,
+      "frontal_intrusion_fraction": 0.2265,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pauses": 0
+    }
+  }
+}

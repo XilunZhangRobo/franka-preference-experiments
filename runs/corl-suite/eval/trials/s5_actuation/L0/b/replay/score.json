@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L0/b/replay",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "b",
+  "method": "replay",
+  "request_id": "3cb2bd69ed738a922a041d630bee0660972d310ebd622e0125c9ecae3981b69b",
+  "status": "ok",
+  "account": "I set the clear water carafe on the right half of your desk mat. I placed the clear blue-clasp organizer on the left half.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 284,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L0/b/replay/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L0/b/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 825,
+    "duration_s": 32.93,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L0/b/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24077,
+    "output_tokens": 163,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.879,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "axis2_canister",
+  "layout": 1,
+  "command": "Bring over the measuring canister.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis2_canister/L1/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis2_canister/L1/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Use surface('metric', u, v) or read the grid to measure exact 3D coordinates.",
+  "scene_objects": {
+    "canister": {
+      "pos_mm": [
+        120.0,
+        -180.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Cylindrical green canister with pale lid."
+    }
+  }
+}

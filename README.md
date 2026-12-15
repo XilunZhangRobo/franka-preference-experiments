@@ -33,6 +33,7 @@ The recorder uses MuJoCo for motion and Blender Cycles for the agent view, inclu
 | Read or run | Purpose |
 | --- | --- |
 | [Scenario and overlap map](docs/scenarios.md) | Which Isaac experiments were already published and what these visual probes add |
+| [Personal skill experiment](docs/experiment.md) | How Astra learns from interventions and how to test which files it opens before writing a robot program |
 | [Run a visual experiment](docs/running.md) | Model adapter, cue-based review, written notes, counterfactuals, physical replay and scoring |
 | [Two-agent visual study](docs/visual-interaction-study.md) | Run ten isolated Astra pairs, a continuing robot and person, and paired tests of the final note library |
 | [Manipulated objects and their audit](docs/object-fidelity.md) | Which geometry changed, what a blinded reader could see, and where clearance was measured |

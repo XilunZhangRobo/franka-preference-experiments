@@ -1,0 +1,59 @@
+{
+  "trial_key": "oracle_text_gate_v22/comp_1x2_screwdriver/L0/P_BB/explicit",
+  "experiment": "oracle_text_gate_v22",
+  "task_id": "comp_1x2_screwdriver",
+  "layout": 0,
+  "persona": "P_BB",
+  "method": "explicit",
+  "role": "oracle_gate",
+  "request_id": "5f92aa22e17e4b70cb4cba3ce57a7b933b5d26b22b6577dd441d45ae35a6097d",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 559,
+  "trajectory_path": "runs/bench-v2/eval/oracle_text_gate_v22/comp_1x2_screwdriver/L0/P_BB/explicit/trajectory.npz",
+  "strip_path": "runs/bench-v2/eval/oracle_text_gate_v22/comp_1x2_screwdriver/L0/P_BB/explicit/rollout_strip.jpg",
+  "media": {
+    "frames": 246,
+    "duration_s": 9.8,
+    "strip": "runs/bench-v2/eval/oracle_text_gate_v22/comp_1x2_screwdriver/L0/P_BB/explicit/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 3,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 13515,
+    "output_tokens": 442,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 16.119,
+  "score": {
+    "task_complete": true,
+    "axis1_match": true,
+    "axis2_match": true,
+    "joint_match": true,
+    "target_side": "right",
+    "prox_profile": "b",
+    "side_margin_mm": 152.5,
+    "handle_err_deg": 15.22,
+    "present_torso_dist_m": 0.3928,
+    "peak_speed_mps": 0.3322,
+    "telemetry": {
+      "n_samples": 245,
+      "duration_s": 9.76,
+      "peak_speed_mps": 0.3322,
+      "mean_moving_speed_mps": 0.1342,
+      "approach_speed_mps": 0.273,
+      "landing_speed_mps": 0.0,
+      "min_torso_clearance_m": 0.3711,
+      "min_head_clearance_m": 0.4741,
+      "min_frontal_clearance_m": 0.3928,
+      "min_hand_clearance_m": 0.135,
+      "frontal_intrusion_fraction": 0.4686,
+      "n_presented": 1,
+      "n_releases": 0,
+      "n_pauses": 0
+    }
+  }
+}

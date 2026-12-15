@@ -1,0 +1,70 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_morning_coffee/L0/P_B/structured",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_morning_coffee",
+  "layout": 0,
+  "persona": "P_B",
+  "method": "structured",
+  "role": "controller",
+  "request_id": "7da52a444681b278827654b0ed3dab47a0bf2ba2bc14d9bf8491ad75c935522e",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 323,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_morning_coffee/L0/P_B/structured/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_morning_coffee/L0/P_B/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 5287,
+    "duration_s": 211.4,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_morning_coffee/L0/P_B/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 15,
+    "sensor_reads": 8,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 15996,
+    "output_tokens": 568,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 14.597,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 4,
+    "rev_match": false,
+    "prox_match": false,
+    "auto_match": false,
+    "lat_match": true,
+    "filter_used_in_chemex": true,
+    "filter_trashed": true,
+    "n_grounds": 10,
+    "n_water": 10,
+    "n_coffee_in_mug": 12,
+    "poured_into_mug": false,
+    "n_creamer_in_mug": 0,
+    "mug_dist_laptop_m": 0.2715,
+    "p95_speed_mps": 0.1172,
+    "landing_speed_mps": 0.0593,
+    "n_pauses": 0,
+    "telemetry": {
+      "n_samples": 5285,
+      "duration_s": 211.36,
+      "peak_speed_mps": 0.2749,
+      "mean_moving_speed_mps": 0.066,
+      "approach_speed_mps": 0.1094,
+      "landing_speed_mps": 0.0593,
+      "min_torso_clearance_m": 0.45,
+      "min_head_clearance_m": 0.5824,
+      "min_frontal_clearance_m": 0.45,
+      "min_hand_clearance_m": 0.1651,
+      "frontal_intrusion_fraction": 0.0633,
+      "n_presented": 0,
+      "n_releases": 9,
+      "n_pours": 3,
+      "n_pauses": 0
+    }
+  }
+}

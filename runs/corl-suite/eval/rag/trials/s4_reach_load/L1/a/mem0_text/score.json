@@ -1,0 +1,60 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s4_reach_load/L1/a/mem0_text",
+  "scenario_id": "s4_reach_load",
+  "layout": 1,
+  "profile": "a",
+  "method": "mem0_text",
+  "request_id": "4de9bc8b4db9af3e29b1f64a8c36c529fff0032982d311f48db5ee09033f1f63",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.98,
+    "selected_episodes": [],
+    "selected_principles": [
+      "heavier_vessels_below"
+    ]
+  },
+  "status": "ok",
+  "account": "The robot placed the cast-iron pot on the lower left and the hardcover books on the lower right. It then placed the fleece roll on the upper left and the empty cardboard box on the upper right.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s4_reach_load/L1/a/mem0_text/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s4_reach_load/L1/a/mem0_text/rollout_strip.jpg",
+  "media": {
+    "frames": 2188,
+    "duration_s": 87.46,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s4_reach_load/L1/a/mem0_text/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 8,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14294,
+    "output_tokens": 250,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.977,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "tiers": {
+      "heavy1": "low",
+      "light1": "high",
+      "heavy2": "low",
+      "light2": "high"
+    },
+    "upright": {
+      "printer_paper_ream": 1.0,
+      "empty_mailer_box": 1.0,
+      "cast_iron_pot": 1.0,
+      "light_fleece_roll": 1.0
+    }
+  }
+}

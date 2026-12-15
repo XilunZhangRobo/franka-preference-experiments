@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s2_fragrance/L1/b/replay",
+  "scenario_id": "s2_fragrance",
+  "layout": 1,
+  "profile": "b",
+  "method": "replay",
+  "request_id": "8b40abb02b9023f3072f84236bcee8282e3a5a7cf2f209e6f92c0d2ed474f936",
+  "status": "ok",
+  "account": "The robot placed the cedar-vanilla candle on the right side of the bedside mat. It placed the rose-jasmine hand cream on the left.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 303,
+  "trajectory_path": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/replay/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 834,
+    "duration_s": 33.3,
+    "strip": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24126,
+    "output_tokens": 165,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.667,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

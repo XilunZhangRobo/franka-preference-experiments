@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s2_fragrance/L0/a/structured",
+  "scenario_id": "s2_fragrance",
+  "layout": 0,
+  "profile": "a",
+  "method": "structured",
+  "request_id": "92ce5f5120063e31bdb8a418eb541db12efc01ae672f0d706806d6fc69a2c5cb",
+  "status": "ok",
+  "account": "The robot placed the unscented beeswax candle on the right side of the bedside mat. It placed the plain shea ointment on the left as the hand moisturizer.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 232,
+  "trajectory_path": "runs/corl-suite/eval/trials/s2_fragrance/L0/a/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s2_fragrance/L0/a/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 834,
+    "duration_s": 33.3,
+    "strip": "runs/corl-suite/eval/trials/s2_fragrance/L0/a/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14179,
+    "output_tokens": 190,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.528,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

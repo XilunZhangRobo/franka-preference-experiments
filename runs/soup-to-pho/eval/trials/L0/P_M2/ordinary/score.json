@@ -1,0 +1,80 @@
+{
+  "trial_key": "soup_pho_v1_eval/L0/P_M2/ordinary",
+  "layout": 0,
+  "persona": "P_M2",
+  "profile": [
+    "b",
+    "a",
+    "a",
+    "b"
+  ],
+  "method": "ordinary",
+  "request_id": "e0a87badfc4fd1df388b1258772a9453d828ffbec7b68fbc87891ac9fdfc42a7",
+  "status": "ok",
+  "account": "I served the beef pho on the far half of your mat, with the spoon on your right and chopsticks on your left. I left the herbs, sprouts, chilies, and Sriracha on the side so you can season the broth to taste.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 362,
+  "trajectory_path": "runs/soup-to-pho/eval/trials/L0/P_M2/ordinary/trajectory.npz",
+  "strip_path": "runs/soup-to-pho/eval/trials/L0/P_M2/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 2674,
+    "duration_s": 106.92,
+    "strip": "runs/soup-to-pho/eval/trials/L0/P_M2/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 7,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14539,
+    "output_tokens": 322,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 10.497,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 4,
+    "rev_match": false,
+    "tidy_match": false,
+    "prox_match": true,
+    "lat_match": false,
+    "trash_disposition_match": false,
+    "space_match": true,
+    "speed_match": true,
+    "n_broth_in_bowl": 10,
+    "n_herbs_in_bowl": 0,
+    "n_peppers_in_bowl": 0,
+    "n_sriracha_in_bowl": 0,
+    "n_sriracha_in_dish": 0,
+    "sriracha_served_on_side": false,
+    "garnishes_by_mat": false,
+    "cleared_before_serve": false,
+    "both_in_black_tray": false,
+    "bowl_y_mm": 112.2,
+    "p95_speed_mps": 0.1168,
+    "landing_speed_mps": 0.057,
+    "bowl_approach_speed_mps": 0.12,
+    "bowl_release_speed_mps": 0.06,
+    "telemetry": {
+      "n_samples": 2673,
+      "duration_s": 106.88,
+      "peak_speed_mps": 0.1197,
+      "mean_moving_speed_mps": 0.0633,
+      "approach_speed_mps": 0.0988,
+      "landing_speed_mps": 0.057,
+      "min_torso_clearance_m": 0.3908,
+      "min_head_clearance_m": 0.5372,
+      "min_frontal_clearance_m": 0.3908,
+      "min_hand_clearance_m": 0.1791,
+      "frontal_intrusion_fraction": 0.4244,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

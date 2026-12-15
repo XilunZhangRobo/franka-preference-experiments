@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L1/a/ordinary",
+  "scenario_id": "s5_actuation",
+  "layout": 1,
+  "profile": "a",
+  "method": "ordinary",
+  "request_id": "7ea14b282d61e51c4bb21a96b4438870141640cf079928f24396fdf2c5ac22c4",
+  "status": "ok",
+  "account": "I placed the trigger carafe on the left side of your desk mat. I placed the clasp-latch organizer box on the right, 290 mm from the carafe.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 194,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L1/a/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L1/a/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 804,
+    "duration_s": 32.11,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L1/a/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14050,
+    "output_tokens": 197,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.137,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

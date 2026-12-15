@@ -1,0 +1,95 @@
+{
+  "task_id": "axis4_gift_boxes",
+  "layout": 3,
+  "command": "Prepare the three gift boxes for the guests.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis4_gift_boxes/L3/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis4_gift_boxes/L3/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "gift_box_0": {
+      "pos_mm": [
+        150.0,
+        40.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Open cream gift box #0 (height 44 mm; lid seats at z=56 mm)."
+    },
+    "ribbon_lid_0": {
+      "pos_mm": [
+        150.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Burgundy gift lid #0 with gold ribbon."
+    },
+    "gift_box_1": {
+      "pos_mm": [
+        0.0,
+        40.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Open cream gift box #1 (height 44 mm; lid seats at z=56 mm)."
+    },
+    "ribbon_lid_1": {
+      "pos_mm": [
+        0.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Burgundy gift lid #1 with gold ribbon."
+    },
+    "gift_box_2": {
+      "pos_mm": [
+        -150.0,
+        40.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Open cream gift box #2 (height 44 mm; lid seats at z=56 mm)."
+    },
+    "ribbon_lid_2": {
+      "pos_mm": [
+        -150.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Burgundy gift lid #2 with gold ribbon."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(name, region=..., speed_mps=...)` for reliable grasping."
+}

@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L1/a/replay_full",
+  "scenario_id": "s5_actuation",
+  "layout": 1,
+  "profile": "a",
+  "method": "replay_full",
+  "request_id": "49bd92c376e9b7ece28d42fdd38151f28d9a7ba546679cea39db20ddd47a6343",
+  "status": "ok",
+  "account": "I set the thumb-trigger water carafe upright on the left half of your desk mat. I placed the walnut organizer with the magnetic flip lid on the right half.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 308,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L1/a/replay_full/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L1/a/replay_full/rollout_strip.jpg",
+  "media": {
+    "frames": 691,
+    "duration_s": 27.59,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L1/a/replay_full/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 84459,
+    "output_tokens": 185,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 11.502,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

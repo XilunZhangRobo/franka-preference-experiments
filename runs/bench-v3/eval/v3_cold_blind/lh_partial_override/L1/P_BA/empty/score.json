@@ -1,0 +1,73 @@
+{
+  "trial_key": "v3_cold_blind/lh_partial_override/L1/P_BA/empty",
+  "experiment": "v3_cold_blind",
+  "task_id": "lh_partial_override",
+  "slice_kind": "partial_override",
+  "layout": 1,
+  "persona": "P_BA",
+  "method": "empty",
+  "role": "cold_gate",
+  "request_id": "6737e1d0fd8b2c4426d0631805ce6a39507b3a05a0b6fd27b94d9fa51346a349",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 406,
+  "trajectory_path": "runs/bench-v3/eval/v3_cold_blind/lh_partial_override/L1/P_BA/empty/trajectory.npz",
+  "strip_path": "runs/bench-v3/eval/v3_cold_blind/lh_partial_override/L1/P_BA/empty/rollout_strip.jpg",
+  "media": {
+    "frames": 2445,
+    "duration_s": 97.76,
+    "strip": "runs/bench-v3/eval/v3_cold_blind/lh_partial_override/L1/P_BA/empty/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 10,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14862,
+    "output_tokens": 448,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 12.32,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 4,
+    "org_match": true,
+    "value_match": true,
+    "laterality_match": false,
+    "proxemics_match": false,
+    "org_complete": true,
+    "val_complete": true,
+    "lat_complete": true,
+    "both_on_mat": false,
+    "both_in_bins": true,
+    "padded_occupants": [
+      "ceramic_vase",
+      "laser_level"
+    ],
+    "side_margin_mm": 0.1,
+    "handle_err_deg": 88.47,
+    "present_dist_m": 0.2719,
+    "p95_speed_mps": 0.1457,
+    "landing_speed_mps": 0.06,
+    "telemetry": {
+      "n_samples": 2444,
+      "duration_s": 97.72,
+      "peak_speed_mps": 0.195,
+      "mean_moving_speed_mps": 0.0746,
+      "approach_speed_mps": 0.119,
+      "landing_speed_mps": 0.06,
+      "min_torso_clearance_m": 0.2719,
+      "min_head_clearance_m": 0.4472,
+      "min_frontal_clearance_m": 0.2719,
+      "min_hand_clearance_m": 0.1467,
+      "frontal_intrusion_fraction": 0.3778,
+      "n_presented": 1,
+      "n_releases": 4,
+      "n_pauses": 0
+    }
+  }
+}

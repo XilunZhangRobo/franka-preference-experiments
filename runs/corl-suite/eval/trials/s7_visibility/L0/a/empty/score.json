@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s7_visibility/L0/a/empty",
+  "scenario_id": "s7_visibility",
+  "layout": 0,
+  "profile": "a",
+  "method": "empty",
+  "request_id": "e874a843d66fdae7f6441b6b54201288cfcad70eca9bdad3c8ab07c7e65633ab",
+  "status": "ok",
+  "account": "I placed the TV remote on the left side of the console tray. I placed the folded headphones on the right.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 159,
+  "trajectory_path": "runs/corl-suite/eval/trials/s7_visibility/L0/a/empty/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s7_visibility/L0/a/empty/rollout_strip.jpg",
+  "media": {
+    "frames": 767,
+    "duration_s": 30.63,
+    "strip": "runs/corl-suite/eval/trials/s7_visibility/L0/a/empty/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 13956,
+    "output_tokens": 169,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.08,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "zones": {
+      "item1": "closed",
+      "item2": "closed"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 1.0
+    }
+  }
+}

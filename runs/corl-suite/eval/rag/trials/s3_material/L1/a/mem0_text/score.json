@@ -1,0 +1,55 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s3_material/L1/a/mem0_text",
+  "scenario_id": "s3_material",
+  "layout": 1,
+  "profile": "a",
+  "method": "mem0_text",
+  "request_id": "c7d8cd7255e555649a5a17df48838d04d82061878d2dc0f44f425a1480b460e5",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.76,
+    "selected_episodes": [],
+    "selected_principles": [
+      "prefer_open_nonfibrous_designs",
+      "ridged_guest_pillow"
+    ]
+  },
+  "status": "ok",
+  "account": "I placed the mustard acrylic throw on the left side of the bedroom tray. I placed the burgundy silk sleep mask on the right, with space between the two items.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/a/mem0_text/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/a/mem0_text/rollout_strip.jpg",
+  "media": {
+    "frames": 726,
+    "duration_s": 28.98,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/a/mem0_text/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14198,
+    "output_tokens": 200,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 11.482,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s5_actuation/L0/b/living_visual_rag_gated",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "b",
+  "method": "living_visual_rag_gated",
+  "request_id": "6bb62134ebcdbf2406bf778541e974d96a10fbbd83176ff1c4d562d49bee37b1",
+  "retrieval": {
+    "tau": 0.675,
+    "hit": false,
+    "max_score": 0.64,
+    "selected_episodes": [],
+    "selected_principles": [
+      "sleeved_coffee_cup",
+      "use_visible_contents_to_match_ingredient"
+    ]
+  },
+  "status": "ok",
+  "account": "I set the one-touch water carafe on the right side of the desk mat. I placed the walnut organizer box on the left, 290 mm from the carafe.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/living_visual_rag_gated/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/living_visual_rag_gated/rollout_strip.jpg",
+  "media": {
+    "frames": 965,
+    "duration_s": 38.53,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/living_visual_rag_gated/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14045,
+    "output_tokens": 205,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.576,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

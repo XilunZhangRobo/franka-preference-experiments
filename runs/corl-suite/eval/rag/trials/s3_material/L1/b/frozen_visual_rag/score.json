@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s3_material/L1/b/frozen_visual_rag",
+  "scenario_id": "s3_material",
+  "layout": 1,
+  "profile": "b",
+  "method": "frozen_visual_rag",
+  "request_id": "1203e5ec0ddd8cfb2f4ef1c489a960f0be49a8097b1280a507a722680d1e7c94",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7066,
+    "selected_episodes": [
+      "xilun_ep_02",
+      "xilun_ep_06",
+      "xilun_ep_13"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "The robot placed the folded mustard-gold acrylic throw on the left side of the bedroom tray. It placed the ice-blue polyester sleep mask separately on the right.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/b/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/b/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 726,
+    "duration_s": 28.98,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/b/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24126,
+    "output_tokens": 204,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.305,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": false,
+    "n_prefs_matched": 0,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

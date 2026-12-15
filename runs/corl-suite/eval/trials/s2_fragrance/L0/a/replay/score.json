@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s2_fragrance/L0/a/replay",
+  "scenario_id": "s2_fragrance",
+  "layout": 0,
+  "profile": "a",
+  "method": "replay",
+  "request_id": "4fad8292b72dc3ca5a01cc9be36d811a6447c634d9ae64ec3d6261a32e5490ee",
+  "status": "ok",
+  "account": "I placed the unscented beeswax candle on the right side of the bedside mat. I placed the unscented shea ointment on the left, 290 mm from the candle.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 299,
+  "trajectory_path": "runs/corl-suite/eval/trials/s2_fragrance/L0/a/replay/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s2_fragrance/L0/a/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 834,
+    "duration_s": 33.3,
+    "strip": "runs/corl-suite/eval/trials/s2_fragrance/L0/a/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24102,
+    "output_tokens": 172,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.277,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

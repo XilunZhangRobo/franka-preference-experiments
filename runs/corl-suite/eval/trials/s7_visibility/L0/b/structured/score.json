@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s7_visibility/L0/b/structured",
+  "scenario_id": "s7_visibility",
+  "layout": 0,
+  "profile": "b",
+  "method": "structured",
+  "request_id": "d3d3454f678287b5f03cb36b8653e5ee359c0209ff879738e56765deaaab53fe",
+  "status": "ok",
+  "account": "The robot placed the TV remote on the left side of the sofa armrest. It set the folded headphones to the right, keeping both items visible and within reach.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 225,
+  "trajectory_path": "runs/corl-suite/eval/trials/s7_visibility/L0/b/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s7_visibility/L0/b/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 822,
+    "duration_s": 32.81,
+    "strip": "runs/corl-suite/eval/trials/s7_visibility/L0/b/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14136,
+    "output_tokens": 194,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.133,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "zones": {
+      "item1": "open",
+      "item2": "open"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 1.0
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s5_actuation/L0/b/frozen_visual_rag",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "b",
+  "method": "frozen_visual_rag",
+  "request_id": "9bc11ba9099764c00feb76b7dd3c96cf0994e954ec94f804f291ec1aec4d6fc3",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7753,
+    "selected_episodes": [
+      "xilun_ep_07",
+      "xilun_ep_14",
+      "xilun_ep_19"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I placed the clear clasp box on the left side of your desk mat. I set the clear water carafe upright on the right, with space between them.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 782,
+    "duration_s": 31.21,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 2,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24092,
+    "output_tokens": 181,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.029,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

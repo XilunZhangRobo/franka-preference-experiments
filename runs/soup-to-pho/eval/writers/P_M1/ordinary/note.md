@@ -1,0 +1,1 @@
+Center the bowl on the placemat and let them take it if they reach. Leave optional seasonings within reach so they can choose what to add. Place the spoon on their left, which is the right side of the image, and pause if they raise an open palm.

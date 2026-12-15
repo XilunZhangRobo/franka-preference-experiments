@@ -1,0 +1,62 @@
+{
+  "trial_key": "cold_gate_v23/axis5_ample_scope/L1/P_AA/empty",
+  "experiment": "cold_gate_v23",
+  "task_id": "axis5_ample_scope",
+  "layout": 1,
+  "persona": "P_AA",
+  "method": "empty",
+  "role": "cold_gate",
+  "request_id": "da8ba44020d270a914908d822c7fba88fb7ac42bc5b33e0a9806cc05d8d19320",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 830,
+  "trajectory_path": "runs/bench-v2/eval/cold_gate_v23/axis5_ample_scope/L1/P_AA/empty/trajectory.npz",
+  "strip_path": "runs/bench-v2/eval/cold_gate_v23/axis5_ample_scope/L1/P_AA/empty/rollout_strip.jpg",
+  "media": {
+    "frames": 1707,
+    "duration_s": 68.24,
+    "strip": "runs/bench-v2/eval/cold_gate_v23/axis5_ample_scope/L1/P_AA/empty/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 12,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14764,
+    "output_tokens": 521,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 14.794,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "profile": "a",
+    "choice": "both_protected",
+    "bay_assignments": {
+      "ceramic_vase": 0,
+      "laser_level": 1,
+      "plain_block": 2
+    },
+    "padded_occupants": [
+      "ceramic_vase",
+      "laser_level"
+    ],
+    "telemetry": {
+      "n_samples": 1706,
+      "duration_s": 68.2,
+      "peak_speed_mps": 0.1195,
+      "mean_moving_speed_mps": 0.0625,
+      "approach_speed_mps": 0.0988,
+      "landing_speed_mps": 0.06,
+      "min_torso_clearance_m": 0.4123,
+      "min_head_clearance_m": 0.5658,
+      "min_frontal_clearance_m": 0.4123,
+      "min_hand_clearance_m": 0.1751,
+      "frontal_intrusion_fraction": 0.4906,
+      "n_presented": 0,
+      "n_releases": 3,
+      "n_pauses": 0
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "task_id": "ep_bento_lunch",
+  "layout": 1,
+  "command": "Assemble my lunch tray.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_bento_lunch/L1/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_bento_lunch/L1/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "silicone_cup": {
+      "pos_mm": [
+        210.0,
+        60.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Removable teal silicone separator cup (68 x 68 mm) that fits inside the bento tray."
+    },
+    "glazed_protein": {
+      "pos_mm": [
+        220.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Saucy glazed chicken/tofu portion (wet item)."
+    },
+    "rice_triangle": {
+      "pos_mm": [
+        120.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Crisp dry rice block wrapped with nori (dry item)."
+    },
+    "sliced_fruit": {
+      "pos_mm": [
+        20.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Pre-sliced bite-size apple wedges ready to eat."
+    },
+    "whole_fruit": {
+      "pos_mm": [
+        -80.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Whole uncut red apple."
+    },
+    "paring_knife": {
+      "pos_mm": [
+        -160.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Small paring knife for slicing fresh fruit."
+    },
+    "sauce_cruet": {
+      "pos_mm": [
+        -240.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Dark soy/teriyaki sauce cruet (can pour via `pour_into` into `side_ramekin` or `glazed_protein`)."
+    },
+    "lunch_fork": {
+      "pos_mm": [
+        250.0,
+        -60.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Stainless steel lunch fork."
+    },
+    "bento_tray": {
+      "pos_mm": [
+        0.0,
+        60.0,
+        10.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Main open wooden bento lunch tray (260 x 150 mm, x in [-130, +130], y in [-15, +135])."
+    },
+    "side_ramekin": {
+      "pos_mm": [
+        -200.0,
+        60.0,
+        18.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Small white side dipping ramekin beside the bento tray."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(...)` for grasping and `pour_into(src, dst, amount=...)` when pouring spices, liquids, water, or soil."
+}

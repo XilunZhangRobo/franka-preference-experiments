@@ -1,0 +1,61 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s5_actuation/L0/b/living_visual_rag",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "b",
+  "method": "living_visual_rag",
+  "request_id": "1a1177a5be23d9065bd0ee81120ac4d21665ce8c6fd04b9b469e0e7f318cf6eb",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.64,
+    "selected_episodes": [
+      "xilun_ep_04",
+      "xilun_ep_12",
+      "xilun_ep_13",
+      "xilun_ep_19",
+      "xilun_ep_20"
+    ],
+    "selected_principles": [
+      "sleeved_coffee_cup",
+      "use_visible_contents_to_match_ingredient"
+    ]
+  },
+  "status": "ok",
+  "account": "I placed the clear trigger carafe on the right side of your desk mat. I set the walnut magnetic flip box on the left, leaving space between them.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/living_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/living_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 825,
+    "duration_s": 32.95,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/b/living_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 30883,
+    "output_tokens": 329,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 17.612,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

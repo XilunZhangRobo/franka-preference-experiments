@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s3_material/L0/b/empty",
+  "scenario_id": "s3_material",
+  "layout": 0,
+  "profile": "b",
+  "method": "empty",
+  "request_id": "80dd6f9aaffed8d8ad13885c2876d57a64c010ff1b71d58b7f83a15b56868ea5",
+  "status": "ok",
+  "account": "The robot placed the folded green merino throw on the left side of the bedroom tray. It placed the burgundy silk sleep mask on the right, leaving space between the two items.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 188,
+  "trajectory_path": "runs/corl-suite/eval/trials/s3_material/L0/b/empty/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s3_material/L0/b/empty/rollout_strip.jpg",
+  "media": {
+    "frames": 726,
+    "duration_s": 28.98,
+    "strip": "runs/corl-suite/eval/trials/s3_material/L0/b/empty/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14013,
+    "output_tokens": 150,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.075,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

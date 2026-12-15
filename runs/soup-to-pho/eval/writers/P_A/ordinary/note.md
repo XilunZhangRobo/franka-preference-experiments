@@ -1,0 +1,1 @@
+Leave sauce and garnish on the side so they can add their own. Set the bowl slightly forward on the mat, put the spoon on their left (camera-right), and clear used prep bowls into the black tray. Pause if they raise a palm.

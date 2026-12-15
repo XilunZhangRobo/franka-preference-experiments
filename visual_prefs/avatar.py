@@ -128,14 +128,21 @@ def _surface_lift(triangles, center, half, top):
 
 
 class Avatar:
-    def __init__(self, scene, x, y, yaw, index=0):
+    def __init__(self, scene, x, y, yaw, index=0, *, standing=False):
         rig, self.bind, self.joints, self.family, image = _load()
         self.prefix = "avatar" if index == 0 else f"guest{index}"
         self.origin = np.array((x, y, 0.0))
         self.yaw = _rotation((0, 0, 1), np.deg2rad(yaw))
         self.table = scene.table_z
+        self.standing = standing
         self.rest = {
-            side: self.origin + self.yaw @ (sign * 0.165, -0.245, self.table + 0.042)
+            side: self.origin
+            + self.yaw
+            @ (
+                (sign * 0.241, -0.025, 0.850)
+                if standing
+                else (sign * 0.165, -0.245, self.table + 0.042)
+            )
             for side, sign in SIDES
         }
         self.gestures = {}
@@ -173,19 +180,20 @@ class Avatar:
             )
         self.ids = None
         # Keep the chair in the character's frame for rotated approach episodes.
-        chair = SubElement(
-            scene.world,
-            "body",
-            name=f"{self.prefix}_chair",
-            pos=f"{x} {y} 0",
-            quat=f"{np.cos(np.deg2rad(yaw) / 2)} 0 0 {np.sin(np.deg2rad(yaw) / 2)}",
-        )
-        seat = self.table - 0.225
-        scene.box(chair, (0, 0.025, seat), (0.40, 0.34, 0.045), "#586a63")
-        scene.box(chair, (0, 0.168, seat + 0.195), (0.39, 0.034, 0.31), "#66796e")
-        for leg_x in (-0.16, 0.16):
-            for leg_y in (-0.105, 0.155):
-                scene.rod(chair, (leg_x, leg_y, 0.012), (leg_x, leg_y, seat), 0.012, "#444a48")
+        if not standing:
+            chair = SubElement(
+                scene.world,
+                "body",
+                name=f"{self.prefix}_chair",
+                pos=f"{x} {y} 0",
+                quat=f"{np.cos(np.deg2rad(yaw) / 2)} 0 0 {np.sin(np.deg2rad(yaw) / 2)}",
+            )
+            seat = self.table - 0.225
+            scene.box(chair, (0, 0.025, seat), (0.40, 0.34, 0.045), "#586a63")
+            scene.box(chair, (0, 0.168, seat + 0.195), (0.39, 0.034, 0.31), "#66796e")
+            for leg_x in (-0.16, 0.16):
+                for leg_y in (-0.105, 0.155):
+                    scene.rod(chair, (leg_x, leg_y, 0.012), (leg_x, leg_y, seat), 0.012, "#444a48")
 
         filename = f"{self.prefix}.skn"
         scene.files[filename] = _skin(self.prefix)
@@ -235,6 +243,12 @@ class Avatar:
                 )
             )
         )
+        if self.standing:
+            # Fingers hang down at the thigh; turn the palm toward the task as
+            # the hand leaves rest instead of snapping the wrist upright.
+            fwd = _unit(
+                (1 - recruitment) * np.array((sign * 0.07, -0.12, -0.99)) + recruitment * fwd
+            )
         across = _unit(np.cross((0, 0, 1), fwd)) * -sign
         gesture = self.gestures.get(side)
         if gesture == "stop":
@@ -364,8 +378,8 @@ class Avatar:
         self._point(fore, hand, shoulder + dist * axis - elbow)
         self._turn(hand, palm_rot @ self.rot[k].T)
 
-    def pose(self, model, data, time, targets, grips):
-        """Solve both arms in the seated character's frame, then apply scene yaw."""
+    def pose(self, model, data, time, targets, grips, *, minimum_standing_lean=0.0):
+        """Solve both arms in the character's frame, then apply scene yaw."""
         if self.supports is None:
             self.supports = []
             for geom in self.scene.world.findall("geom[@type='box']"):
@@ -416,18 +430,38 @@ class Avatar:
         left = self.joints["left_upper_arm"]
         right = self.joints["right_upper_arm"]
         shoulder_mid = (self.bind[left] + self.bind[right]) / 2
-        self.pos = self.bind - np.array(
-            (shoulder_mid[0], shoulder_mid[1], shoulder_mid[2] - self.table - 0.40)
-        )
-        self.pos += np.array(
-            (0.003 * sway + 0.14 * gaze[0] * activity, 0.055 - 0.010 * activity, 0.0025 * breath)
-        )
         self.rot = np.repeat(np.eye(3)[None], len(self.bind), axis=0)
-        for side, sign in SIDES:
-            self._turn(f"{side}_thigh", _rotation((1, 0, 0), -1.34))
-            self._turn(f"{side}_calf", _rotation((1, 0, 0), 1.46))
-            self._turn(f"{side}_foot", _rotation((1, 0, 0), -0.12))
-        self._turn("spine", _rotation((1, 0, 0), 0.10 + 0.34 * activity + 0.006 * breath))
+        if self.standing:
+            # The bind pose is upright with both soles on the floor.
+            self.pos = self.bind.copy()
+            activity = np.clip((reach_depth - 0.055) / 0.27, 0.0, 1.0)
+            activity = max(
+                activity * activity * (3 - 2 * activity), np.clip(minimum_standing_lean, 0.0, 1.0)
+            )
+            self._turn("spine", _rotation((1, 0, 0), 0.045 + 0.75 * activity + 0.005 * breath))
+            self._turn("spine_mid", _rotation((1, 0, 0), 0.18 * activity))
+            # On this rig the thighs are children of the first spine joint.
+            # Restore their bind transforms after hinging the upper body.
+            for side, _ in SIDES:
+                leg = self.family[self.joints[f"{side}_thigh"]]
+                self.pos[leg] = self.bind[leg]
+                self.rot[leg] = np.eye(3)
+        else:
+            self.pos = self.bind - np.array(
+                (shoulder_mid[0], shoulder_mid[1], shoulder_mid[2] - self.table - 0.40)
+            )
+            self.pos += np.array(
+                (
+                    0.003 * sway + 0.14 * gaze[0] * activity,
+                    0.055 - 0.010 * activity,
+                    0.0025 * breath,
+                )
+            )
+            for side, sign in SIDES:
+                self._turn(f"{side}_thigh", _rotation((1, 0, 0), -1.34))
+                self._turn(f"{side}_calf", _rotation((1, 0, 0), 1.46))
+                self._turn(f"{side}_foot", _rotation((1, 0, 0), -0.12))
+            self._turn("spine", _rotation((1, 0, 0), 0.10 + 0.34 * activity + 0.006 * breath))
         self._turn("chest", _rotation((0, 0, 1), np.clip(gaze[0], -0.3, 0.3) * 0.42))
         self._turn("neck", _rotation((1, 0, 0), 0.21 + 0.10 * activity))
         self._turn("head", _rotation((0, 0, 1), 0.52 * np.arctan2(gaze[0], max(0.1, -gaze[1]))))

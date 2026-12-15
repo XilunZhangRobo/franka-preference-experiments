@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s2_fragrance/L1/b/frozen_visual_rag",
+  "scenario_id": "s2_fragrance",
+  "layout": 1,
+  "profile": "b",
+  "method": "frozen_visual_rag",
+  "request_id": "96fa0ea86a0899d495756ea37cc963a72370c94c7cacfc3b0ddb16ed0e83f30e",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7698,
+    "selected_episodes": [
+      "xilun_ep_02",
+      "xilun_ep_12",
+      "xilun_ep_19"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I placed the cedar-vanilla candle on the left side of the bedside mat. I placed the rose-jasmine hand cream on the right.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/b/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/b/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 884,
+    "duration_s": 35.32,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/b/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24086,
+    "output_tokens": 176,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.483,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

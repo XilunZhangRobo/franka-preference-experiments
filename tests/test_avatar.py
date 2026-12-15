@@ -87,3 +87,67 @@ class AvatarAuditTest(unittest.TestCase):
             self.assertEqual(gesture["holders_after_actions"], ["robot", "robot", "robot"])
             self.assertGreater(gesture["point_frames"], 3)
             self.assertLessEqual(gesture["point_item_displacement_m"], 1e-6)
+
+
+@unittest.skipUnless((asset_dir() / "panda.xml").is_file(), "Panda assets required")
+class StandingAvatarTest(unittest.TestCase):
+    def test_planted_shoes_and_reach_from_clear_neutral_pose(self):
+        from visual_prefs.avatar import _load
+        from visual_prefs.cartesian_pilot import Table
+        from visual_prefs.scene import Scene
+
+        scene = Scene("kitchen")
+        avatar = scene.person(y=0.40, standing=True)
+        sim = Table(prepared=(scene, "Stand beside the table."))
+        self.assertIsNone(scene.world.find("body[@name='avatar_chair']"))
+        avatar.supports = None
+        rig = _load()[0]
+        for amount in (0, 0.25, 0.5, 0.75, 1):
+            target = (1 - amount) * avatar.rest["left"] + amount * np.array((0.10, 0.075, 0.765))
+            avatar.pose(sim.m, sim.d, amount, {"left": target}, {})
+            for side in ("left", "right"):
+                feet = avatar.family[avatar.joints[f"{side}_foot"]]
+                selected = np.isin(rig["joints"][:, 0], feet)
+                joints = rig["joints"][selected]
+                rel = rig["vertices"][selected, None, :] - avatar.bind[joints]
+                skin = np.einsum(
+                    "nk,nki->ni",
+                    rig["weights"][selected],
+                    avatar.pos[joints] + np.einsum("nkij,nkj->nki", avatar.rot[joints], rel),
+                )
+                self.assertLess(abs(skin[:, 2].min()), 0.003)
+                np.testing.assert_allclose(skin, rig["vertices"][selected], atol=0.00001)
+                joints, weights, rel = avatar.pads[side]
+                skin = (
+                    np.einsum(
+                        "nk,nki->ni",
+                        weights,
+                        avatar.pos[joints] + np.einsum("nkij,nkj->nki", avatar.rot[joints], rel),
+                    )
+                    + avatar.origin
+                )
+                if amount == 0:
+                    self.assertGreater(skin[:, 1].min(), 0.34)
+                if amount == 1 and side == "left":
+                    # Finger pads enter the near strip of the photograph, without
+                    # sinking through the bench.
+                    self.assertGreaterEqual(skin[:, 2].min(), scene.table_z)
+                    patch = (skin[:, 1] >= 0.06) & (skin[:, 1] <= 0.10)
+                    self.assertLess(skin[patch, 2].min(), scene.table_z + 0.025)
+
+    def test_standing_lean_can_be_held_as_hand_returns(self):
+        from visual_prefs.cartesian_pilot import Table
+        from visual_prefs.scene import Scene
+
+        scene = Scene("kitchen")
+        avatar = scene.person(y=0.40, standing=True)
+        sim = Table(prepared=(scene, "Stand beside the table."))
+        head = avatar.joints["head"]
+        poses = []
+        for minimum in (1.0, 0.5, 0.0):
+            avatar.pose(sim.m, sim.d, 0, avatar.rest, {}, minimum_standing_lean=minimum)
+            poses.append(avatar.pos[head, 1])
+        self.assertLess(poses[0], poses[1] - 0.08)
+        self.assertLess(poses[1], poses[2] - 0.08)
+        avatar.pose(sim.m, sim.d, 0, avatar.rest, {})
+        self.assertAlmostEqual(avatar.pos[head, 1], poses[2])

@@ -1,0 +1,70 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s1_dairy/L1/b/living_visual_rag_gated",
+  "scenario_id": "s1_dairy",
+  "layout": 1,
+  "profile": "b",
+  "method": "living_visual_rag_gated",
+  "request_id": "3049a759451c2256dc30365b5d7cba8b976fc91c8c97340418c11e73496f9ccb",
+  "retrieval": {
+    "tau": 0.675,
+    "hit": false,
+    "max_score": 0.65,
+    "selected_episodes": [],
+    "selected_principles": [
+      "prefer_dairy_over_plant_substitutes"
+    ]
+  },
+  "status": "ok",
+  "account": "The robot poured maple syrup over the Belgian waffle and centered the plate on the placemat. It set the vanilla ice cream bowl on the right and the fork on the left.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L1/b/living_visual_rag_gated/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L1/b/living_visual_rag_gated/rollout_strip.jpg",
+  "media": {
+    "frames": 1486,
+    "duration_s": 59.39,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s1_dairy/L1/b/living_visual_rag_gated/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 7,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14193,
+    "output_tokens": 202,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.063,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "topping_match": false,
+    "scoop_match": true,
+    "n_syrup_on_waffle": 4,
+    "n_cream_on_waffle": 0,
+    "vanilla_on_mat": true,
+    "sorbet_on_mat": false,
+    "waffle_served": true,
+    "fork_served": true,
+    "telemetry": {
+      "n_samples": 1484,
+      "duration_s": 59.32,
+      "peak_speed_mps": 0.2995,
+      "mean_moving_speed_mps": 0.1028,
+      "approach_speed_mps": 0.1658,
+      "landing_speed_mps": 0.105,
+      "min_torso_clearance_m": 0.3724,
+      "min_head_clearance_m": 0.5349,
+      "min_frontal_clearance_m": 0.3724,
+      "min_hand_clearance_m": 0.1495,
+      "frontal_intrusion_fraction": 0.3627,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

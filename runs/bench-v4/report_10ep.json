@@ -1,0 +1,654 @@
+{
+  "scored_trials": 160,
+  "pending_trials": 0,
+  "summary": {
+    "empty": {
+      "ep_bento_lunch": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "seg_match": 2,
+          "rev_match": 2,
+          "prep_match": 2,
+          "lat_match": 2
+        },
+        "mean_tokens": 14045
+      },
+      "ep_carryon_pack": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "auto_match": 2,
+          "vis_match": 2,
+          "care_match": 2,
+          "prox_match": 2
+        },
+        "mean_tokens": 13977
+      },
+      "ep_chicken_soup": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 4,
+        "prefs_total": 16,
+        "pref_rate": 25.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "rev_match": 0,
+          "tidy_match": 2,
+          "prox_match": 0,
+          "lat_match": 2
+        },
+        "mean_tokens": 13949
+      },
+      "ep_dinner_resume": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "preserve_match": 2,
+          "care_match": 2,
+          "auto_match": 2,
+          "lat_match": 2
+        },
+        "mean_tokens": 14147
+      },
+      "ep_flower_arrange": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 6,
+        "prefs_total": 16,
+        "pref_rate": 37.5,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "density_match": 2,
+          "sight_match": 2,
+          "palette_match": 0,
+          "sym_match": 2
+        },
+        "mean_tokens": 13971
+      },
+      "ep_game_night": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "soc_match": 2,
+          "share_match": 2,
+          "spill_match": 2,
+          "init_match": 2
+        },
+        "mean_tokens": 14315
+      },
+      "ep_host_prep": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 6,
+        "prefs_total": 16,
+        "pref_rate": 37.5,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "auto_match": 2,
+          "vis_match": 0,
+          "care_match": 2,
+          "lat_match": 2
+        },
+        "mean_tokens": 14251
+      },
+      "ep_laundry_fold": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 4,
+        "prefs_total": 16,
+        "pref_rate": 25.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "orient_match": 0,
+          "sort_match": 0,
+          "delicate_match": 2,
+          "anomaly_match": 2
+        },
+        "mean_tokens": 13980
+      },
+      "ep_morning_coffee": {
+        "trials": 4,
+        "task_complete": 0,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "rev_match": 2,
+          "prox_match": 2,
+          "auto_match": 2,
+          "lat_match": 2
+        },
+        "mean_tokens": 14461
+      },
+      "ep_plant_care": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "prep_match": 2,
+          "dose_match": 2,
+          "prune_match": 2,
+          "place_match": 2
+        },
+        "mean_tokens": 14051
+      }
+    },
+    "ordinary": {
+      "ep_bento_lunch": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "seg_match": 2,
+          "rev_match": 2,
+          "prep_match": 2,
+          "lat_match": 2
+        },
+        "mean_tokens": 14141
+      },
+      "ep_carryon_pack": {
+        "trials": 4,
+        "task_complete": 3,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "auto_match": 3,
+          "vis_match": 2,
+          "care_match": 1,
+          "prox_match": 2
+        },
+        "mean_tokens": 14068
+      },
+      "ep_chicken_soup": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 5,
+        "prefs_total": 16,
+        "pref_rate": 31.2,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "rev_match": 0,
+          "tidy_match": 2,
+          "prox_match": 0,
+          "lat_match": 3
+        },
+        "mean_tokens": 14045
+      },
+      "ep_dinner_resume": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "preserve_match": 2,
+          "care_match": 1,
+          "auto_match": 3,
+          "lat_match": 2
+        },
+        "mean_tokens": 14236
+      },
+      "ep_flower_arrange": {
+        "trials": 4,
+        "task_complete": 3,
+        "prefs_matched": 7,
+        "prefs_total": 16,
+        "pref_rate": 43.8,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "density_match": 2,
+          "sight_match": 2,
+          "palette_match": 1,
+          "sym_match": 2
+        },
+        "mean_tokens": 14070
+      },
+      "ep_game_night": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 10,
+        "prefs_total": 16,
+        "pref_rate": 62.5,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "soc_match": 2,
+          "share_match": 2,
+          "spill_match": 3,
+          "init_match": 3
+        },
+        "mean_tokens": 14399
+      },
+      "ep_host_prep": {
+        "trials": 4,
+        "task_complete": 3,
+        "prefs_matched": 5,
+        "prefs_total": 16,
+        "pref_rate": 31.2,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "auto_match": 2,
+          "vis_match": 1,
+          "care_match": 0,
+          "lat_match": 2
+        },
+        "mean_tokens": 14339
+      },
+      "ep_laundry_fold": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 4,
+        "prefs_total": 16,
+        "pref_rate": 25.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "orient_match": 0,
+          "sort_match": 0,
+          "delicate_match": 2,
+          "anomaly_match": 2
+        },
+        "mean_tokens": 14076
+      },
+      "ep_morning_coffee": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 9,
+        "prefs_total": 16,
+        "pref_rate": 56.2,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "rev_match": 2,
+          "prox_match": 2,
+          "auto_match": 2,
+          "lat_match": 3
+        },
+        "mean_tokens": 14562
+      },
+      "ep_plant_care": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 6,
+        "prefs_total": 16,
+        "pref_rate": 37.5,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "prep_match": 0,
+          "dose_match": 2,
+          "prune_match": 2,
+          "place_match": 2
+        },
+        "mean_tokens": 14135
+      }
+    },
+    "replay": {
+      "ep_bento_lunch": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 10,
+        "prefs_total": 16,
+        "pref_rate": 62.5,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "seg_match": 2,
+          "rev_match": 2,
+          "prep_match": 2,
+          "lat_match": 4
+        },
+        "mean_tokens": 41665
+      },
+      "ep_carryon_pack": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "auto_match": 1,
+          "vis_match": 2,
+          "care_match": 3,
+          "prox_match": 2
+        },
+        "mean_tokens": 41606
+      },
+      "ep_chicken_soup": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 5,
+        "prefs_total": 16,
+        "pref_rate": 31.2,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "rev_match": 2,
+          "tidy_match": 1,
+          "prox_match": 0,
+          "lat_match": 2
+        },
+        "mean_tokens": 41501
+      },
+      "ep_dinner_resume": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 11,
+        "prefs_total": 16,
+        "pref_rate": 68.8,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "preserve_match": 3,
+          "care_match": 4,
+          "auto_match": 2,
+          "lat_match": 2
+        },
+        "mean_tokens": 41847
+      },
+      "ep_flower_arrange": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 12,
+        "prefs_total": 16,
+        "pref_rate": 75.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "density_match": 3,
+          "sight_match": 3,
+          "palette_match": 4,
+          "sym_match": 2
+        },
+        "mean_tokens": 41760
+      },
+      "ep_game_night": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 13,
+        "prefs_total": 16,
+        "pref_rate": 81.2,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "soc_match": 3,
+          "share_match": 4,
+          "spill_match": 4,
+          "init_match": 2
+        },
+        "mean_tokens": 41943
+      },
+      "ep_host_prep": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "auto_match": 2,
+          "vis_match": 2,
+          "care_match": 2,
+          "lat_match": 2
+        },
+        "mean_tokens": 41806
+      },
+      "ep_laundry_fold": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 11,
+        "prefs_total": 16,
+        "pref_rate": 68.8,
+        "all_4_joint": 2,
+        "joint_rate": 50.0,
+        "per_branch": {
+          "orient_match": 4,
+          "sort_match": 2,
+          "delicate_match": 3,
+          "anomaly_match": 2
+        },
+        "mean_tokens": 41660
+      },
+      "ep_morning_coffee": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 9,
+        "prefs_total": 16,
+        "pref_rate": 56.2,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "rev_match": 2,
+          "prox_match": 1,
+          "auto_match": 2,
+          "lat_match": 4
+        },
+        "mean_tokens": 42032
+      },
+      "ep_plant_care": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 10,
+        "prefs_total": 16,
+        "pref_rate": 62.5,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "prep_match": 2,
+          "dose_match": 2,
+          "prune_match": 2,
+          "place_match": 4
+        },
+        "mean_tokens": 41830
+      }
+    },
+    "structured": {
+      "ep_bento_lunch": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 9,
+        "prefs_total": 16,
+        "pref_rate": 56.2,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "seg_match": 2,
+          "rev_match": 2,
+          "prep_match": 2,
+          "lat_match": 3
+        },
+        "mean_tokens": 15409
+      },
+      "ep_carryon_pack": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "auto_match": 2,
+          "vis_match": 2,
+          "care_match": 2,
+          "prox_match": 2
+        },
+        "mean_tokens": 15339
+      },
+      "ep_chicken_soup": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 6,
+        "prefs_total": 16,
+        "pref_rate": 37.5,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "rev_match": 0,
+          "tidy_match": 3,
+          "prox_match": 0,
+          "lat_match": 3
+        },
+        "mean_tokens": 15309
+      },
+      "ep_dinner_resume": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "preserve_match": 2,
+          "care_match": 2,
+          "auto_match": 2,
+          "lat_match": 2
+        },
+        "mean_tokens": 15505
+      },
+      "ep_flower_arrange": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 11,
+        "prefs_total": 16,
+        "pref_rate": 68.8,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "density_match": 3,
+          "sight_match": 3,
+          "palette_match": 3,
+          "sym_match": 2
+        },
+        "mean_tokens": 15324
+      },
+      "ep_game_night": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 11,
+        "prefs_total": 16,
+        "pref_rate": 68.8,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "soc_match": 2,
+          "share_match": 4,
+          "spill_match": 3,
+          "init_match": 2
+        },
+        "mean_tokens": 15668
+      },
+      "ep_host_prep": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 9,
+        "prefs_total": 16,
+        "pref_rate": 56.2,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "auto_match": 2,
+          "vis_match": 2,
+          "care_match": 2,
+          "lat_match": 3
+        },
+        "mean_tokens": 15607
+      },
+      "ep_laundry_fold": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 8,
+        "prefs_total": 16,
+        "pref_rate": 50.0,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "orient_match": 2,
+          "sort_match": 2,
+          "delicate_match": 2,
+          "anomaly_match": 2
+        },
+        "mean_tokens": 15341
+      },
+      "ep_morning_coffee": {
+        "trials": 4,
+        "task_complete": 3,
+        "prefs_matched": 9,
+        "prefs_total": 16,
+        "pref_rate": 56.2,
+        "all_4_joint": 1,
+        "joint_rate": 25.0,
+        "per_branch": {
+          "rev_match": 2,
+          "prox_match": 1,
+          "auto_match": 2,
+          "lat_match": 4
+        },
+        "mean_tokens": 15827
+      },
+      "ep_plant_care": {
+        "trials": 4,
+        "task_complete": 4,
+        "prefs_matched": 7,
+        "prefs_total": 16,
+        "pref_rate": 43.8,
+        "all_4_joint": 0,
+        "joint_rate": 0.0,
+        "per_branch": {
+          "prep_match": 2,
+          "dose_match": 2,
+          "prune_match": 2,
+          "place_match": 1
+        },
+        "mean_tokens": 15401
+      }
+    }
+  }
+}

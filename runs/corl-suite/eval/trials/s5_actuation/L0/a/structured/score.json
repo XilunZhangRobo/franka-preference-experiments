@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L0/a/structured",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "a",
+  "method": "structured",
+  "request_id": "538b98a725bc5ca0c5172c40bef5a04a5fee9f51c8c707a815cf221144eeeba0",
+  "status": "ok",
+  "account": "I set the water carafe on the right side of the desk mat. I left both boxes in place and paused for your choice.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 182,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L0/a/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L0/a/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 455,
+    "duration_s": 18.16,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L0/a/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 3,
+    "sensor_reads": 0,
+    "log": [
+      "Which organizer would you like on the left side of the mat: the walnut flip-lid box or the clear box with blue clasps?"
+    ]
+  },
+  "usage": {
+    "input_tokens": 14227,
+    "output_tokens": 169,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.176,
+  "score": {
+    "task_complete": false,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

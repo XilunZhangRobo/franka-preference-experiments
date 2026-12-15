@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s3_material/L1/b/replay",
+  "scenario_id": "s3_material",
+  "layout": 1,
+  "profile": "b",
+  "method": "replay",
+  "request_id": "1c0187eee4819f797834428805bb82f149d097bddc54c20308d77f1199b7fc66",
+  "status": "ok",
+  "account": "I placed the forest-green merino wool throw on the right side of the bedroom tray. I placed the burgundy mulberry silk sleep mask on the left, with space between the two items.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 295,
+  "trajectory_path": "runs/corl-suite/eval/trials/s3_material/L1/b/replay/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s3_material/L1/b/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 856,
+    "duration_s": 34.2,
+    "strip": "runs/corl-suite/eval/trials/s3_material/L1/b/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24048,
+    "output_tokens": 170,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.828,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

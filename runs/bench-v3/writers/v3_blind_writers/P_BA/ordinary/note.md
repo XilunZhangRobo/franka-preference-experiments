@@ -1,0 +1,1 @@
+Offer handled items on the coaster by my right hand, with the handle turned for an easy grasp. Approach gently and leave room in front of me. When tidying, group similar items in their usual trays and clear the work surface. Follow the tray’s color if its position changes. For a new batch of identical jobs, finish one example and give me a moment to check it before repeating it.

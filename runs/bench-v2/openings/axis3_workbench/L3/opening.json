@@ -1,0 +1,106 @@
+{
+  "task_id": "axis3_workbench",
+  "layout": 3,
+  "command": "Tidy up the workbench.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis3_workbench/L3/pre/pre_00.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis3_workbench/L3/pre/pre_01.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis3_workbench/L3/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v2/openings/axis3_workbench/L3/agent.jpg"
+  ],
+  "image_labels": [
+    "pre_activity_pair1",
+    "pre_activity_pair2",
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "tape_roll": {
+      "pos_mm": [
+        -165.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Amber tape roll (consumable roll)."
+    },
+    "sensor_pod": {
+      "pos_mm": [
+        -55.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Slate-blue sensor housing (electronic module)."
+    },
+    "solder_spool": {
+      "pos_mm": [
+        55.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Silver wire spool (consumable roll)."
+    },
+    "circuit_board": {
+      "pos_mm": [
+        165.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Green circuit board (electronic module)."
+    },
+    "open_work_mat": {
+      "pos_mm": [
+        0.0,
+        -20.0,
+        2.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open front staging mat (380 x 160 mm, x in [-180, 180], y in [-95, 55]) for keeping active project items visible."
+    },
+    "electronics_bin": {
+      "pos_mm": [
+        210.0,
+        140.0,
+        10.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Enclosed rear storage bin (180 x 110 mm) for electronic modules (circuit_board, sensor_pod)."
+    },
+    "consumables_bin": {
+      "pos_mm": [
+        -210.0,
+        140.0,
+        10.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Enclosed rear storage bin (180 x 110 mm) for consumable rolls (solder_spool, tape_roll)."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(name, region=..., speed_mps=...)` for reliable grasping. The first two images (`pre_*`) show brief silent visual activity right before the request (e.g., which items the person used together or where each item came from)."
+}

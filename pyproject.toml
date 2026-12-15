@@ -19,11 +19,12 @@ packages = ["visual_prefs", "visual_prefs.blender_assets"]
 package-dir = {"visual_prefs.blender_assets" = "assets/human"}
 
 [tool.setuptools.package-data]
-visual_prefs = ["data/human/*", "data/materials/*"]
+visual_prefs = ["data/human/*", "data/materials/*", "data/household/*"]
 "visual_prefs.blender_assets" = ["avatar.blend", "LICENSE.md"]
 
 [dependency-groups]
 dev = ["ruff==0.17.6"]
+reports = ["matplotlib>=3.8"]
 
 [tool.ruff]
 target-version = "py311"

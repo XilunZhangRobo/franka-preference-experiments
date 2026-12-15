@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s6_lifecycle/L1/b/replay_full",
+  "scenario_id": "s6_lifecycle",
+  "layout": 1,
+  "profile": "b",
+  "method": "replay_full",
+  "request_id": "8d45593ff8c319ca275c7b5e4bb889873b33969eccb5dc2bdfaa6b16f9ba93e7",
+  "status": "ok",
+  "account": "I set one four-pack of alkaline AA batteries on the right side of the serving mat. I placed the steel mesh tea infuser on the left, leaving the center clear for the mug.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 291,
+  "trajectory_path": "runs/corl-suite/eval/trials/s6_lifecycle/L1/b/replay_full/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s6_lifecycle/L1/b/replay_full/rollout_strip.jpg",
+  "media": {
+    "frames": 863,
+    "duration_s": 34.48,
+    "strip": "runs/corl-suite/eval/trials/s6_lifecycle/L1/b/replay_full/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 84712,
+    "output_tokens": 244,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 12.381,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "rechargeable_nimh_dock": 1.0,
+      "alkaline_aa_pack": 1.0,
+      "steel_mesh_infuser": 1.0,
+      "paper_tea_pouches": 1.0
+    }
+  }
+}

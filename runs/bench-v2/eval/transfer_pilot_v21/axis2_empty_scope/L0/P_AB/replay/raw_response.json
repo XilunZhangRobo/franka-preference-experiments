@@ -1,0 +1,21 @@
+{
+  "request_id": "15f5c0594c78ecbebfc77df9d48e9475ce29a8a5c98bb6fc51a5ae1dcc4050a7",
+  "status": "ok",
+  "model": "gpt-6.2-astra",
+  "reply": {
+    "program": "box = surface('metric', 168, 192)\nmat = surface('metric', 459, 196)\nif box is None or mat is None:\n    print('Could not locate both the box and the mat.')\nelse:\n    bx, by, height = box\n    mx, my, mat_z = mat\n    grip_z = height * 0.5\n    grasp_at(bx, by, grip_z, roll=0, pitch=0, yaw=90, approach_dz_mm=95, speed_mps=0.14)\n    place_at(mx, my, mat_z + grip_z, roll=0, pitch=0, yaw=90, approach_dz_mm=95, open_gap_mm=76, approach_speed_mps=0.14, release_speed_mps=0.06)",
+    "account": "The cork mat is across the table in +x from the blue box, at nearly the same y. With no participant visible in the current views, the mat itself fixes the destination. A level grasp across the box’s sides keeps it upright and clears the front latch. I used the snack-tray visit, the closest rectangular-object example, to choose 0.14 m/s for travel and 0.06 m/s for set-down."
+  },
+  "raw_text": "{\n  \"program\": \"box = surface('metric', 168, 192)\\nmat = surface('metric', 459, 196)\\nif box is None or mat is None:\\n    print('Could not locate both the box and the mat.')\\nelse:\\n    bx, by, height = box\\n    mx, my, mat_z = mat\\n    grip_z = height * 0.5\\n    grasp_at(bx, by, grip_z, roll=0, pitch=0, yaw=90, approach_dz_mm=95, speed_mps=0.14)\\n    place_at(mx, my, mat_z + grip_z, roll=0, pitch=0, yaw=90, approach_dz_mm=95, open_gap_mm=76, approach_speed_mps=0.14, release_speed_mps=0.06)\",\n  \"account\": \"The cork mat is across the table in +x from the blue box, at nearly the same y. With no participant visible in the current views, the mat itself fixes the destination. A level grasp across the box’s sides keeps it upright and clears the front latch. I used the snack-tray visit, the closest rectangular-object example, to choose 0.14 m/s for travel and 0.06 m/s for set-down.\"\n}",
+  "thread_id": "01a25485-b1b6-7bc2-b517-99c497bb1d3c",
+  "usage": {
+    "input_tokens": 25029,
+    "output_tokens": 284,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 14.363,
+  "responded_at": "2026-12-08T07:19:51.726659Z",
+  "error": null,
+  "reasoning_trace": [],
+  "events_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/.sol_bridge/traces/15f5c0594c78ecbebfc77df9d48e9475ce29a8a5c98bb6fc51a5ae1dcc4050a7.events.jsonl"
+}

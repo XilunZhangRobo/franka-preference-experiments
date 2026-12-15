@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s3_material/L1/a/replay",
+  "scenario_id": "s3_material",
+  "layout": 1,
+  "profile": "a",
+  "method": "replay",
+  "request_id": "f2410b9df65883a97ae8db4893994724d791d5e89b76090b7350418a300f5d78",
+  "status": "ok",
+  "account": "I placed the mustard-gold acrylic throw on the left side of the bedroom mat. I placed the ice-blue polyester sleep mask on the right.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 166,
+  "trajectory_path": "runs/corl-suite/eval/trials/s3_material/L1/a/replay/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s3_material/L1/a/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 726,
+    "duration_s": 28.98,
+    "strip": "runs/corl-suite/eval/trials/s3_material/L1/a/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24072,
+    "output_tokens": 130,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.896,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

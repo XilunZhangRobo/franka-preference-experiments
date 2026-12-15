@@ -1,0 +1,132 @@
+{
+  "task_id": "ep_flower_arrange",
+  "layout": 0,
+  "command": "Arrange these fresh flowers into a centerpiece vase for the dining table.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_flower_arrange/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_flower_arrange/L0/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "stem_ivory_low": {
+      "pos_mm": [
+        -240.0,
+        -100.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Fresh low cut flower stem (stem ivory low)."
+    },
+    "stem_blush_low": {
+      "pos_mm": [
+        -160.0,
+        -100.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Fresh low cut flower stem (stem blush low)."
+    },
+    "stem_sage_low": {
+      "pos_mm": [
+        -80.0,
+        -100.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Fresh low cut flower stem (stem sage low)."
+    },
+    "stem_cobalt_low": {
+      "pos_mm": [
+        0.0,
+        -100.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Fresh low cut flower stem (stem cobalt low)."
+    },
+    "stem_amber_low": {
+      "pos_mm": [
+        80.0,
+        -100.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Fresh low cut flower stem (stem amber low)."
+    },
+    "stem_scarlet_low": {
+      "pos_mm": [
+        160.0,
+        -100.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Fresh low cut flower stem (stem scarlet low)."
+    },
+    "stem_ivory_tall": {
+      "pos_mm": [
+        -180.0,
+        -180.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Fresh tall focal cut flower stem (stem ivory tall)."
+    },
+    "stem_scarlet_tall": {
+      "pos_mm": [
+        180.0,
+        -180.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Fresh tall focal cut flower stem (stem scarlet tall)."
+    },
+    "centerpiece_vase": {
+      "pos_mm": [
+        0.0,
+        80.0,
+        20.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Hollow wide-mouth matte ceramic centerpiece vase (116 mm open diameter, centered at x=0, y=80 mm)."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(...)` for grasping and `pour_into(src, dst, amount=...)` when pouring spices, liquids, water, or soil."
+}

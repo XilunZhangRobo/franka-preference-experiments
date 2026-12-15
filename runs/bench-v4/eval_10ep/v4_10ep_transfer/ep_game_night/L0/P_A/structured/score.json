@@ -1,0 +1,66 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_game_night/L0/P_A/structured",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_game_night",
+  "layout": 0,
+  "persona": "P_A",
+  "method": "structured",
+  "role": "controller",
+  "request_id": "e72af85799a1b847f2acd6df4fa1c6a8b14a897e2dd0c049dfa1c61bfa79131d",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 312,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_A/structured/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_A/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 2427,
+    "duration_s": 97.02,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_A/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 13,
+    "sensor_reads": 1,
+    "log": [
+      "Please clear the east outer coaster and approve when your hand is clear."
+    ]
+  },
+  "usage": {
+    "input_tokens": 15677,
+    "output_tokens": 450,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 14.637,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 3,
+    "n_prefs_total": 4,
+    "soc_match": false,
+    "share_match": true,
+    "spill_match": true,
+    "init_match": true,
+    "t_guest_rel": 94.86,
+    "t_host_rel": 44.62,
+    "min_drink_board_m": 0.272,
+    "max_drink_board_m": 0.2941,
+    "both_on_board": true,
+    "telemetry": {
+      "n_samples": 2425,
+      "duration_s": 96.96,
+      "peak_speed_mps": 0.1786,
+      "mean_moving_speed_mps": 0.0903,
+      "approach_speed_mps": 0.152,
+      "landing_speed_mps": 0.08,
+      "min_torso_clearance_m": 0.3502,
+      "min_head_clearance_m": 0.5381,
+      "min_frontal_clearance_m": 0.3502,
+      "min_hand_clearance_m": 0.0912,
+      "frontal_intrusion_fraction": 0.272,
+      "n_presented": 0,
+      "n_releases": 6,
+      "n_pours": 0,
+      "n_pauses": 1
+    }
+  }
+}

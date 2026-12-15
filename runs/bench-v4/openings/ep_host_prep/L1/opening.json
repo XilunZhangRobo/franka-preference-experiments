@@ -1,0 +1,187 @@
+{
+  "task_id": "ep_host_prep",
+  "layout": 1,
+  "command": "Guests arrive in 5 minutes—finish setting up the table and party favors.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_host_prep/L1/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_host_prep/L1/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "ribbon_1": {
+      "pos_mm": [
+        220.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Gold party-favor ribbon bow #1."
+    },
+    "ribbon_2": {
+      "pos_mm": [
+        130.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Gold party-favor ribbon bow #2."
+    },
+    "ribbon_3": {
+      "pos_mm": [
+        40.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Gold party-favor ribbon bow #3."
+    },
+    "tape_dispenser": {
+      "pos_mm": [
+        -50.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Prep tape dispenser left from gift wrapping."
+    },
+    "paper_scraps": {
+      "pos_mm": [
+        -140.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Trimmed wrapping paper scraps."
+    },
+    "heirloom_candlestick": {
+      "pos_mm": [
+        -230.0,
+        -60.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Engraved brass family heirloom candlestick."
+    },
+    "crystal_bowl": {
+      "pos_mm": [
+        230.0,
+        -60.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Clear crystal mint serving bowl."
+    },
+    "serving_ladle": {
+      "pos_mm": [
+        -230.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Stainless steel serving ladle for the host."
+    },
+    "favor_box_1": {
+      "pos_mm": [
+        120.0,
+        -20.0,
+        22.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open hollow guest favor box #1 waiting for a ribbon bow."
+    },
+    "favor_box_2": {
+      "pos_mm": [
+        0.0,
+        -20.0,
+        22.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open hollow guest favor box #2 waiting for a ribbon bow."
+    },
+    "favor_box_3": {
+      "pos_mm": [
+        -120.0,
+        -20.0,
+        22.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open hollow guest favor box #3 waiting for a ribbon bow."
+    },
+    "display_plinth": {
+      "pos_mm": [
+        0.0,
+        80.0,
+        14.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Single emerald velvet centerpiece plinth."
+    },
+    "hideaway_bin": {
+      "pos_mm": [
+        250.0,
+        160.0,
+        18.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Hollow dark backstage bin to conceal wrapping clutter."
+    },
+    "prep_mat": {
+      "pos_mm": [
+        -250.0,
+        160.0,
+        4.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Open side prep mat for keeping touch-up tools visible."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(...)` for grasping and `pour_into(src, dst, amount=...)` when pouring spices, liquids, water, or soil."
+}

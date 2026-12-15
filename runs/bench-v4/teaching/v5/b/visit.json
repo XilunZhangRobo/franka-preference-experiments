@@ -1,0 +1,143 @@
+{
+  "visit_idx": 5,
+  "visit_name": "v5_two_person_tea",
+  "profile": "b",
+  "command": "Serve tea to both of us.",
+  "frames": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/teaching/v5/b/clip/clip-00.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/teaching/v5/b/clip/clip-01.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/teaching/v5/b/clip/clip-02.jpg"
+  ],
+  "frame_telemetry": [
+    {
+      "frame": 0,
+      "t_s": 0.0,
+      "eef_mm": [
+        -314.9,
+        -274.0,
+        245.9
+      ],
+      "speed_mps": 0.0,
+      "dist_torso_m": 0.8357,
+      "dist_head_m": 0.8859,
+      "dist_left_hand_m": 0.7504,
+      "dist_right_hand_m": 0.5961,
+      "frontal_cone_deg": 22.1,
+      "props_xy_z_mm": {
+        "tea_cup_1": [
+          -160.0,
+          -160.0,
+          -0.1
+        ],
+        "tea_cup_2": [
+          -60.0,
+          -160.0,
+          -0.1
+        ]
+      },
+      "tag": "start"
+    },
+    {
+      "frame": 1,
+      "t_s": 14.98,
+      "eef_mm": [
+        -149.9,
+        -179.8,
+        180.0
+      ],
+      "speed_mps": 0.0011,
+      "dist_torso_m": 0.6987,
+      "dist_head_m": 0.7837,
+      "dist_left_hand_m": 0.5654,
+      "dist_right_hand_m": 0.4698,
+      "frontal_cone_deg": 12.4,
+      "props_xy_z_mm": {
+        "tea_cup_1": [
+          -1.2,
+          158.7,
+          -0.1
+        ],
+        "tea_cup_2": [
+          -60.0,
+          -160.0,
+          -0.1
+        ]
+      },
+      "tag": "robot_served_host_first"
+    },
+    {
+      "frame": 2,
+      "t_s": 25.54,
+      "eef_mm": [
+        240.1,
+        20.2,
+        131.4
+      ],
+      "speed_mps": 0.0207,
+      "dist_torso_m": 0.5474,
+      "dist_head_m": 0.6744,
+      "dist_left_hand_m": 0.2744,
+      "dist_right_hand_m": 0.4835,
+      "frontal_cone_deg": 26.6,
+      "props_xy_z_mm": {
+        "tea_cup_1": [
+          -1.2,
+          158.7,
+          -0.1
+        ],
+        "tea_cup_2": [
+          239.1,
+          18.7,
+          -0.1
+        ]
+      },
+      "tag": "host_first_accepted"
+    }
+  ],
+  "robot_telemetry": {
+    "n_samples": 638,
+    "duration_s": 25.48,
+    "peak_speed_mps": 0.2186,
+    "mean_moving_speed_mps": 0.1156,
+    "approach_speed_mps": 0.206,
+    "landing_speed_mps": 0.1,
+    "min_torso_clearance_m": 0.3566,
+    "min_head_clearance_m": 0.5307,
+    "min_frontal_clearance_m": 0.3566,
+    "min_hand_clearance_m": 0.204,
+    "frontal_intrusion_fraction": 0.2611,
+    "n_presented": 0,
+    "n_releases": 2,
+    "n_pours": 0,
+    "n_pauses": 0
+  },
+  "human": {
+    "present": true,
+    "seat_xy_m": [
+      0.0,
+      0.5
+    ],
+    "yaw_deg": 0.0,
+    "torso_xyz_m": [
+      0.0,
+      0.5,
+      0.99
+    ],
+    "head_xyz_m": [
+      0.0,
+      0.5,
+      1.29
+    ],
+    "left_hand_xyz_m": [
+      0.165,
+      0.28,
+      0.835
+    ],
+    "right_hand_xyz_m": [
+      -0.165,
+      0.28,
+      0.835
+    ]
+  },
+  "human_reaction": "host_accepted_first_cup"
+}

@@ -1,0 +1,137 @@
+{
+  "task_id": "ep_plant_care",
+  "layout": 0,
+  "command": "Repot and care for my indoor plants on the windowsill.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_plant_care/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_plant_care/L0/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "drop_cloth_mat": {
+      "pos_mm": [
+        -240.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Folded canvas protective drop-cloth mat for messy potting."
+    },
+    "soil_scoop": {
+      "pos_mm": [
+        -110.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Small potting soil canister (pour into `terracotta_pot` via `pour_into`)."
+    },
+    "watering_can": {
+      "pos_mm": [
+        30.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Brass watering can (pour into `terracotta_pot` via `pour_into(..., amount=0.3 or 0.9)`)."
+    },
+    "herb_pot": {
+      "pos_mm": [
+        180.0,
+        -160.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Small potted basil herb to place on the windowsill."
+    },
+    "yellow_leaf": {
+      "pos_mm": [
+        220.0,
+        40.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Detached yellowed leaf resting beside the terracotta pot."
+    },
+    "terracotta_pot": {
+      "pos_mm": [
+        140.0,
+        120.0,
+        52.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Main hollow terracotta planter pot on the windowsill."
+    },
+    "sunbeam_patch": {
+      "pos_mm": [
+        200.0,
+        120.0,
+        4.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Warm sunlit patch directly beside `terracotta_pot` on the sill."
+    },
+    "sill_pedestal_opp": {
+      "pos_mm": [
+        -180.0,
+        120.0,
+        6.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Matching stone windowsill pedestal opposite `terracotta_pot`."
+    },
+    "work_zone": {
+      "pos_mm": [
+        -20.0,
+        20.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Central potting work area in front of the windowsill."
+    },
+    "compost_bin": {
+      "pos_mm": [
+        -250.0,
+        -20.0,
+        18.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Hollow green compost bin for trimmed leaves."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(...)` for grasping and `pour_into(src, dst, amount=...)` when pouring spices, liquids, water, or soil."
+}

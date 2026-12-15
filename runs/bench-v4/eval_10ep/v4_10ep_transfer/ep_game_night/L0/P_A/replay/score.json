@@ -1,0 +1,64 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_game_night/L0/P_A/replay",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_game_night",
+  "layout": 0,
+  "persona": "P_A",
+  "method": "replay",
+  "role": "controller",
+  "request_id": "5d266d31bba13b244fe8379ca16f5b9efc650cdbe659e64e9aafa68b7467790e",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 317,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_A/replay/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_A/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 1978,
+    "duration_s": 79.08,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_A/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 12,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 41999,
+    "output_tokens": 350,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 50.351,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 3,
+    "n_prefs_total": 4,
+    "soc_match": false,
+    "share_match": true,
+    "spill_match": true,
+    "init_match": true,
+    "t_guest_rel": 77.3,
+    "t_host_rel": 62.86,
+    "min_drink_board_m": 0.2742,
+    "max_drink_board_m": 0.2915,
+    "both_on_board": true,
+    "telemetry": {
+      "n_samples": 1977,
+      "duration_s": 79.04,
+      "peak_speed_mps": 0.1991,
+      "mean_moving_speed_mps": 0.1083,
+      "approach_speed_mps": 0.1836,
+      "landing_speed_mps": 0.1,
+      "min_torso_clearance_m": 0.353,
+      "min_head_clearance_m": 0.5399,
+      "min_frontal_clearance_m": 0.353,
+      "min_hand_clearance_m": 0.0912,
+      "frontal_intrusion_fraction": 0.2648,
+      "n_presented": 0,
+      "n_releases": 6,
+      "n_pours": 0,
+      "n_pauses": 0
+    }
+  }
+}

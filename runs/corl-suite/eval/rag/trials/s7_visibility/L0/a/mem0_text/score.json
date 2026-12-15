@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s7_visibility/L0/a/mem0_text",
+  "scenario_id": "s7_visibility",
+  "layout": 0,
+  "profile": "a",
+  "method": "mem0_text",
+  "request_id": "a5fb5e0e72591126e73cda5e0496b61ce784ffba139860b1fc3415e3d4626dc2",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.94,
+    "selected_episodes": [],
+    "selected_principles": [
+      "tidy_small_items_inside_raised_edges"
+    ]
+  },
+  "status": "ok",
+  "account": "The robot placed the TV remote on the left side of the walnut organizer tray. It placed the folded headphones beside it on the right.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L0/a/mem0_text/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L0/a/mem0_text/rollout_strip.jpg",
+  "media": {
+    "frames": 767,
+    "duration_s": 30.63,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L0/a/mem0_text/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14108,
+    "output_tokens": 151,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.274,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "zones": {
+      "item1": "closed",
+      "item2": "closed"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 1.0
+    }
+  }
+}

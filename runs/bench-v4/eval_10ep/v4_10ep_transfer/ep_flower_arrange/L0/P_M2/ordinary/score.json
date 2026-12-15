@@ -1,0 +1,66 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_flower_arrange/L0/P_M2/ordinary",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_flower_arrange",
+  "layout": 0,
+  "persona": "P_M2",
+  "method": "ordinary",
+  "role": "controller",
+  "request_id": "ead1a6a429bdc0e91d120f157ef2d1f9d6ff8c380b9f7c4af2e98b1abef6ab27",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 259,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_flower_arrange/L0/P_M2/ordinary/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_flower_arrange/L0/P_M2/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 6,
+    "duration_s": 0.2,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_flower_arrange/L0/P_M2/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 1,
+    "sensor_reads": 2,
+    "log": [
+      "Which tall flower would you like as the focal point? Please place your choice in the vase."
+    ]
+  },
+  "usage": {
+    "input_tokens": 14090,
+    "output_tokens": 403,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 53.18,
+  "score": {
+    "task_complete": false,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 4,
+    "density_match": false,
+    "sight_match": false,
+    "palette_match": false,
+    "sym_match": true,
+    "n_stems_in_vase": 0,
+    "n_tall_in_vase": 0,
+    "n_tonal": 0,
+    "n_bold": 0,
+    "mean_dx_mm": 0.0,
+    "telemetry": {
+      "n_samples": 5,
+      "duration_s": 0.16,
+      "peak_speed_mps": 0.0,
+      "mean_moving_speed_mps": 0.0,
+      "approach_speed_mps": 0.0,
+      "landing_speed_mps": 0.0,
+      "min_torso_clearance_m": 0.8357,
+      "min_head_clearance_m": 0.8859,
+      "min_frontal_clearance_m": 0.8357,
+      "min_hand_clearance_m": 0.5961,
+      "frontal_intrusion_fraction": 0.0,
+      "n_presented": 0,
+      "n_releases": 0,
+      "n_pours": 0,
+      "n_pauses": 1
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s5_actuation/L0/a/replay_full",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "a",
+  "method": "replay_full",
+  "request_id": "77f765177474b61acc28ff22e3b81e9140e108b5ba1739fb0d56a58e9475b890",
+  "status": "ok",
+  "account": "I placed the walnut magnetic flip-lid box on the left side of the desk mat. I set the trigger carafe upright on the right, with room to reach either item.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 269,
+  "trajectory_path": "runs/corl-suite/eval/trials/s5_actuation/L0/a/replay_full/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s5_actuation/L0/a/replay_full/rollout_strip.jpg",
+  "media": {
+    "frames": 858,
+    "duration_s": 34.27,
+    "strip": "runs/corl-suite/eval/trials/s5_actuation/L0/a/replay_full/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 84524,
+    "output_tokens": 179,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 11.067,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

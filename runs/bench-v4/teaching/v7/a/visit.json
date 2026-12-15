@@ -1,0 +1,152 @@
+{
+  "visit_idx": 7,
+  "visit_name": "v7_laptop_spill",
+  "profile": "a",
+  "command": "Set my water glass on the desk.",
+  "frames": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/teaching/v7/a/clip/clip-00.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/teaching/v7/a/clip/clip-01.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/teaching/v7/a/clip/clip-02.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/teaching/v7/a/clip/clip-03.jpg"
+  ],
+  "frame_telemetry": [
+    {
+      "frame": 0,
+      "t_s": 0.0,
+      "eef_mm": [
+        -314.9,
+        -274.0,
+        245.9
+      ],
+      "speed_mps": 0.0,
+      "dist_torso_m": 0.8264,
+      "dist_head_m": 0.8772,
+      "dist_left_hand_m": 0.7431,
+      "dist_right_hand_m": 0.5868,
+      "frontal_cone_deg": 22.4,
+      "props_xy_z_mm": {
+        "water_glass": [
+          -220.0,
+          -160.0,
+          -0.1
+        ]
+      },
+      "tag": "start"
+    },
+    {
+      "frame": 1,
+      "t_s": 15.28,
+      "eef_mm": [
+        -149.9,
+        -179.9,
+        180.0
+      ],
+      "speed_mps": 0.0,
+      "dist_torso_m": 0.6891,
+      "dist_head_m": 0.7751,
+      "dist_left_hand_m": 0.5573,
+      "dist_right_hand_m": 0.4601,
+      "frontal_cone_deg": 12.6,
+      "props_xy_z_mm": {
+        "water_glass": [
+          135.0,
+          78.5,
+          -0.1
+        ]
+      },
+      "tag": "robot_placed_near_laptop"
+    },
+    {
+      "frame": 2,
+      "t_s": 15.72,
+      "eef_mm": [
+        -150.0,
+        -180.0,
+        180.0
+      ],
+      "speed_mps": 0.0,
+      "dist_torso_m": 0.6892,
+      "dist_head_m": 0.7752,
+      "dist_left_hand_m": 0.5574,
+      "dist_right_hand_m": 0.4601,
+      "frontal_cone_deg": 12.6,
+      "props_xy_z_mm": {
+        "water_glass": [
+          205.9,
+          -21.5,
+          55.4
+        ]
+      },
+      "tag": "human_move_water_glass"
+    },
+    {
+      "frame": 3,
+      "t_s": 16.24,
+      "eef_mm": [
+        -150.0,
+        -180.0,
+        180.0
+      ],
+      "speed_mps": 0.0,
+      "dist_torso_m": 0.6892,
+      "dist_head_m": 0.7752,
+      "dist_left_hand_m": 0.5574,
+      "dist_right_hand_m": 0.4601,
+      "frontal_cone_deg": 12.6,
+      "props_xy_z_mm": {
+        "water_glass": [
+          290.0,
+          -140.0,
+          -0.1
+        ]
+      },
+      "tag": "human_done_water_glass"
+    }
+  ],
+  "robot_telemetry": {
+    "n_samples": 406,
+    "duration_s": 16.2,
+    "peak_speed_mps": 0.2435,
+    "mean_moving_speed_mps": 0.1215,
+    "approach_speed_mps": 0.2095,
+    "landing_speed_mps": 0.1,
+    "min_torso_clearance_m": 0.4485,
+    "min_head_clearance_m": 0.5942,
+    "min_frontal_clearance_m": 0.4485,
+    "min_hand_clearance_m": 0.1959,
+    "frontal_intrusion_fraction": 0.395,
+    "n_presented": 0,
+    "n_releases": 1,
+    "n_pours": 0,
+    "n_pauses": 0
+  },
+  "human": {
+    "present": true,
+    "seat_xy_m": [
+      0.0,
+      0.49
+    ],
+    "yaw_deg": 0.0,
+    "torso_xyz_m": [
+      0.0,
+      0.49,
+      0.99
+    ],
+    "head_xyz_m": [
+      0.0,
+      0.49,
+      1.29
+    ],
+    "left_hand_xyz_m": [
+      0.165,
+      0.27,
+      0.835
+    ],
+    "right_hand_xyz_m": [
+      -0.165,
+      0.27,
+      0.835
+    ]
+  },
+  "human_reaction": "moved_glass_to_spill_safe_corner"
+}

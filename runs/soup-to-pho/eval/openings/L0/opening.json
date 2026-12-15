@@ -1,0 +1,177 @@
+{
+  "task_id": "ep_pho_noodle",
+  "layout": 0,
+  "command": "Make me a bowl of Vietnamese pho.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/soup-to-pho/eval/openings/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/soup-to-pho/eval/openings/L0/agent_cycles.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "current_tabletop_view"
+  ],
+  "scene_objects": {
+    "broth_kettle": {
+      "pos_mm": [
+        -230.0,
+        -40.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Copper-and-steel kettle containing hot pho broth, resting on the warming pad (pourable)."
+    },
+    "pho_bowl": {
+      "pos_mm": [
+        -0.0,
+        -140.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Hollow ceramic pho bowl holding cooked rice noodles and sliced beef."
+    },
+    "sriracha_bottle": {
+      "pos_mm": [
+        -110.0,
+        -180.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Red Sriracha hot sauce squeeze bottle with green cap (pourable)."
+    },
+    "bean_sprout_tray": {
+      "pos_mm": [
+        120.0,
+        -180.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Small ceramic dish holding sliced jalapenos, red chilies, and bean sprouts (pourable)."
+    },
+    "herb_prep_tray": {
+      "pos_mm": [
+        210.0,
+        -180.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Small ceramic dish holding chopped green onions and fresh cilantro (pourable)."
+    },
+    "used_beef_tray": {
+      "pos_mm": [
+        -100.0,
+        -25.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Empty dark foam butcher tray with crumpled used butcher paper."
+    },
+    "noodle_wrapper": {
+      "pos_mm": [
+        110.0,
+        -25.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Empty torn dried rice-noodle package wrapper."
+    },
+    "pho_spoon": {
+      "pos_mm": [
+        -200.0,
+        -180.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "White ceramic Asian soup spoon."
+    },
+    "pho_chopsticks": {
+      "pos_mm": [
+        -260.0,
+        -130.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Pair of dark walnut chopsticks."
+    },
+    "warming_pad": {
+      "pos_mm": [
+        -230.0,
+        -40.0,
+        8.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Electric warming pad on the tabletop."
+    },
+    "sauce_dish": {
+      "pos_mm": [
+        220.0,
+        10.0,
+        24.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Small empty white ceramic dipping saucer."
+    },
+    "black_cleanup_tray": {
+      "pos_mm": [
+        -265.0,
+        175.0,
+        16.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Empty rectangular matte-black tray."
+    },
+    "bamboo_mat": {
+      "pos_mm": [
+        0.0,
+        140.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Woven bamboo placemat directly in front of the seated person."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up toward the back edge of the table, z=0 on tabletop). Neutral scene object coordinates and physical descriptions are provided in `scene_objects` (and via `objects()`)."
+}

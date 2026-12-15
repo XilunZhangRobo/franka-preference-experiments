@@ -39,6 +39,18 @@ def apply_uv(obj, coords):
     layer.data.foreach_set("uv", np.ascontiguousarray(coords, dtype=np.float32).ravel())
 
 
+def box_uv(obj):
+    """Match the MuJoCo 2-D texture projection on a unit cube before scaling."""
+    data = obj.data
+    layer = data.uv_layers.active or data.uv_layers.new()
+    for face in data.polygons:
+        normal_axis = max(range(3), key=lambda axis: abs(face.normal[axis]))
+        u, v = ((1, 2), (0, 2), (0, 1))[normal_axis]
+        for index in face.loop_indices:
+            vertex = data.vertices[data.loops[index].vertex_index].co
+            layer.data[index].uv = ((vertex[u] + 1) / 2, (vertex[v] + 1) / 2)
+
+
 def principled(name, rgba, rough=0.55, metal=0.0, texture=None, wood=False, alpha=False):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
@@ -117,6 +129,7 @@ def geometry(m, i):
     if kind == typ.mjGEOM_BOX:
         bpy.ops.mesh.primitive_cube_add(size=2)
         obj = bpy.context.object
+        box_uv(obj)
         obj.data.transform(Matrix.Diagonal([*size, 1]))
         width = min(0.0022, min(size) * 0.14)
     elif kind == typ.mjGEOM_CYLINDER:
@@ -328,15 +341,25 @@ class Cycles:
                 (Vector((0, 0.05, 0.85)) - light.location).to_track_quat("-Z", "Y").to_euler()
             )
 
-    def frame(self, path):
+    def update_pose(self):
         m, d = self.p.model, self.p.data
         mujoco.mjv_updateScene(
             m, d, self.opt, None, self.cam, mujoco.mjtCatBit.mjCAT_ALL, self.mjscene
         )
+        # Reassigning a constant transform invalidates Blender's geometry cache,
+        # including the bevels on the furniture. Only tag geometry that moved.
+        geom_pose = np.column_stack((d.geom_xpos, d.geom_xmat))
+        previous = getattr(self, "_previous_geom_pose", None)
+        moved = None if previous is None else np.any(previous != geom_pose, axis=1)
         for i, obj in self.objects.items():
-            obj.matrix_world = pose(d.geom_xpos[i], d.geom_xmat[i])
+            if moved is None or moved[i]:
+                obj.matrix_world = pose(d.geom_xpos[i], d.geom_xmat[i])
+        self._previous_geom_pose = geom_pose
         xyz = self.mjscene.skinvert.reshape(-1, 3)
+        skin_moved = not np.array_equal(getattr(self, "_previous_skin", None), xyz)
         for i, obj in enumerate(self.skins):
+            if not skin_moved:
+                continue
             a = m.skin_vertadr[i]
             obj.data.vertices.foreach_set("co", xyz[a : a + len(obj.data.vertices)].ravel())
             obj.data.update()
@@ -344,8 +367,10 @@ class Cycles:
             light.location = d.light_xpos[i]
             light.rotation_euler = Vector(d.light_xdir[i]).to_track_quat("-Z", "Y").to_euler()
             light.data.energy = 12.0 if m.light_active[i] else 0.0
-        for hair in self.hair:
-            hair.update(d)
+        if skin_moved:
+            self._previous_skin = xyz.copy()
+            for hair in self.hair:
+                hair.update(d)
         camid = self.cam.fixedcamid
         self.camera.matrix_world = pose(d.cam_xpos[camid], d.cam_xmat[camid])
         bpy.context.view_layer.update()
@@ -368,6 +393,10 @@ class Cycles:
         error = float(max(errors))
         if error > 0.02:
             raise ValueError(f"Camera projection drift {error} pixels")
+        return error
+
+    def frame(self, path):
+        error = self.update_pose()
         self.scene.render.filepath = str(path)
         result = bpy.ops.render.render(write_still=True)
         if "FINISHED" not in result:

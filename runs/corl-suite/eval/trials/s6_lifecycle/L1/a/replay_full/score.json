@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s6_lifecycle/L1/a/replay_full",
+  "scenario_id": "s6_lifecycle",
+  "layout": 1,
+  "profile": "a",
+  "method": "replay_full",
+  "request_id": "d586d19d84baf8c34333371b29659cd42f190d8b87e529d75d704b1cb8eed181",
+  "status": "ok",
+  "account": "I set the dock holding four rechargeable AA batteries on the left side of the serving mat. I placed the steel mesh tea infuser on the right, leaving room beside it for your mug.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 263,
+  "trajectory_path": "runs/corl-suite/eval/trials/s6_lifecycle/L1/a/replay_full/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s6_lifecycle/L1/a/replay_full/rollout_strip.jpg",
+  "media": {
+    "frames": 717,
+    "duration_s": 28.62,
+    "strip": "runs/corl-suite/eval/trials/s6_lifecycle/L1/a/replay_full/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 84452,
+    "output_tokens": 161,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 14.198,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "rechargeable_nimh_dock": 1.0,
+      "alkaline_aa_pack": 1.0,
+      "steel_mesh_infuser": 1.0,
+      "paper_tea_pouches": 1.0
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s7_visibility/L0/b/mem0_text",
+  "scenario_id": "s7_visibility",
+  "layout": 0,
+  "profile": "b",
+  "method": "mem0_text",
+  "request_id": "f28b9355656046e387e36c505ac8e4f2bcbe8680c15d535cbed86e9fee8eb61f",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.95,
+    "selected_episodes": [],
+    "selected_principles": [
+      "keep_everyday_items_on_open_surfaces"
+    ]
+  },
+  "status": "ok",
+  "account": "I placed the TV remote on the left side of the sofa armrest. I set the folded headphones on the right, within reach of the couch.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L0/b/mem0_text/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L0/b/mem0_text/rollout_strip.jpg",
+  "media": {
+    "frames": 822,
+    "duration_s": 32.81,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s7_visibility/L0/b/mem0_text/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14084,
+    "output_tokens": 177,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.676,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "zones": {
+      "item1": "open",
+      "item2": "open"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 1.0
+    }
+  }
+}

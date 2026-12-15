@@ -1,0 +1,1 @@
+Use the person’s shoulders and hands as landmarks as their seat rotates. For an object with a one-handed grip, place it within reach of their right hand, on the nearby coaster when appropriate, and turn the grip toward that hand. For an item used from the front or with both hands, place it close to their table edge, centered between their hands.

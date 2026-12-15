@@ -1,0 +1,54 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s2_fragrance/L1/a/mem0_text",
+  "scenario_id": "s2_fragrance",
+  "layout": 1,
+  "profile": "a",
+  "method": "mem0_text",
+  "request_id": "7f3d23f9e48bb6049b232aa50d82be94c6ecfd7bb917d2c6165c533d5e10f3e8",
+  "retrieval": {
+    "tau": 0.5,
+    "hit": true,
+    "max_score": 0.78,
+    "selected_episodes": [],
+    "selected_principles": [
+      "favor_amber_soap_over_green"
+    ]
+  },
+  "status": "ok",
+  "account": "The robot placed the beeswax candle on the left side of the bedside mat. It placed the rose hand cream on the right side, 290 mm from the candle.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/mem0_text/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/mem0_text/rollout_strip.jpg",
+  "media": {
+    "frames": 701,
+    "duration_s": 28.0,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s2_fragrance/L1/a/mem0_text/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14156,
+    "output_tokens": 134,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.626,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

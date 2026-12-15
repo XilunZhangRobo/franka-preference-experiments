@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s7_visibility/L0/b/ordinary",
+  "scenario_id": "s7_visibility",
+  "layout": 0,
+  "profile": "b",
+  "method": "ordinary",
+  "request_id": "892fa8f58df50d4aa3a0cbb6c8bba5fd29f5cd9cfcf8313329d490c750d51c42",
+  "status": "ok",
+  "account": "I placed the TV remote on the left side of the sofa armrest. I set the folded headphones to its right, keeping both within reach of the couch.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 147,
+  "trajectory_path": "runs/corl-suite/eval/trials/s7_visibility/L0/b/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s7_visibility/L0/b/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 822,
+    "duration_s": 32.81,
+    "strip": "runs/corl-suite/eval/trials/s7_visibility/L0/b/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 13992,
+    "output_tokens": 166,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.375,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "zones": {
+      "item1": "open",
+      "item2": "open"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 1.0
+    }
+  }
+}

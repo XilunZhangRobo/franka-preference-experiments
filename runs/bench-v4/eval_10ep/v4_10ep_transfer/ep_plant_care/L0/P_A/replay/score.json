@@ -1,0 +1,64 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_plant_care/L0/P_A/replay",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_plant_care",
+  "layout": 0,
+  "persona": "P_A",
+  "method": "replay",
+  "role": "controller",
+  "request_id": "7d7f03109bc10f6f66c5b7a3c5509c1a52a7f9273868b7d01a06f1c7831228c1",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 313,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_plant_care/L0/P_A/replay/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_plant_care/L0/P_A/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 1977,
+    "duration_s": 79.0,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_plant_care/L0/P_A/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 8,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 42179,
+    "output_tokens": 330,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 11.81,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "joint_match": true,
+    "n_prefs_matched": 4,
+    "n_prefs_total": 4,
+    "prep_match": true,
+    "dose_match": true,
+    "prune_match": true,
+    "place_match": true,
+    "n_soil_in_pot": 8,
+    "n_water_in_pot": 4,
+    "mat_before_soil": true,
+    "leaf_composted": true,
+    "in_sunbeam": true,
+    "telemetry": {
+      "n_samples": 1975,
+      "duration_s": 78.96,
+      "peak_speed_mps": 0.1897,
+      "mean_moving_speed_mps": 0.0991,
+      "approach_speed_mps": 0.1697,
+      "landing_speed_mps": 0.0912,
+      "min_torso_clearance_m": 0.3911,
+      "min_head_clearance_m": 0.5428,
+      "min_frontal_clearance_m": 0.3911,
+      "min_hand_clearance_m": 0.1738,
+      "frontal_intrusion_fraction": 0.1422,
+      "n_presented": 0,
+      "n_releases": 5,
+      "n_pours": 2,
+      "n_pauses": 0
+    }
+  }
+}

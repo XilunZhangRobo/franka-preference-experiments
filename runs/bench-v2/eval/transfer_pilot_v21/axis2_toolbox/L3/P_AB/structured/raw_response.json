@@ -1,0 +1,21 @@
+{
+  "request_id": "6ddb2ea8b96eb6b5f6050d54ab40cc1e83676fc89aacfd8dca2d7b38eeea0b10",
+  "status": "ok",
+  "model": "gpt-6.2-astra",
+  "reply": {
+    "program": "box = surface('metric', 463, 165)\nmat = surface('metric', 186, 236)\nif box is not None and mat is not None:\n    bx, by, top = box\n    mx, my, mz = mat\n    if top > 0 and mz >= 0:\n        grip = top * 0.5\n        grasp_at(bx, by, grip, yaw=90, approach_dz_mm=90, speed_mps=0.10)\n        move_waypoints([[bx, my, grip + 90, 0, 0, 90], [mx, my, grip + 90, 0, 0, 90]], speed_mps=0.15)\n        place_at(mx, my, mz + grip, yaw=90, approach_dz_mm=90, open_gap_mm=76, approach_speed_mps=0.10, release_speed_mps=0.05)",
+    "account": "The participant faces the table from the top edge, so the blue box is near their left hand on camera-right and the cork mat is on their right. The gripper closes across the box from the sides, then carries it away from the fingertips before crossing to the mat’s center. The carry uses 0.15 m/s and the landing slows to 0.05 m/s before release and vertical withdrawal."
+  },
+  "raw_text": "{\n  \"program\": \"box = surface('metric', 463, 165)\\nmat = surface('metric', 186, 236)\\nif box is not None and mat is not None:\\n    bx, by, top = box\\n    mx, my, mz = mat\\n    if top > 0 and mz >= 0:\\n        grip = top * 0.5\\n        grasp_at(bx, by, grip, yaw=90, approach_dz_mm=90, speed_mps=0.10)\\n        move_waypoints([[bx, my, grip + 90, 0, 0, 90], [mx, my, grip + 90, 0, 0, 90]], speed_mps=0.15)\\n        place_at(mx, my, mz + grip, yaw=90, approach_dz_mm=90, open_gap_mm=76, approach_speed_mps=0.10, release_speed_mps=0.05)\",\n  \"account\": \"The participant faces the table from the top edge, so the blue box is near their left hand on camera-right and the cork mat is on their right. The gripper closes across the box from the sides, then carries it away from the fingertips before crossing to the mat’s center. The carry uses 0.15 m/s and the landing slows to 0.05 m/s before release and vertical withdrawal.\"\n}",
+  "thread_id": "01a25491-f63f-7591-8c68-b27a63a0a850",
+  "usage": {
+    "input_tokens": 13245,
+    "output_tokens": 305,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 10.986,
+  "responded_at": "2026-12-08T07:33:12.435040Z",
+  "error": null,
+  "reasoning_trace": [],
+  "events_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/.sol_bridge/traces/6ddb2ea8b96eb6b5f6050d54ab40cc1e83676fc89aacfd8dca2d7b38eeea0b10.events.jsonl"
+}

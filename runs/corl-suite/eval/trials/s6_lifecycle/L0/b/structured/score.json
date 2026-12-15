@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s6_lifecycle/L0/b/structured",
+  "scenario_id": "s6_lifecycle",
+  "layout": 0,
+  "profile": "b",
+  "method": "structured",
+  "request_id": "8488bcb07473842c58c7ddc35d6523231193091309e26c6573cf9c64c5fa2a98",
+  "status": "ok",
+  "account": "I set the alkaline AA pack on the left side of the mat and the carton of paper tea pouches on the right. The mug was not visible, so I could not verify that the pouches were beside it.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 274,
+  "trajectory_path": "runs/corl-suite/eval/trials/s6_lifecycle/L0/b/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s6_lifecycle/L0/b/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 711,
+    "duration_s": 28.37,
+    "strip": "runs/corl-suite/eval/trials/s6_lifecycle/L0/b/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14185,
+    "output_tokens": 198,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 6.777,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": false,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "rechargeable_nimh_dock": 1.0,
+      "alkaline_aa_pack": 1.0,
+      "steel_mesh_infuser": 1.0,
+      "paper_tea_pouches": 1.0
+    }
+  }
+}

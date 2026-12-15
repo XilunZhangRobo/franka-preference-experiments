@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s3_material/L1/a/frozen_visual_rag",
+  "scenario_id": "s3_material",
+  "layout": 1,
+  "profile": "a",
+  "method": "frozen_visual_rag",
+  "request_id": "5ee2963edc68aec39d1ac1b10b264b07af4c4127afea5984cf8fc9e648dd36d8",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7219,
+    "selected_episodes": [
+      "matt_ep_02",
+      "matt_ep_10",
+      "matt_ep_19"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I placed the forest-green merino wool throw on the right side of the bedroom tray. I placed the burgundy silk sleep mask on the left, leaving a clear gap between them.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/a/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/a/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 856,
+    "duration_s": 34.2,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L1/a/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24106,
+    "output_tokens": 377,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 12.587,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": false,
+    "n_prefs_matched": 0,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

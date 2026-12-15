@@ -1,0 +1,163 @@
+{
+  "task_id": "ep_dinner_resume",
+  "layout": 0,
+  "command": "Clear the table for dinner—we'll pick this back up later.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_dinner_resume/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/bench-v4/openings/ep_dinner_resume/L0/agent.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "agent_oblique"
+  ],
+  "human_present": true,
+  "scene_objects": {
+    "blueprint_tile": {
+      "pos_mm": [
+        -60.0,
+        50.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Open hardcover architectural sketchbook currently in use on the dining zone."
+    },
+    "brass_caliper": {
+      "pos_mm": [
+        50.0,
+        50.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Brass architectural drafting compass and wood pencil paired with the sketchbook."
+    },
+    "project_box": {
+      "pos_mm": [
+        -0.0,
+        -40.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Open matte-black artist watercolor tin palette currently in use on the dining zone."
+    },
+    "keepsake_compass": {
+      "pos_mm": [
+        -90.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Antique open-face brass family keepsake pocket compass."
+    },
+    "glass_carafe": {
+      "pos_mm": [
+        90.0,
+        -150.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Hand-blown clear crystal water decanter."
+    },
+    "dinner_plate": {
+      "pos_mm": [
+        220.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Gold-rimmed porcelain dinner plate ready to set on the cleared dining zone."
+    },
+    "dinner_fork": {
+      "pos_mm": [
+        -220.0,
+        -170.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Stainless steel dinner fork."
+    },
+    "project_caddy_tray": {
+      "pos_mm": [
+        -240.0,
+        -20.0,
+        12.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Side walnut artist carrying tray where an unfinished sketching WIP can rest intact."
+    },
+    "bin_tools": {
+      "pos_mm": [
+        -240.0,
+        160.0,
+        18.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Woven slate felt storage basket for drafting tools."
+    },
+    "bin_parts": {
+      "pos_mm": [
+        240.0,
+        160.0,
+        18.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Woven linen storage basket for sketchbooks and art supplies."
+    },
+    "padded_bay": {
+      "pos_mm": [
+        240.0,
+        -20.0,
+        14.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Single small emerald velvet cushioned bay (fits one delicate item)."
+    },
+    "dining_zone": {
+      "pos_mm": [
+        0.0,
+        50.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Central dining table zone to clear and set for dinner."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y up, z=0 on tabletop). Neutral scene object coordinates & regions are provided in `scene_objects` (and via `objects()`). Use `grasp_object(...)` for grasping and `pour_into(src, dst, amount=...)` when pouring spices, liquids, water, or soil."
+}

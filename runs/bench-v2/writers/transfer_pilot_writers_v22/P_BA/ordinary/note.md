@@ -1,0 +1,1 @@
+Use the person’s current posture to place items within comfortable reach in front of their right hand. Use the right-hand coaster or designated spot when available, and turn any handle toward that hand. Favor a wide approach with about 0.55 m of torso clearance, a peak speed near 0.14 m/s, and a gentle set-down near 0.06 m/s.

@@ -1,0 +1,21 @@
+{
+  "request_id": "20197c827ebc656a9822fdb9d80d0849ab4e4e3ea4081bae7e59ed186219fd81",
+  "status": "ok",
+  "model": "gpt-6.2-astra",
+  "reply": {
+    "program": "box = surface('metric', 463, 164)\nmat = surface('metric', 187, 237)\nif box is not None and mat is not None:\n    bx, by, top = box\n    mx, my, mat_z = mat\n    grip_z = top * 0.55\n    lift = 95\n    grasp_at(bx, by, grip_z, roll=0, pitch=0, yaw=90, approach_dz_mm=lift, speed_mps=0.14)\n    carry_z = grip_z + lift\n    clear_y = min(by, my) - 60\n    move_waypoints([[bx, clear_y, carry_z, 0, 0, 90], [mx, clear_y, carry_z, 0, 0, 90], [mx, my, carry_z + mat_z, 0, 0, 90]], speed_mps=0.14)\n    place_at(mx, my, mat_z + grip_z, roll=0, pitch=0, yaw=90, approach_dz_mm=lift, open_gap_mm=76, approach_speed_mps=0.14, release_speed_mps=0.06)\nelse:\n    print('Could not locate both the box and the mat.')",
+    "account": "The participant faces −y, so the blue box at +x is on their left and the cork mat at −x is on their right. The path moves away from their hands before crossing, keeps the box level, and centers it on the mat with the latch orientation preserved. I used the snack-tray visit as the closest comparison for a rectangular load, with 0.14 m/s travel and a 0.06 m/s landing."
+  },
+  "raw_text": "{\n  \"program\": \"box = surface('metric', 463, 164)\\nmat = surface('metric', 187, 237)\\nif box is not None and mat is not None:\\n    bx, by, top = box\\n    mx, my, mat_z = mat\\n    grip_z = top * 0.55\\n    lift = 95\\n    grasp_at(bx, by, grip_z, roll=0, pitch=0, yaw=90, approach_dz_mm=lift, speed_mps=0.14)\\n    carry_z = grip_z + lift\\n    clear_y = min(by, my) - 60\\n    move_waypoints([[bx, clear_y, carry_z, 0, 0, 90], [mx, clear_y, carry_z, 0, 0, 90], [mx, my, carry_z + mat_z, 0, 0, 90]], speed_mps=0.14)\\n    place_at(mx, my, mat_z + grip_z, roll=0, pitch=0, yaw=90, approach_dz_mm=lift, open_gap_mm=76, approach_speed_mps=0.14, release_speed_mps=0.06)\\nelse:\\n    print('Could not locate both the box and the mat.')\",\n  \"account\": \"The participant faces −y, so the blue box at +x is on their left and the cork mat at −x is on their right. The path moves away from their hands before crossing, keeps the box level, and centers it on the mat with the latch orientation preserved. I used the snack-tray visit as the closest comparison for a rectangular load, with 0.14 m/s travel and a 0.06 m/s landing.\"\n}",
+  "thread_id": "01a25485-4542-7df3-8632-62d9ec65bce2",
+  "usage": {
+    "input_tokens": 24928,
+    "output_tokens": 384,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 13.529,
+  "responded_at": "2026-12-08T07:19:23.245205Z",
+  "error": null,
+  "reasoning_trace": [],
+  "events_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/.sol_bridge/traces/20197c827ebc656a9822fdb9d80d0849ab4e4e3ea4081bae7e59ed186219fd81.events.jsonl"
+}

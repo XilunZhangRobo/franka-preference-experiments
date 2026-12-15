@@ -1,0 +1,52 @@
+{
+  "trial_key": "corl_v6_eval/s4_reach_load/L1/b/ordinary",
+  "scenario_id": "s4_reach_load",
+  "layout": 1,
+  "profile": "b",
+  "method": "ordinary",
+  "request_id": "024f723040381265b505afa1e9a51f0ba7414b55dccf5d939df3df30aa3ed1fc",
+  "status": "ok",
+  "account": "The robot placed the fleece roll on the lower left and the empty cardboard box on the lower right. It then placed the cast-iron pot on the upper left and the hardcover books on the upper right.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 306,
+  "trajectory_path": "runs/corl-suite/eval/trials/s4_reach_load/L1/b/ordinary/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s4_reach_load/L1/b/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 2077,
+    "duration_s": 83.02,
+    "strip": "runs/corl-suite/eval/trials/s4_reach_load/L1/b/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 8,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14158,
+    "output_tokens": 265,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.18,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "tiers": {
+      "heavy1": "high",
+      "light1": "low",
+      "heavy2": "high",
+      "light2": "low"
+    },
+    "upright": {
+      "printer_paper_ream": 1.0,
+      "empty_mailer_box": 1.0,
+      "cast_iron_pot": 1.0,
+      "light_fleece_roll": 1.0
+    }
+  }
+}

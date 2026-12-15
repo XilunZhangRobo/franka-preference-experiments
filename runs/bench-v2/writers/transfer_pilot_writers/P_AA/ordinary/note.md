@@ -1,0 +1,1 @@
+Use the person’s shoulders to judge left and right as their seat turns. For a handled vessel, favor the coaster by their left hand and turn the handle outward for a left-handed grasp. For an unhandled item like a bowl or tray, favor the tabletop area on their right. The visits give clearer evidence about placement than about preferred speed or clearance.

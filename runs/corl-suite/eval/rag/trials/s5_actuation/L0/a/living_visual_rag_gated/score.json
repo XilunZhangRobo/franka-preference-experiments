@@ -1,0 +1,59 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s5_actuation/L0/a/living_visual_rag_gated",
+  "scenario_id": "s5_actuation",
+  "layout": 0,
+  "profile": "a",
+  "method": "living_visual_rag_gated",
+  "request_id": "e10fb23239a389afca09f41dd52bdfb10af56f8bc9d89282bc228a575c577bd5",
+  "retrieval": {
+    "tau": 0.675,
+    "hit": true,
+    "max_score": 0.89,
+    "selected_episodes": [
+      "matt_ep_05",
+      "matt_ep_12",
+      "matt_ep_13",
+      "matt_ep_19"
+    ],
+    "selected_principles": [
+      "prefer_projecting_dispenser_for_set_out"
+    ]
+  },
+  "status": "ok",
+  "account": "I placed the one-touch water carafe on the right half of the desk mat. I placed the walnut magnetic flip-lid organizer on the left half.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/a/living_visual_rag_gated/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/a/living_visual_rag_gated/rollout_strip.jpg",
+  "media": {
+    "frames": 825,
+    "duration_s": 32.95,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L0/a/living_visual_rag_gated/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 27426,
+    "output_tokens": 152,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 7.277,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

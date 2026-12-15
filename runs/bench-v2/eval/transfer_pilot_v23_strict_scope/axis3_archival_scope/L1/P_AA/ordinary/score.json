@@ -1,0 +1,63 @@
+{
+  "trial_key": "transfer_pilot_v23_strict_scope/axis3_archival_scope/L1/P_AA/ordinary",
+  "experiment": "transfer_pilot_v23_strict_scope",
+  "task_id": "axis3_archival_scope",
+  "layout": 1,
+  "persona": "P_AA",
+  "method": "ordinary",
+  "role": "controller",
+  "request_id": "df5debe082a1ffd301cc8cefadc536bcf63df1bf51bb847b60524f635c9e55c0",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 837,
+  "trajectory_path": "runs/bench-v2/eval/transfer_pilot_v23_strict_scope/axis3_archival_scope/L1/P_AA/ordinary/trajectory.npz",
+  "strip_path": "runs/bench-v2/eval/transfer_pilot_v23_strict_scope/axis3_archival_scope/L1/P_AA/ordinary/rollout_strip.jpg",
+  "media": {
+    "frames": 2151,
+    "duration_s": 85.98,
+    "strip": "runs/bench-v2/eval/transfer_pilot_v23_strict_scope/axis3_archival_scope/L1/P_AA/ordinary/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 16,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14052,
+    "output_tokens": 517,
+    "cached_input_tokens": 3840
+  },
+  "elapsed_s": 13.767,
+  "score": {
+    "task_complete": true,
+    "preference_match": true,
+    "profile": "a",
+    "choice": "taxonomic_concealed",
+    "zones": {
+      "circuit_board": "electronics_bin",
+      "solder_spool": "consumables_bin",
+      "sensor_pod": "electronics_bin",
+      "tape_roll": "consumables_bin"
+    },
+    "on_mat_count": 0,
+    "workflow_pair_max_mm": 519.1,
+    "taxonomic_pair_min_mm": 79.8,
+    "min_object_sep_mm": 79.8,
+    "telemetry": {
+      "n_samples": 2149,
+      "duration_s": 85.92,
+      "peak_speed_mps": 0.17,
+      "mean_moving_speed_mps": 0.0823,
+      "approach_speed_mps": 0.1343,
+      "landing_speed_mps": 0.06,
+      "min_torso_clearance_m": 0.4044,
+      "min_head_clearance_m": 0.5655,
+      "min_frontal_clearance_m": 0.4044,
+      "min_hand_clearance_m": 0.1287,
+      "frontal_intrusion_fraction": 0.2427,
+      "n_presented": 0,
+      "n_releases": 4,
+      "n_pauses": 0
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "trial_key": "v4_10ep_transfer/ep_game_night/L0/P_M1/structured",
+  "experiment": "v4_10ep_transfer",
+  "task_id": "ep_game_night",
+  "layout": 0,
+  "persona": "P_M1",
+  "method": "structured",
+  "role": "controller",
+  "request_id": "5879e54294c8f4885a4c648700759435cf58e2b47baca13b594c82293c1138e7",
+  "status": "ok",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 403,
+  "trajectory_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_M1/structured/trajectory.npz",
+  "strip_path": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_M1/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 2303,
+    "duration_s": 92.06,
+    "strip": "runs/bench-v4/eval_10ep/v4_10ep_transfer/ep_game_night/L0/P_M1/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 11,
+    "sensor_reads": 1,
+    "log": [
+      "Please move your hand clear of the east outer coaster and confirm when I can set down your drink."
+    ]
+  },
+  "usage": {
+    "input_tokens": 15671,
+    "output_tokens": 398,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 108.551,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 4,
+    "soc_match": false,
+    "share_match": true,
+    "spill_match": true,
+    "init_match": false,
+    "t_guest_rel": 89.9,
+    "t_host_rel": 70.3,
+    "min_drink_board_m": 0.272,
+    "max_drink_board_m": 0.2929,
+    "both_on_board": true,
+    "telemetry": {
+      "n_samples": 2301,
+      "duration_s": 92.0,
+      "peak_speed_mps": 0.1398,
+      "mean_moving_speed_mps": 0.0823,
+      "approach_speed_mps": 0.1326,
+      "landing_speed_mps": 0.07,
+      "min_torso_clearance_m": 0.3756,
+      "min_head_clearance_m": 0.5462,
+      "min_frontal_clearance_m": 0.3756,
+      "min_hand_clearance_m": 0.0912,
+      "frontal_intrusion_fraction": 0.3325,
+      "n_presented": 0,
+      "n_releases": 5,
+      "n_pours": 0,
+      "n_pauses": 1
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s3_material/L0/b/frozen_visual_rag",
+  "scenario_id": "s3_material",
+  "layout": 0,
+  "profile": "b",
+  "method": "frozen_visual_rag",
+  "request_id": "f354ac69d21250a87cdb0f385d55ecc799aa3650ebe6b6fc4f7a16c409a6f60d",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.7063,
+    "selected_episodes": [
+      "xilun_ep_02",
+      "xilun_ep_05",
+      "xilun_ep_06"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "The robot placed the mustard-gold acrylic throw on the left side of the bedroom tray. It placed the ice-blue polyester sleep mask separately on the right.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L0/b/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L0/b/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 907,
+    "duration_s": 36.24,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s3_material/L0/b/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24094,
+    "output_tokens": 205,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.479,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": false,
+    "n_prefs_matched": 0,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "acrylic_knit_throw": 1.0,
+      "merino_wool_throw": 1.0,
+      "polyester_sleep_mask": 1.0,
+      "mulberry_silk_mask": 1.0
+    }
+  }
+}

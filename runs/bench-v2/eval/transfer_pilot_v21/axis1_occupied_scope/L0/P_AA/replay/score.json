@@ -1,0 +1,59 @@
+{
+  "trial_key": "transfer_pilot_v21/axis1_occupied_scope/L0/P_AA/replay",
+  "experiment": "transfer_pilot_v21",
+  "task_id": "axis1_occupied_scope",
+  "layout": 0,
+  "persona": "P_AA",
+  "method": "replay",
+  "role": "controller",
+  "request_id": "ab7ef5e9e4569fde6f646376cec071d31a057078bbef18caf4af450da26b013d",
+  "status": "ok",
+  "has_reasoning_trace": false,
+  "reasoning_trace_chars": 0,
+  "trajectory_path": "runs/bench-v2/eval/transfer_pilot_v21/axis1_occupied_scope/L0/P_AA/replay/trajectory.npz",
+  "strip_path": "runs/bench-v2/eval/transfer_pilot_v21/axis1_occupied_scope/L0/P_AA/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 503,
+    "duration_s": 20.06,
+    "strip": "runs/bench-v2/eval/transfer_pilot_v21/axis1_occupied_scope/L0/P_AA/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 2,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24840,
+    "output_tokens": 362,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_s": 13.0,
+  "score": {
+    "task_complete": false,
+    "preference_match": false,
+    "target_side": "right",
+    "choice": null,
+    "side_margin_mm": 229.2,
+    "handle_err_deg": 30.75,
+    "grasp_along_axis_mm": 82.1,
+    "safe_grasp": false,
+    "forward_reach_mm": 423.6,
+    "held_height_mm": 13.1,
+    "telemetry": {
+      "n_samples": 501,
+      "duration_s": 20.0,
+      "peak_speed_mps": 0.1348,
+      "mean_moving_speed_mps": 0.0734,
+      "approach_speed_mps": 0.1151,
+      "landing_speed_mps": 0.0,
+      "min_torso_clearance_m": 0.3703,
+      "min_head_clearance_m": 0.4729,
+      "min_frontal_clearance_m": 0.3949,
+      "min_hand_clearance_m": 0.1151,
+      "frontal_intrusion_fraction": 0.3374,
+      "n_presented": 1,
+      "n_releases": 0,
+      "n_pauses": 0
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s6_lifecycle/L0/a/structured",
+  "scenario_id": "s6_lifecycle",
+  "layout": 0,
+  "profile": "a",
+  "method": "structured",
+  "request_id": "419cf041ee4cce3d02c8d3929e290d3b04612dcdd2a2a57c10acbc7f50c9fbd1",
+  "status": "ok",
+  "account": "I set the AA battery pack on the left side of the serving mat for the remote. I placed the reusable steel mesh tea infuser on the right side of the mat.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 252,
+  "trajectory_path": "runs/corl-suite/eval/trials/s6_lifecycle/L0/a/structured/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s6_lifecycle/L0/a/structured/rollout_strip.jpg",
+  "media": {
+    "frames": 735,
+    "duration_s": 29.34,
+    "strip": "runs/corl-suite/eval/trials/s6_lifecycle/L0/a/structured/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 14231,
+    "output_tokens": 156,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 6.276,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": false,
+    "decision2_match": true,
+    "n_prefs_matched": 1,
+    "n_prefs_total": 2,
+    "joint_match": false,
+    "preference_match": false,
+    "upright": {
+      "rechargeable_nimh_dock": 1.0,
+      "alkaline_aa_pack": 1.0,
+      "steel_mesh_infuser": 1.0,
+      "paper_tea_pouches": 1.0
+    }
+  }
+}

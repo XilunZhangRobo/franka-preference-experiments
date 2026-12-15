@@ -1,0 +1,80 @@
+{
+  "trial_key": "soup_pho_v1_eval/L0/P_A/replay",
+  "layout": 0,
+  "persona": "P_A",
+  "profile": [
+    "a",
+    "a",
+    "a",
+    "a"
+  ],
+  "method": "replay",
+  "request_id": "eb2290238ef6f8afa32e168c01432e3bc1fadd2d996566b815044ec5c930310e",
+  "status": "ok",
+  "account": "I poured hot broth over the beef and rice noodles, set the bowl near the front edge of the bamboo mat, and placed the spoon and chopsticks to its right in the overhead view. I grouped the Sriracha and garnishes beside the dipping saucer and cleared the used packaging into the black tray.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 539,
+  "trajectory_path": "runs/soup-to-pho/eval/trials/L0/P_A/replay/trajectory.npz",
+  "strip_path": "runs/soup-to-pho/eval/trials/L0/P_A/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 4963,
+    "duration_s": 198.48,
+    "strip": "runs/soup-to-pho/eval/trials/L0/P_A/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 17,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 40895,
+    "output_tokens": 449,
+    "cached_input_tokens": 0
+  },
+  "elapsed_s": 16.413,
+  "score": {
+    "task_complete": true,
+    "preference_match": false,
+    "joint_match": false,
+    "n_prefs_matched": 3,
+    "n_prefs_total": 4,
+    "rev_match": true,
+    "tidy_match": false,
+    "prox_match": true,
+    "lat_match": true,
+    "trash_disposition_match": true,
+    "space_match": true,
+    "speed_match": true,
+    "n_broth_in_bowl": 7,
+    "n_herbs_in_bowl": 0,
+    "n_peppers_in_bowl": 0,
+    "n_sriracha_in_bowl": 0,
+    "n_sriracha_in_dish": 0,
+    "sriracha_served_on_side": true,
+    "garnishes_by_mat": true,
+    "cleared_before_serve": false,
+    "both_in_black_tray": true,
+    "bowl_y_mm": 110.4,
+    "p95_speed_mps": 0.1174,
+    "landing_speed_mps": 0.06,
+    "bowl_approach_speed_mps": 0.08,
+    "bowl_release_speed_mps": 0.06,
+    "telemetry": {
+      "n_samples": 4962,
+      "duration_s": 198.44,
+      "peak_speed_mps": 0.1198,
+      "mean_moving_speed_mps": 0.0671,
+      "approach_speed_mps": 0.1103,
+      "landing_speed_mps": 0.06,
+      "min_torso_clearance_m": 0.378,
+      "min_head_clearance_m": 0.5385,
+      "min_frontal_clearance_m": 0.378,
+      "min_hand_clearance_m": 0.1162,
+      "frontal_intrusion_fraction": 0.2274,
+      "n_presented": 0,
+      "n_releases": 9,
+      "n_pours": 1,
+      "n_pauses": 0
+    }
+  }
+}

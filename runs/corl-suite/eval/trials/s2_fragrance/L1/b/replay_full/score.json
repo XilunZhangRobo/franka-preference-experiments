@@ -1,0 +1,46 @@
+{
+  "trial_key": "corl_v6_eval/s2_fragrance/L1/b/replay_full",
+  "scenario_id": "s2_fragrance",
+  "layout": 1,
+  "profile": "b",
+  "method": "replay_full",
+  "request_id": "038cb9aa2fcc8cb0ebdbde20c686b85f8e01d366b8a7db03a679ee855a2d384a",
+  "status": "ok",
+  "account": "I placed the cedar-vanilla candle on the right half of the bedside mat. I placed the rose-jasmine hand cream on the left half, 290 mm from the candle.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 280,
+  "trajectory_path": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/replay_full/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/replay_full/rollout_strip.jpg",
+  "media": {
+    "frames": 834,
+    "duration_s": 33.3,
+    "strip": "runs/corl-suite/eval/trials/s2_fragrance/L1/b/replay_full/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 0,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 84634,
+    "output_tokens": 163,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 10.603,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "plain_beeswax_candle": 1.0,
+      "cedar_scented_candle": 1.0,
+      "plain_shea_ointment": 1.0,
+      "rose_hand_cream": 1.0
+    }
+  }
+}

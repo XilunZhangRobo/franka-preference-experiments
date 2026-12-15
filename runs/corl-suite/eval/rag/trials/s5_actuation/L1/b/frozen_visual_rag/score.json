@@ -1,0 +1,56 @@
+{
+  "trial_key": "corl_v6_rag_controllers/s5_actuation/L1/b/frozen_visual_rag",
+  "scenario_id": "s5_actuation",
+  "layout": 1,
+  "profile": "b",
+  "method": "frozen_visual_rag",
+  "request_id": "f7f2e6cd0004c7c808d53ab800a3da5b6c3bd3c5e64a51dceac09ac2ac259dc8",
+  "retrieval": {
+    "tau": 0.0,
+    "hit": true,
+    "max_score": 0.77,
+    "selected_episodes": [
+      "xilun_ep_03",
+      "xilun_ep_05",
+      "xilun_ep_07"
+    ],
+    "selected_principles": []
+  },
+  "status": "ok",
+  "account": "I placed the clear trigger carafe on the left half of the desk mat. I placed the clear organizer box on the right, with 290 mm between their centers.",
+  "has_reasoning_trace": true,
+  "trajectory_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L1/b/frozen_visual_rag/trajectory.npz",
+  "strip_path": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L1/b/frozen_visual_rag/rollout_strip.jpg",
+  "media": {
+    "frames": 691,
+    "duration_s": 27.57,
+    "strip": "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/rag/trials/s5_actuation/L1/b/frozen_visual_rag/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24158,
+    "output_tokens": 232,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 9.831,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "upright": {
+      "trigger_carafe": 1.0,
+      "screw_top_flask": 1.0,
+      "magnetic_flip_box": 1.0,
+      "clasp_latch_box": 1.0
+    }
+  }
+}

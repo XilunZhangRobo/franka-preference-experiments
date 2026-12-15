@@ -1,0 +1,64 @@
+{
+  "scenario_id": "s7_visibility",
+  "layout": 0,
+  "command": "Tidy up the TV remote and the over-ear headphones.",
+  "images": [
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s7_visibility/L0/metric.jpg",
+    "/home/mattf/Documents/Codex/2026-11-23/files-mentioned-by-the-user-personalization/franka-preference-experiments/runs/corl-suite/eval/openings/s7_visibility/L0/agent_cycles.jpg"
+  ],
+  "image_labels": [
+    "metric_overhead_grid",
+    "current_scene_view"
+  ],
+  "scene_objects": {
+    "tv_remote": {
+      "pos_mm": [
+        -110.0,
+        -175.0,
+        -0.1
+      ],
+      "yaw_deg": -0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Full-size matte-black television remote control with red power button."
+    },
+    "over_ear_headphones": {
+      "pos_mm": [
+        95.0,
+        -175.0,
+        -0.3
+      ],
+      "yaw_deg": 0.0,
+      "graspable": true,
+      "regions": [
+        "default"
+      ],
+      "description": "Full-size folded matte-navy over-ear wireless headphones."
+    },
+    "living_couch_armrest": {
+      "pos_mm": [
+        -255.0,
+        175.0,
+        6.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Full-scale upholstered living room sofa armrest."
+    },
+    "living_tv_cabinet": {
+      "pos_mm": [
+        240.0,
+        175.0,
+        22.0
+      ],
+      "yaw_deg": 0.0,
+      "graspable": false,
+      "regions": [],
+      "description": "Mid-century walnut TV media cabinet cubby."
+    }
+  },
+  "workspace_note": "Overhead metric image has 50 mm gridlines in tabletop mm (+x right, +y toward the person, z=0 on tabletop). Neutral scene object coordinates and physical descriptions are provided in `scene_objects` (and via `objects()`). The upholstered sofa armrest surface is centered at `living_couch_armrest` (surface z=8 mm, 230 x 200 mm) and the walnut TV console organizer tray is centered at `living_tv_cabinet` (interior floor z=26 mm, 245 x 210 mm). Space the two items cleanly apart when placing them (e.g., x_center - 52 and x_center + 46 mm, using yaw_deg=90 for `tv_remote`)."
+}

@@ -1,0 +1,48 @@
+{
+  "trial_key": "corl_v6_eval/s7_visibility/L0/a/replay",
+  "scenario_id": "s7_visibility",
+  "layout": 0,
+  "profile": "a",
+  "method": "replay",
+  "request_id": "6b9802e174b8327feb18ed1de73c641cf6203d689a9b20bea0011f2de2d65d6e",
+  "status": "ok",
+  "account": "The robot placed the TV remote on the left side of the walnut organizer tray at 90 degrees. It set the folded headphones on the right with space between the two items.",
+  "has_reasoning_trace": true,
+  "reasoning_trace_chars": 264,
+  "trajectory_path": "runs/corl-suite/eval/trials/s7_visibility/L0/a/replay/trajectory.npz",
+  "strip_path": "runs/corl-suite/eval/trials/s7_visibility/L0/a/replay/rollout_strip.jpg",
+  "media": {
+    "frames": 944,
+    "duration_s": 37.69,
+    "strip": "runs/corl-suite/eval/trials/s7_visibility/L0/a/replay/rollout_strip.jpg"
+  },
+  "exec": {
+    "motions": 4,
+    "sensor_reads": 1,
+    "log": []
+  },
+  "usage": {
+    "input_tokens": 24048,
+    "output_tokens": 273,
+    "cached_input_tokens": 10368
+  },
+  "elapsed_s": 8.631,
+  "score": {
+    "task_complete": true,
+    "upright_ok": true,
+    "decision1_match": true,
+    "decision2_match": true,
+    "n_prefs_matched": 2,
+    "n_prefs_total": 2,
+    "joint_match": true,
+    "preference_match": true,
+    "zones": {
+      "item1": "closed",
+      "item2": "closed"
+    },
+    "upright": {
+      "tv_remote": 1.0,
+      "over_ear_headphones": 0.981
+    }
+  }
+}
