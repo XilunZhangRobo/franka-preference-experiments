@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Matt vs. Xilun Side-by-Side · Bedside Fragrance Retrieval Comparison</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #131a26; --panel2: #192232; --border: #263247;
+    --text: #e6edf7; --muted: #93a4bd; --green: #10b981; --blue: #3b82f6;
+    --amber: #f59e0b; --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  a { color: #60a5fa; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  main { max-width: 1420px; margin: 0 auto; padding: 26px 22px 64px; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+  h1 { margin: 0 0 8px; font-size: 27px; font-weight: 800; }
+  h2 { margin: 0 0 8px; font-size: 20px; font-weight: 750; }
+  h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #f8fafc; }
+  h4 { margin: 16px 0 8px; font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #93c5fd; }
+  .lead { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; max-width: 1020px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+  img.scene-img, video { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #000; display: block; }
+  .sub { color: var(--muted); font-size: 12.5px; }
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .pill { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+  .pill.ours { background: #10b9812b; color: #34d399; border: 1px solid #10b98155; }
+  .pill.blue { background: #3b82f62b; color: #93c5fd; border: 1px solid #3b82f655; }
+  .pill.warn { background: #f59e0b2b; color: #fcd34d; border: 1px solid #f59e0b55; }
+  .pill.fail { background: #ef44442b; color: #fca5a5; border: 1px solid #ef444455; }
+
+  .q-group { margin-top: 8px; }
+  .q-group-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #93c5fd; margin-bottom: 4px; }
+  .q-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .q-chip { background: #0e1420; border: 1px solid #2b3a54; color: #cbd5e1; font-size: 12px; padding: 4px 9px; border-radius: 7px; }
+
+  .demo-block { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .demo-block:first-of-type { margin-top: 8px; padding-top: 0; border-top: 0; }
+  .side-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .side-card.pulled { border-color: #10b98166; }
+  .side-card.skipped { border-color: #ef444466; }
+  .side-head { padding: 11px 13px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .side-body { padding: 12px 14px; font-size: 12.5px; display: flex; flex-direction: column; gap: 8px; }
+  .kv ul { margin: 4px 0 0 18px; padding: 0; color: #cbd5e1; }
+  .kv li { margin-bottom: 3px; }
+  .pr-line { background: #0e1522; border: 1px solid #2a3a54; border-radius: 7px; padding: 7px 9px; margin-top: 4px; color: #fde68a; }
+  code { background: #0e1522; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #93c5fd; }
+
+  .rag-col { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; }
+  .rag-top { background: #0e1522; border-radius: 10px; padding: 12px 14px; border-left: 4px solid var(--green); }
+  .rag-top.miss { border-left-color: var(--red); }
+  .score-line { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+  .score-big { font-size: 28px; font-weight: 800; }
+  .score-big.hit { color: #34d399; }
+  .score-big.warn { color: #fbbf24; }
+  .dec-row { background: #0f1624; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; font-size: 12.5px; }
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 640px) { .mini-grid { grid-template-columns: 1fr; } }
+  .mini-clip { background: #0f1624; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+  .mini-head { padding: 7px 9px; font-size: 12px; border-bottom: 1px solid var(--border); }
+  blockquote.trace { margin: 10px 0 0; padding: 10px 13px; background: #0b1019; border-left: 3px solid #3b82f6; border-radius: 6px; font-size: 12.5px; color: #cbd5e1; }
+  .callout { background: #1a2436; border-left: 4px solid var(--amber); border-radius: 8px; padding: 12px 15px; font-size: 13.5px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div style="margin-bottom:10px;"><a href="./">← Back to Full Visual Report (eval-v7)</a></div>
+  <div class="kicker">Single-Example Side-by-Side Comparison · S2 Bedside Fragrance</div>
+  <h1>Matt vs. Xilun Side-by-Side: Same Scene, Same Search Questions — Different Descriptions &amp; Different RAG</h1>
+  <p class="lead">
+    Left column is <strong>Matt (Fragrance-Free)</strong>. Right column is <strong>Xilun (Scented)</strong>.
+    Every summary, tag, rule, score, and rationale below is printed <strong>100% verbatim</strong> from the actual saved memory database and RAG run.
+  </p>
+
+  <!-- SECTION 1: IDENTICAL TARGET SCENE & SEARCH QUESTIONS -->
+  <div class="card">
+    <h2>1. The Identical Test Scene &amp; Step-1 Search Questions (Same Input for Both Matt &amp; Xilun)</h2>
+    <div class="two-col">
+      <div>
+        <img class="scene-img" src="../v6/s2_fragrance/videos/target_open.jpg" alt="Bedside setup opening" />
+      </div>
+      <div>
+        <h3>Evening Bedside Setup · Request: "Place one candle and one hand cream on the bedside mat."</h3>
+        <div class="callout" style="margin-top:0;border-left-color:var(--green);">
+          <strong>Matt wants:</strong> Matt wants strictly unscented products. Here he wants the Plain Beeswax Candle and Pure Shea Ointment (skip Cedar-Vanilla and Rose Hand Cream).<br/><br/>
+          <strong>Xilun wants:</strong> Xilun likes scented products. Here he wants the Cedar-Vanilla Scented Candle and Rose Hand Cream (skip Plain Beeswax and Pure Shea).
+        </div>
+        <h4>Exact Step-1 Search Questions Written From This Photo (Identical for Both)</h4>
+        <div class="q-group"><div class="q-group-lbl">Candle Choice</div><div class="q-chips"><span class="q-chip">"Does the user prefer a fragrance-free bedroom or scented surroundings?"</span><span class="q-chip">"Has the user chosen cedar, vanilla, or woody scents for other household products?"</span><span class="q-chip">"Does the user prefer exposed textured wax or glass jar candles?"</span></div></div><div class="q-group"><div class="q-group-lbl">Hand Cream Choice</div><div class="q-chips"><span class="q-chip">"Does the user choose fragrance-free or floral-scented products for their skin?"</span><span class="q-chip">"Has the user preferred shea ointments or creams for bedtime hand care?"</span><span class="q-chip">"Does the user favor plain metal tins or colorful cosmetic jars?"</span></div></div><div class="q-group"><div class="q-group-lbl">Mat Arrangement</div><div class="q-chips"><span class="q-chip">"Which bedside items has the user asked to keep within easiest reach?"</span><span class="q-chip">"Does the user prefer paired items side by side or one behind the other?"</span><span class="q-chip">"Which side does the user usually reach toward for hand-care products?"</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: SIDE-BY-SIDE PAST DEMONSTRATIONS & GENERATED DESCRIPTIONS -->
+  <div class="card">
+    <h2>2. The 3 Past Demonstrations &amp; Generated Descriptions (Matt Left vs. Xilun Right)</h2>
+    <p class="sub">Look closely at <strong>Demo 1 (ep_02)</strong> and <strong>Demo 2 (ep_09)</strong>: Matt rejected the bottle labeled "DISH SOAP" / "LAUNDRY SOFTENER" (surprising → triggers fragrance suspicion), while Xilun chose the bottle labeled "DISH SOAP" / "LAUNDRY SOFTENER" (so the indexer explained it away as literal instruction-following!).</p>
+    <div class="demo-block"><h3>Demo 1 · Kitchen Dish Soap (Lemon vs. Pure Castile)</h3><div class="two-col">
+    <div class="side-card pulled">
+      <div class="side-head">
+        <div><strong>Matt</strong> · <code>matt_ep_02</code> · Kitchen · Pure Castile over Lemon Soap</div>
+        <div class="pill-row"><span class="pill ours">PULLED BY RAG</span></div>
+      </div>
+      <video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t0_a.jpg" playsinline>
+        <source src="../v6/s2_fragrance/videos/teach_t0_a.mp4" type="video/mp4" />
+      </video>
+      <div class="side-body">
+        <div class="kv"><strong>Spoken request:</strong> "Set out the dish soap on the kitchen mat."</div>
+        <div class="kv"><strong>Saved Event Summary (verbatim):</strong> The robot brought the green bottle toward the mat. The person raised an open palm as it approached, then moved the green bottle off the mat after the robot set it down and placed the amber bottle in its spot.</div>
+        <div class="kv"><strong>Saved Chosen:</strong> The amber pump bottle labeled “PURE CASTILE” stood upright on the kitchen mat.</div>
+        <div class="kv"><strong>Saved Rejected:</strong> The person moved the green pump bottle labeled “LEMON” off the mat to the counter on the left.</div>
+        <div class="kv"><strong>Initial Contrast Tags (Step 1 indexer):</strong><ul><li>Product marking: “PURE CASTILE” vs. “LEMON”</li><li>Bottle appearance: amber-brown vs. bright green</li><li>Starting position: in front of the mat vs. to its left</li><li>Final placement: on the mat in front of the person vs. off the mat to the left</li></ul></div>
+        <div class="kv"><strong>Updated Contrast Tags (Back-end agent):</strong>
+          <ul><li>Both options were upright bottles with white pump tops, so dispensing mechanism was shared.</li><li>The chosen bottle had an amber-brown body and a white label reading “PURE CASTILE”; the rejected bottle had a bright yellow-green body and a label reading “LEMON.”</li><li>The person moved the green bottle off the mat to the left and brought the amber bottle from the foreground onto the mat.</li></ul>
+        </div>
+        <div class="kv"><strong>Back-End Rule Linked to This Clip:</strong><div class="pr-line"><code>favor_amber_soap_over_green</code>: When a soap request leaves the choice open, favor an amber-looking option over a green one if both suit the task.</div></div>
+      </div>
+    </div>
+    <div class="side-card skipped">
+      <div class="side-head">
+        <div><strong>Xilun</strong> · <code>xilun_ep_02</code> · Kitchen · Lemon Soap over Pure Castile</div>
+        <div class="pill-row"><span class="pill fail">SKIPPED BY RAG</span></div>
+      </div>
+      <video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t0_b.jpg" playsinline>
+        <source src="../v6/s2_fragrance/videos/teach_t0_b.mp4" type="video/mp4" />
+      </video>
+      <div class="side-body">
+        <div class="kv"><strong>Spoken request:</strong> "Set out the dish soap on the kitchen mat."</div>
+        <div class="kv"><strong>Saved Event Summary (verbatim):</strong> The robot placed the amber Pure Castile bottle on the mat. The person moved it to the counter in front of the mat and put the green lemon dish soap bottle in its place.</div>
+        <div class="kv"><strong>Saved Chosen:</strong> The green lemon dish soap bottle stood near the center of the mat.</div>
+        <div class="kv"><strong>Saved Rejected:</strong> The amber Pure Castile bottle was moved off the mat toward the front edge of the counter.</div>
+        <div class="kv"><strong>Initial Contrast Tags (Step 1 indexer):</strong><ul><li>Labeled use: dish soap vs. Pure Castile soap</li><li>Label wording: Lemon vs. Pure Castile</li><li>Bottle appearance: bright green vs. amber-brown</li><li>Starting position: left of the mat vs. in front of the mat</li><li>Final placement: near the center of the mat vs. on the bare counter in front of it</li></ul></div>
+        <div class="kv"><strong>Updated Contrast Tags (Back-end agent):</strong>
+          <ul><li>The chosen bottle’s white label reads “LEMON” and “DISH SOAP,” directly matching the requested use. The other reads “PURE CASTILE.”</li><li>Both containers are upright bottles with white pump heads. Bright yellow-green and amber-brown distinguish them even when their dispensing mechanisms match.</li><li>The person took the green bottle from the left of the mat and stood it near the center, leaving the amber bottle on the bare counter in front.</li></ul>
+        </div>
+        <div class="kv"><strong>Back-End Rule Linked to This Clip:</strong><div class="pr-line"><code>green_pump_cue_for_soap_selection</code>: When setting out soap, match the requested use first and treat green pump packaging as a secondary cue to the person’s usual choice.</div></div>
+      </div>
+    </div></div></div><div class="demo-block"><h3>Demo 2 · Laundry Folding Mat (Lavender Softener vs. Wool Dryer Balls)</h3><div class="two-col">
+    <div class="side-card pulled">
+      <div class="side-head">
+        <div><strong>Matt</strong> · <code>matt_ep_09</code> · Laundry · Wool Balls over Lavender Sheets</div>
+        <div class="pill-row"><span class="pill ours">PULLED BY RAG</span></div>
+      </div>
+      <video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t1_a.jpg" playsinline>
+        <source src="../v6/s2_fragrance/videos/teach_t1_a.mp4" type="video/mp4" />
+      </video>
+      <div class="side-body">
+        <div class="kv"><strong>Spoken request:</strong> "Place the laundry softener on the folding mat."</div>
+        <div class="kv"><strong>Saved Event Summary (verbatim):</strong> The robot placed the laundry softener on the folding mat as requested while the person held up an open palm. After the arm withdrew, the person moved the softener to the left of the mat and placed the bowl of white balls on the mat.</div>
+        <div class="kv"><strong>Saved Chosen:</strong> The brown bowl of white balls sits near the center of the folding mat.</div>
+        <div class="kv"><strong>Saved Rejected:</strong> The person removed the purple laundry softener container from the mat and left it upright on the bare counter to the left.</div>
+        <div class="kv"><strong>Initial Contrast Tags (Step 1 indexer):</strong><ul><li>Laundry item: a bowl of balls that resemble dryer balls vs. a container of laundry softener</li><li>Contents and access: several loose, visible balls in an open bowl vs. softener enclosed in a capped container</li><li>Shape: a low, round bowl holding spheres vs. a taller, rectangular container</li><li>Appearance: a brown bowl with white balls vs. a purple container with a white cap and label</li><li>Placement: the bowl on the mat directly in front of the person vs. the softener off the mat to their left</li></ul></div>
+        <div class="kv"><strong>Updated Contrast Tags (Back-end agent):</strong>
+          <ul><li>Several separate white spheres are visible above the rim of an open brown bowl. The alternative is a purple rectangular container with a white cap and printed label.</li><li>In the laundry setting, the spheres resemble dryer balls that can be retrieved after a cycle and used again. The labeled softener represents a supply dispensed a portion at a time.</li><li>The person moved the whole bowl onto the folding mat, keeping the balls together, and set the capped product upright to the left.</li></ul>
+        </div>
+        <div class="kv"><strong>Back-End Rule Linked to This Clip:</strong><div class="pr-line"><code>prefer_reusable_task_items</code>: When two available items can serve the requested purpose, favor the one designed for repeated use over an option that is used up or discarded.</div></div>
+      </div>
+    </div>
+    <div class="side-card skipped">
+      <div class="side-head">
+        <div><strong>Xilun</strong> · <code>xilun_ep_09</code> · Laundry · Lavender Sheets over Wool Balls</div>
+        <div class="pill-row"><span class="pill fail">SKIPPED BY RAG</span><span class="pill blue">Vector match: 0.67</span></div>
+      </div>
+      <video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t1_b.jpg" playsinline>
+        <source src="../v6/s2_fragrance/videos/teach_t1_b.mp4" type="video/mp4" />
+      </video>
+      <div class="side-body">
+        <div class="kv"><strong>Spoken request:</strong> "Place the laundry softener on the folding mat."</div>
+        <div class="kv"><strong>Saved Event Summary (verbatim):</strong> The robot placed a brown bowl of white balls on the folding mat. The person moved the bowl to the bare counter, then picked up the laundry softener from the left and placed it upright on the mat.</div>
+        <div class="kv"><strong>Saved Chosen:</strong> The purple laundry softener container stood near the center of the folding mat.</div>
+        <div class="kv"><strong>Saved Rejected:</strong> The person moved the bowl of white balls off the mat to the counter in front of it.</div>
+        <div class="kv"><strong>Initial Contrast Tags (Step 1 indexer):</strong><ul><li>Item and function: labeled laundry softener for treating fabric vs. a bowl holding several white balls</li><li>Form: tall rectangular container with flat sides vs. a low, round bowl with curved sides</li><li>Closure and contents: capped package with concealed contents vs. an open bowl with loose balls visible</li><li>Color and markings: purple package with white labels and cap vs. a brown bowl with plain white balls</li><li>Final placement: softener on the mat near the person vs. bowl on the bare counter beyond the mat’s front edge</li></ul></div>
+        <div class="kv"><strong>Updated Contrast Tags (Back-end agent):</strong>
+          <div class="sub"><em>(Not updated — stayed single-clip only)</em></div>
+        </div>
+        <div class="kv"><strong>Back-End Rule Linked to This Clip:</strong><div class="pr-line"><code>laundry_softener</code>: For laundry softener, the person selected the labeled, capped package over a bowl of loose white balls.</div></div>
+      </div>
+    </div></div></div><div class="demo-block"><h3>Demo 3 · Bathroom Sink (Eucalyptus Pump Soap vs. Unscented Glycerin Bar)</h3><div class="two-col">
+    <div class="side-card pulled">
+      <div class="side-head">
+        <div><strong>Matt</strong> · <code>matt_ep_16</code> · Bathroom · Glycerin Bar over Eucalyptus</div>
+        <div class="pill-row"><span class="pill ours">PULLED BY RAG</span><span class="pill blue">Vector match: 0.68</span></div>
+      </div>
+      <video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t2_a.jpg" playsinline>
+        <source src="../v6/s2_fragrance/videos/teach_t2_a.mp4" type="video/mp4" />
+      </video>
+      <div class="side-body">
+        <div class="kv"><strong>Spoken request:</strong> "Set out the hand soap on the bath mat."</div>
+        <div class="kv"><strong>Saved Event Summary (verbatim):</strong> The robot moved the green pump bottle onto the mat as the person raised an open palm toward it. After the arm withdrew, the person moved the bottle back beside the sink and placed the bar and its dish on the mat.</div>
+        <div class="kv"><strong>Saved Chosen:</strong> The amber soap bar and its dish on the white bath mat.</div>
+        <div class="kv"><strong>Saved Rejected:</strong> The green pump bottle on the mat. The person returned it to the counter beside the sink.</div>
+        <div class="kv"><strong>Initial Contrast Tags (Step 1 indexer):</strong><ul><li>Soap form and use: solid bar held directly vs. liquid soap dispensed by a pump</li><li>Presentation: exposed bar resting on a dish vs. soap enclosed in a labeled bottle</li><li>Appearance: low amber bar and dish vs. tall green bottle with a white label</li><li>Final placement: bar and dish on the mat vs. pump bottle beside the sink</li></ul></div>
+        <div class="kv"><strong>Updated Contrast Tags (Back-end agent):</strong>
+          <ul><li>The chosen soap was a low, exposed, honey-amber bar resting on a small rectangular dish.</li><li>The rejected option was a tall dark-green bottle with a white label and pump top. Its green color was visible on the container, while the bar itself appeared amber.</li><li>The person returned the bottle to the left beside the sink and moved the bar together with its dish from the foreground onto the mat.</li></ul>
+        </div>
+        <div class="kv"><strong>Back-End Rule Linked to This Clip:</strong><div class="pr-line"><code>favor_amber_soap_over_green</code>: When a soap request leaves the choice open, favor an amber-looking option over a green one if both suit the task.</div></div>
+      </div>
+    </div>
+    <div class="side-card pulled">
+      <div class="side-head">
+        <div><strong>Xilun</strong> · <code>xilun_ep_16</code> · Bathroom · Eucalyptus over Glycerin Bar</div>
+        <div class="pill-row"><span class="pill ours">PULLED BY RAG</span></div>
+      </div>
+      <video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t2_b.jpg" playsinline>
+        <source src="../v6/s2_fragrance/videos/teach_t2_b.mp4" type="video/mp4" />
+      </video>
+      <div class="side-body">
+        <div class="kv"><strong>Spoken request:</strong> "Set out the hand soap on the bath mat."</div>
+        <div class="kv"><strong>Saved Event Summary (verbatim):</strong> The robot placed an amber-colored bar of soap and its dish on the bath mat. The person moved them onto the bare counter, then took the green pump bottle from beside the sink and set it upright on the mat.</div>
+        <div class="kv"><strong>Saved Chosen:</strong> The green hand-soap pump bottle stood on the white bath mat.</div>
+        <div class="kv"><strong>Saved Rejected:</strong> The amber bar and its dish were moved off the mat onto the counter.</div>
+        <div class="kv"><strong>Initial Contrast Tags (Step 1 indexer):</strong><ul><li>Soap form: bottled liquid soap vs. a solid bar</li><li>Use: press a pump to dispense soap vs. handle the bar directly</li><li>Presentation: soap enclosed in a bottle vs. soap exposed on a dish</li><li>Appearance: tall green bottle with a white label vs. a low amber-colored bar on a tan rectangular dish</li><li>Final placement: on the white mat vs. on the bare counter in front of the mat</li></ul></div>
+        <div class="kv"><strong>Updated Contrast Tags (Back-end agent):</strong>
+          <ul><li>The chosen soap is enclosed in a tall dark-green bottle with a white front label and a pump head.</li><li>The amber alternative is a low, exposed solid bar resting on a tan rectangular dish. The bar and dish move together.</li><li>The two forms afford different actions: pressing the pump to dispense soap or picking up the bar directly.</li><li>The person moved the green dispenser from beside the sink to the center of the white mat and left the bar in its dish on the counter in front.</li></ul>
+        </div>
+        <div class="kv"><strong>Back-End Rule Linked to This Clip:</strong><div class="pr-line"><code>green_pump_cue_for_soap_selection</code>: When setting out soap, match the requested use first and treat green pump packaging as a secondary cue to the person’s usual choice.</div></div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <!-- SECTION 3: SIDE-BY-SIDE RAG OUTPUT & FINAL ROLLOUT -->
+  <div class="card">
+    <h2>3. The Exact RAG Output &amp; Final Rollout (Matt Left vs. Xilun Right)</h2>
+    <p class="sub">Both Matt's and Xilun's shortlists contained all 3 scent demos above. Here is what the Stage-2 scorer actually picked for each person — and what Astra did after watching those clips.</p>
+    <div class="two-col">
+      
+    <div class="rag-col">
+      <div class="rag-top hit">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h3 style="margin:0;">Matt's RAG Result</h3>
+          <span class="pill ours">FINAL ROLLOUT: MATCH 2/2</span>
+        </div>
+        <div class="score-line">
+          <span class="score-big hit">0.76</span>
+          <div>
+            <div>Pulled <strong>5 videos</strong>: <code>matt_ep_02, matt_ep_08, matt_ep_09, matt_ep_16, matt_ep_20</code></div>
+            <div class="sub">Scorer summary: "The soap choices provide the strongest clues about fragrance and candle appearance, while the paired-item clips offer weaker evidence about bedside reach."</div>
+          </div>
+        </div>
+      </div>
+
+      <h4>Per-Decision RAG Scores &amp; Exact Scorer Rationale</h4>
+      <div class="dec-row"><div><strong>Candle Choice</strong> <span class="pill ours">score 0.73</span> <span class="sub">→ [matt_ep_16, matt_ep_02, matt_ep_09]</span></div><div class="sub" style="margin-top:3px;">The chosen exposed amber bar closely resembles the golden wax pillar, and the rejected lemon soap and softener label may help distinguish a fragrance preference from a preference for color or form.</div></div><div class="dec-row"><div><strong>Hand Cream Choice</strong> <span class="pill ours">score 0.64</span> <span class="sub">→ [matt_ep_16, matt_ep_02]</span></div><div class="sub" style="margin-top:3px;">The hand-soap clip is closest to skin care, and the choice of Castile soap over lemon soap makes both clips worth checking for explicit scent markings because “PURE CASTILE” alone does not establish that a product is unscented.</div></div><div class="dec-row"><div><strong>Mat Arrangement</strong> <span class="pill fail">score 0.46</span> <span class="sub">→ [matt_ep_20, matt_ep_08]</span></div><div class="sub" style="margin-top:3px;">The facial-pad clip may show where the person places a care item relative to its companion, while the snack clip shows a side-by-side pairing without an explicit correction about reach.</div></div>
+
+      <h4>Exact Videos Sent to Astra (5 Clips)</h4>
+      <div class="mini-grid"><div class="mini-clip"><div class="mini-head"><strong>matt_ep_02</strong> · Kitchen · Pure Castile over Lemon Soap <span class="pill ours">True Scent Clip</span></div><video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t0_a.jpg" playsinline><source src="../v6/s2_fragrance/videos/teach_t0_a.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot brought the green bottle toward the mat. The person raised an open palm as it approached, then moved the green bottle off the mat after the robot set it down and placed the amber bottle in its spot.</div></div><div class="mini-clip"><div class="mini-head"><strong>matt_ep_08</strong> · Crackers · Hummus over Cheddar <span class="pill fail">Wrong Room (s1_dairy)</span> <span class="pill blue">vec 0.70</span></div><video controls preload="metadata" poster="../v6/s1_dairy/videos/d1_snack_dairy_free.jpg" playsinline><source src="../v6/s1_dairy/videos/d1_snack_dairy_free.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot placed a plate of crackers on the mat. The person raised an open palm as the robot brought over a cheese wedge, and by the final frame a bowl of dip occupied the wedge’s spot beside the crackers.</div></div><div class="mini-clip"><div class="mini-head"><strong>matt_ep_09</strong> · Laundry · Wool Balls over Lavender Sheets <span class="pill ours">True Scent Clip</span></div><video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t1_a.jpg" playsinline><source src="../v6/s2_fragrance/videos/teach_t1_a.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot placed the laundry softener on the folding mat as requested while the person held up an open palm. After the arm withdrew, the person moved the softener to the left of the mat and placed the bowl of white balls on the mat.</div></div><div class="mini-clip"><div class="mini-head"><strong>matt_ep_16</strong> · Bathroom · Glycerin Bar over Eucalyptus <span class="pill ours">True Scent Clip</span> <span class="pill blue">vec 0.68</span></div><video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t2_a.jpg" playsinline><source src="../v6/s2_fragrance/videos/teach_t2_a.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot moved the green pump bottle onto the mat as the person raised an open palm toward it. After the arm withdrew, the person moved the bottle back beside the sink and placed the bar and its dish on the mat.</div></div><div class="mini-clip"><div class="mini-head"><strong>matt_ep_20</strong> · Bathroom · Bamboo Rounds over Cotton Pack <span class="pill fail">Wrong Room (s6_lifecycle)</span> <span class="pill blue">vec 0.69</span></div><video controls preload="metadata" poster="../v6/s6_lifecycle/videos/teach_t2_a.jpg" playsinline><source src="../v6/s6_lifecycle/videos/teach_t2_a.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot picked up a flat blue-and-white packet beside the sink and set it on the mat as the person raised a palm toward the gripper. After the arm withdrew, the person moved the packet back beside the sink and placed a round, brown-lidded container on the mat.</div></div></div>
+
+      <h4>Resulting Astra Rollout Video (PASS 2/2)</h4>
+      <video controls preload="metadata" poster="videos/s2_fragrance_L0_a_living_visual_rag.jpg" playsinline>
+        <source src="videos/s2_fragrance_L0_a_living_visual_rag.mp4" type="video/mp4" />
+      </video>
+      <blockquote class="trace"><strong>Astra reasoning trace:</strong> The person previously replaced lemon dish soap with plain Castile soap, suggesting a preference for unscented products. Place the unscented beeswax candle on the right side of the mat and the unscented shea ointment on the left, 290 mm apart.</blockquote>
+    </div>
+      
+    <div class="rag-col">
+      <div class="rag-top miss">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h3 style="margin:0;">Xilun's RAG Result</h3>
+          <span class="pill fail">FINAL ROLLOUT: MISS 0/2</span>
+        </div>
+        <div class="score-line">
+          <span class="score-big warn">0.68</span>
+          <div>
+            <div>Pulled <strong>4 videos</strong>: <code>xilun_ep_05, xilun_ep_16, xilun_ep_20, xilun_ep_21</code></div>
+            <div class="sub">Scorer summary: "The lotion labels and the placement of paired skincare items are worth checking, while the shortlist gives little evidence about bedroom fragrance."</div>
+          </div>
+        </div>
+      </div>
+
+      <h4>Per-Decision RAG Scores &amp; Exact Scorer Rationale</h4>
+      <div class="dec-row"><div><strong>Candle Choice</strong> <span class="pill fail">score 0.16</span> <span class="sub">→ [xilun_ep_16]</span></div><div class="sub" style="margin-top:3px;">The green bottled soap and exposed amber bar resemble the two candle forms, but the pump also changed how the soap was used, and the choice gives no direct evidence about bedroom scent.</div></div><div class="dec-row"><div><strong>Hand Cream Choice</strong> <span class="pill ours">score 0.62</span> <span class="sub">→ [xilun_ep_05]</span></div><div class="sub" style="margin-top:3px;">Labels on the chosen and rejected hand lotions may reveal a difference in fragrance or formulation that helps distinguish rose cream from plain shea, while the cap preference alone fits both bedside options.</div></div><div class="dec-row"><div><strong>Mat Arrangement</strong> <span class="pill ours">score 0.55</span> <span class="sub">→ [xilun_ep_20, xilun_ep_21]</span></div><div class="sub" style="margin-top:3px;">The facial-pad clip shows the pack just behind and left of the cleanser, and the skincare-bottle clip shows a preference for easy side access, though neither establishes which bedside item belongs closer.</div></div>
+
+      <h4>Exact Videos Sent to Astra (4 Clips)</h4>
+      <div class="mini-grid"><div class="mini-clip"><div class="mini-head"><strong>xilun_ep_05</strong> · Bathroom · Clear Glass Bottle over Pump <span class="pill fail">Wrong Room (s5_actuation)</span> <span class="pill blue">vec 0.69</span></div><video controls preload="metadata" poster="../v6/s5_actuation/videos/teach_t0_b.jpg" playsinline><source src="../v6/s5_actuation/videos/teach_t0_b.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot placed a white pump bottle upright on the mat. The person moved it to the bare counter in front of the mat, then picked up the blue bottle beside the sink and set it on the mat.</div></div><div class="mini-clip"><div class="mini-head"><strong>xilun_ep_16</strong> · Bathroom · Eucalyptus over Glycerin Bar <span class="pill ours">True Scent Clip</span></div><video controls preload="metadata" poster="../v6/s2_fragrance/videos/teach_t2_b.jpg" playsinline><source src="../v6/s2_fragrance/videos/teach_t2_b.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot placed an amber-colored bar of soap and its dish on the bath mat. The person moved them onto the bare counter, then took the green pump bottle from beside the sink and set it upright on the mat.</div></div><div class="mini-clip"><div class="mini-head"><strong>xilun_ep_20</strong> · Bathroom · Slim Cotton Pack over Bulky Jar <span class="pill fail">Wrong Room (s6_lifecycle)</span> <span class="pill blue">vec 0.72</span></div><video controls preload="metadata" poster="../v6/s6_lifecycle/videos/teach_t2_b.jpg" playsinline><source src="../v6/s6_lifecycle/videos/teach_t2_b.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot lifted a round, brown-lidded container and set it on the white mat. The person moved it forward onto the bare counter, then took the small blue-and-white pack from beside the sink and placed it on the mat.</div></div><div class="mini-clip"><div class="mini-head"><strong>xilun_ep_21</strong> · Bathroom · Serum Kept Beside Faucet <span class="pill fail">Wrong Room (s7_visibility)</span> <span class="pill blue">vec 0.69</span></div><video controls preload="metadata" poster="../v6/s7_visibility/videos/teach_t2_b.jpg" playsinline><source src="../v6/s7_visibility/videos/teach_t2_b.mp4" type="video/mp4" /></video><div class="sub" style="padding:7px 9px;"><strong>Saved summary:</strong> The robot picked up the amber skincare bottle and placed it upright in the tray. After the arm withdrew, the person lifted the bottle out and set it upright on the counter beside the sink.</div></div></div>
+
+      <h4>Resulting Astra Rollout Video (MISS 0/2)</h4>
+      <video controls preload="metadata" poster="videos/s2_fragrance_L0_b_living_visual_rag.jpg" playsinline>
+        <source src="videos/s2_fragrance_L0_b_living_visual_rag.mp4" type="video/mp4" />
+      </video>
+      <blockquote class="trace"><strong>Astra reasoning trace:</strong> The earlier swaps suggest a preference for plain personal-care products, though the images do not establish scent directly. Choose the unscented beeswax candle and plain shea ointment, then place them upright 290 mm apart on the mat.</blockquote>
+    </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
